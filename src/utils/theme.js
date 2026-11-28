@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Colour theme: 'light' (default), 'dark', or 'system' (follow the device setting).
+// Colour theme: 'system' (default: follow the device setting), 'light' or 'dark'.
 // The choice is saved in this browser. index.html applies it before the page paints, so there is no flash.
 const KEY = 'fred-theme';
 export const THEMES = ['light', 'dark', 'system'];
@@ -10,9 +10,9 @@ const media = () => window.matchMedia?.('(prefers-color-scheme: dark)');
 export function getThemeChoice() {
   try {
     const v = localStorage.getItem(KEY);
-    return THEMES.includes(v) ? v : 'light';
+    return THEMES.includes(v) ? v : 'system';
   } catch {
-    return 'light';
+    return 'system';
   }
 }
 
@@ -20,10 +20,22 @@ function resolve(choice) {
   return choice === 'system' ? (media()?.matches ? 'dark' : 'light') : choice;
 }
 
-export function applyTheme(choice) {
+// Phone browser bar colour, matched to the top bar in each theme
+const BAR = { light: '#752F00', dark: '#2C1205' };
+
+export function applyTheme(choice, { fade = false } = {}) {
   const theme = resolve(choice);
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  if (root.dataset.theme === theme) return;
+  if (fade && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    // A short cross-fade of colours only, so switching doesn't flash
+    root.classList.add('theme-fade');
+    clearTimeout(applyTheme.t);
+    applyTheme.t = setTimeout(() => root.classList.remove('theme-fade'), 400);
+  }
+  root.dataset.theme = theme;
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[theme]);
 }
 
 /** The saved choice plus a setter that saves and applies it; keeps 'system' in step with the device. */
@@ -31,10 +43,10 @@ export function useTheme() {
   const [choice, setChoice] = useState(getThemeChoice);
 
   useEffect(() => {
-    applyTheme(choice);
+    applyTheme(choice, { fade: true });
     if (choice !== 'system') return undefined;
     const mq = media();
-    const onChange = () => applyTheme('system');
+    const onChange = () => applyTheme('system', { fade: true });
     mq?.addEventListener?.('change', onChange);
     return () => mq?.removeEventListener?.('change', onChange);
   }, [choice]);
@@ -54,6 +66,6 @@ export function useTheme() {
 /** Keeps a saved 'system' choice following the device while the visitor is on any page. */
 export function watchSystemTheme() {
   const mq = media();
-  const onChange = () => getThemeChoice() === 'system' && applyTheme('system');
+  const onChange = () => getThemeChoice() === 'system' && applyTheme('system', { fade: true });
   mq?.addEventListener?.('change', onChange);
 }

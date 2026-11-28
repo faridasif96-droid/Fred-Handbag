@@ -35,7 +35,7 @@ const PLACEHOLDER = {
 const APPEARANCE = [
   { id: 'light', label: 'Light', note: 'Warm cream pages' },
   { id: 'dark', label: 'Dark', note: 'Easier on the eyes at night' },
-  { id: 'system', label: 'Match device', note: 'Follows your phone or computer' },
+  { id: 'system', label: 'Match device', note: 'Default: follows your phone or computer' },
 ];
 
 /** Light / Dark / Match device. Applies to every page straight away and is remembered in this browser. */

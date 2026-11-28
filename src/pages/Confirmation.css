@@ -6,6 +6,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center; /* sits in the middle of the screen instead of leaving the bottom empty */
   gap: 28px;
 }
 
@@ -170,7 +171,7 @@
   color: var(--grey-cool);
 }
 .track__step--next small {
-  color: var(--placeholder);
+  color: var(--grey-cool); /* was the placeholder grey: too faint to read (2.5:1) */
 }
 
 .confirm__lines {

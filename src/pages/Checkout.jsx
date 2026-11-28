@@ -163,11 +163,25 @@ export default function Checkout() {
   if (!lines.length) {
     return (
       <div className="checkout checkout--empty">
-        <h1>Your cart is empty</h1>
-        <p>Add a bag to your cart to check out.</p>
-        <Link to="/collection" className="pill pill--orange">
-          Browse the collection
-        </Link>
+        {/* Same card as the empty cart page */}
+        <section className="cart-empty" aria-labelledby="checkout-empty-title">
+          <span className="cart-empty__icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" />
+              <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+            </svg>
+          </span>
+          <h1 id="checkout-empty-title">Your cart is empty</h1>
+          <p>Add a bag to your cart to check out. Every order ships from our Florence studio.</p>
+          <div className="cart-empty__actions">
+            <Link to="/collection" className="pill pill--orange">
+              Browse the collection
+            </Link>
+            <Link to="/" className="cart-empty__home">
+              Back to home
+            </Link>
+          </div>
+        </section>
       </div>
     );
   }

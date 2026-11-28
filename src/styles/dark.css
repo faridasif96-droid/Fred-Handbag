@@ -26,6 +26,9 @@ html[data-theme='dark'] {
   --hero-a: #1d1814;
   --hero-b: #15110e;
   --hero-c: #0c0a08;
+
+  /* Top bar: the same burnt-orange family, deeper, so it doesn't glare above a dark page */
+  --grad-nav: linear-gradient(97deg, #3a1704 -6%, #5c2608 45.8%, #8a4a22 108%);
 }
 
 /* Images on the light studio ground sit a touch dimmer so they don't glare */
@@ -181,4 +184,19 @@ html[data-theme='dark'] .pd-size__img img,
 html[data-theme='dark'] .pay-item__thumb img,
 html[data-theme='dark'] .confirm__thumb img {
   filter: none;
+}
+
+/* Phone top bar (translucent) */
+@media (max-width: 768px) {
+  html[data-theme='dark'] .site-header::before {
+    background: #3a1704e0;
+  }
+}
+
+/* Short colour cross-fade while switching theme (added by utils/theme.js, then removed) */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, fill 0.35s ease !important;
 }

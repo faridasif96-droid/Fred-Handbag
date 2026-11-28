@@ -300,16 +300,22 @@
   text-align: center;
   gap: 16px;
 }
-.checkout--empty h1 {
+.checkout--empty .cart-empty h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 40px;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
   color: var(--ink);
 }
-.checkout--empty p {
-  margin: 0 0 8px;
-  color: var(--ink-soft);
+@media (max-width: 768px) {
+  .checkout--empty {
+    padding-top: 40px;
+  }
+  .checkout--empty .cart-empty h1 {
+    font-size: 26px;
+    line-height: 32px;
+  }
 }
 
 /* ---------- Tablet ---------- */
