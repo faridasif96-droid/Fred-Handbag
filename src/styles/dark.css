@@ -1,0 +1,184 @@
+/* Dark theme. Turned on from Account → Settings → Appearance (html[data-theme="dark"]).
+   Most of the site follows the colour tokens in global.css; the rules below the token block
+   cover the few places with their own light colours. Text colours here are checked at 4.5:1 or better. */
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --cream: #15110e; /* page */
+  --cream-2: #15110e;
+  --cream-mobile: #15110e;
+  --surface: #211b17; /* cards, panels, inputs */
+  --surface-2: #2a221d;
+  --border: #3a302a;
+  --line: #3a302a;
+  --field-border: #6e6157;
+  --placeholder: #8f857b;
+
+  --ink: #f2ece5; /* 16:1 on the page */
+  --ink-strong: #fbf6f0;
+  --ink-soft: #d3c9be;
+  --grey: #a89e94; /* 7:1 on the page, 6.5:1 on cards */
+  --grey-cool: #a89e94;
+  --accent-text: #f0904f; /* orange text: 7.9:1 on the page */
+
+  --night: #0c0a08; /* footers: a step darker than the page */
+  --hero-a: #1d1814;
+  --hero-b: #15110e;
+  --hero-c: #0c0a08;
+}
+
+/* Images on the light studio ground sit a touch dimmer so they don't glare */
+html[data-theme='dark'] main img,
+html[data-theme='dark'] main .bg-cover {
+  filter: brightness(0.92);
+}
+
+/* Focus outline: ink is now light, so it already shows on the dark page */
+
+/* ---------- Header and menus ---------- */
+html[data-theme='dark'] .mobile-menu {
+  background: var(--surface);
+}
+html[data-theme='dark'] .mobile-menu-backdrop {
+  background: #000000a6;
+}
+
+/* ---------- Footers (already dark: keep them a step darker than the page) ---------- */
+html[data-theme='dark'] .mobile-footer {
+  background: var(--night);
+}
+
+/* ---------- Forms ---------- */
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  color: var(--ink);
+}
+
+/* ---------- Brand browns, navy and rust used as text: lighten so they read on dark ---------- */
+html[data-theme='dark'] .hero h1 em {
+  color: #e9a678;
+}
+html[data-theme='dark'] .cart-line__info h2,
+html[data-theme='dark'] .product__price,
+html[data-theme='dark'] .pick-card__price,
+html[data-theme='dark'] .rec-card__body span,
+html[data-theme='dark'] .cart-rec__meta span,
+html[data-theme='dark'] .c-card__price,
+html[data-theme='dark'] .back-pill {
+  color: var(--ink);
+}
+html[data-theme='dark'] .back-pill:hover,
+html[data-theme='dark'] .back-pill:focus-visible {
+  color: var(--accent-text);
+}
+html[data-theme='dark'] .cart-line__stock,
+html[data-theme='dark'] .summary__ship,
+html[data-theme='dark'] .assurances span,
+html[data-theme='dark'] .summary__trust svg,
+html[data-theme='dark'] .cart-empty__icon,
+html[data-theme='dark'] .product__added a {
+  color: #e8956a !important;
+}
+html[data-theme='dark'] .cart-line__stock--gone,
+html[data-theme='dark'] .summary__blocked,
+html[data-theme='dark'] .pay-item__warn,
+html[data-theme='dark'] .pay-card__blocked,
+html[data-theme='dark'] .nl-error,
+html[data-theme='dark'] .profile-msg--error {
+  color: #ff8a80 !important;
+}
+html[data-theme='dark'] .profile-msg--ok {
+  color: #6ee7a0;
+}
+html[data-theme='dark'] .c-card__badge,
+html[data-theme='dark'] .product__badge-m {
+  color: #d9a77e;
+  border-color: #d9a77e;
+}
+html[data-theme='dark'] .collection__rule {
+  background: #d9a77e;
+}
+html[data-theme='dark'] .c-card__add {
+  color: #9cc7ec;
+  box-shadow: inset 0 0 0 1.5px #9cc7ec;
+}
+html[data-theme='dark'] .c-card__add:hover {
+  background: #9cc7ec1a;
+}
+html[data-theme='dark'] .c-card:hover {
+  box-shadow: inset 0 0 0 1px #4a3e36, 0 22px 40px -20px #000000a0;
+}
+html[data-theme='dark'] .pick-card__badge {
+  background: #15110ee6;
+  color: var(--ink);
+}
+
+/* ---------- Thin rules and quiet fills that were dark-on-light ---------- */
+html[data-theme='dark'] .hero__trust {
+  border-top-color: var(--border);
+}
+html[data-theme='dark'] .promise-facts {
+  border-top-color: var(--border);
+}
+html[data-theme='dark'] .track__dot {
+  box-shadow: inset 0 0 0 2px #5a4e45;
+}
+html[data-theme='dark'] .qty {
+  box-shadow: inset 0 0 0 1px var(--field-border);
+}
+html[data-theme='dark'] .qty button:hover:not(:disabled),
+html[data-theme='dark'] .orders__row:not(.orders__row--head):hover {
+  background: #ffffff0d;
+}
+html[data-theme='dark'] .m-chips {
+  background: var(--surface-2);
+}
+html[data-theme='dark'] .rec-card__img {
+  background: var(--surface-2);
+}
+
+/* ---------- Product pages: each bag keeps its own hue, as a deep tint ---------- */
+html[data-theme='dark'] .product--themed {
+  background: color-mix(in srgb, var(--pt-tint) 7%, #15110e);
+}
+html[data-theme='dark'] .product--themed .pdetails__eyebrow,
+html[data-theme='dark'] .product--themed .recs__eyebrow,
+html[data-theme='dark'] .product--themed .rec-card__cta,
+html[data-theme='dark'] .product--themed .product__badge-m,
+html[data-theme='dark'] .product--themed .spin360__hint {
+  color: color-mix(in srgb, var(--pt-label) 45%, #ffffff);
+}
+html[data-theme='dark'] .product__tagline {
+  color: color-mix(in srgb, var(--pt-tagline) 45%, #ffffff);
+}
+html[data-theme='dark'] .product--themed .product__price {
+  color: var(--ink);
+}
+html[data-theme='dark'] .product--themed .swatch.is-active {
+  box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--ink);
+}
+html[data-theme='dark'] .product--themed .product__buy {
+  background: color-mix(in srgb, var(--pt-deep) 88%, #ffffff);
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
+
+/* ---------- Cut-out photos: they're shot on white and blended in with multiply,
+   so in dark mode they sit on a soft light "studio" tile instead of the dark card ---------- */
+html[data-theme='dark'] .spin360__stage,
+html[data-theme='dark'] .pd-size__img,
+html[data-theme='dark'] .pay-item__thumb,
+html[data-theme='dark'] .confirm__thumb {
+  background: #f1ebe4;
+  border-color: transparent;
+}
+html[data-theme='dark'] .pd-size__img {
+  border-radius: 12px;
+}
+html[data-theme='dark'] .spin360__stage img,
+html[data-theme='dark'] .pd-size__img img,
+html[data-theme='dark'] .pay-item__thumb img,
+html[data-theme='dark'] .confirm__thumb img {
+  filter: none;
+}

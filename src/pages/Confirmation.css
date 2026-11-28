@@ -39,7 +39,7 @@
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--accent-text);
 }
 .confirm h1 {
   margin: 0;
@@ -64,8 +64,8 @@
 .confirm__panel {
   width: min(680px, 100%);
   border-radius: 16px;
-  background: var(--white);
-  box-shadow: inset 0 0 0 1px #eae3da, 0 16px 32px -20px #3d1f0d40;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), 0 16px 32px -20px #3d1f0d40;
 }
 .track {
   display: flex;
@@ -118,7 +118,7 @@
   left: calc(50% + 14px);
   right: calc(-50% + 14px);
   height: 2px;
-  background: #e5ded6;
+  background: var(--border);
 }
 .track__step--done::after {
   background: var(--orange) !important;
@@ -131,7 +131,7 @@
   display: grid;
   place-items: center;
   box-shadow: inset 0 0 0 2px #d9d1c7;
-  background: var(--white);
+  background: var(--surface);
   color: var(--white);
 }
 .track__step--done .track__dot {
@@ -170,14 +170,14 @@
   color: var(--grey-cool);
 }
 .track__step--next small {
-  color: #9ca3af;
+  color: var(--placeholder);
 }
 
 .confirm__lines {
   margin: 0;
   padding: 0 28px;
   list-style: none;
-  border-top: 1px solid #efe9e2;
+  border-top: 1px solid var(--border);
 }
 .confirm__lines li {
   display: flex;
@@ -186,15 +186,15 @@
   padding: 16px 0;
 }
 .confirm__lines li + li {
-  border-top: 1px solid #efe9e2;
+  border-top: 1px solid var(--border);
 }
 .confirm__thumb {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
   border-radius: 10px;
-  border: 1px solid #efe9e2;
-  background: var(--white);
+  border: 1px solid var(--border);
+  background: var(--surface);
   overflow: hidden;
 }
 .confirm__thumb img {
@@ -232,7 +232,7 @@
   align-items: flex-end;
   gap: 16px;
   padding: 14px 28px 18px;
-  border-top: 1px solid #efe9e2;
+  border-top: 1px solid var(--border);
 }
 .confirm__meta > div {
   display: flex;
@@ -349,7 +349,7 @@
   align-items: center;
   gap: 16px;
   padding: 0 28px;
-  border-top: 1px solid #efe9e2;
+  border-top: 1px solid var(--border);
 }
 .confirm__body .confirm__lines {
   flex: 1;
@@ -371,7 +371,7 @@
 .confirm__body .confirm__total {
   margin-left: 0;
   padding-left: 16px;
-  border-left: 1px solid #efe9e2;
+  border-left: 1px solid var(--border);
 }
 
 @media (max-width: 700px) {
@@ -384,7 +384,7 @@
   .confirm__body .confirm__meta {
     align-items: stretch;
     padding: 14px 0 18px;
-    border-top: 1px solid #efe9e2;
+    border-top: 1px solid var(--border);
   }
   .confirm__body .confirm__meta > div:first-child:not(.confirm__total) {
     align-items: flex-start;

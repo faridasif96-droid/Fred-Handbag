@@ -20,6 +20,19 @@
   --mint-dot: #00d6a4;
   --white: #ffffff;
 
+  /* Theme colours: these are the ones dark mode swaps (see theme block below) */
+  --surface: #ffffff; /* cards, panels, inputs */
+  --surface-2: #f5f2ef;
+  --border: #eae3da;
+  --field-border: #d1d5db;
+  --placeholder: #9ca3af;
+  --ink-strong: #000000;
+  --accent-text: var(--orange); /* orange used as text */
+  --night: #111827; /* always-dark grounds (footers) */
+  --hero-a: #f7f3ee;
+  --hero-b: #ebe4dc;
+  --hero-c: #b8b4b0;
+
   --grad-nav: linear-gradient(97deg, #752f00 -6%, #a84400 45.8%, #cd804d 108%);
   --grad-collection: linear-gradient(138deg, #d65600 -8.5%, #a34200 56%, #702d00 120.5%);
 
@@ -187,7 +200,7 @@ input {
   filter: drop-shadow(0 10px 12px #00000014);
 }
 .pill--outline {
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
@@ -371,7 +384,7 @@ input {
 .back-pill:hover,
 .back-pill:active,
 .back-pill:focus-visible {
-  color: var(--orange);
+  color: var(--accent-text);
 }
 .back-pill:hover {
   transform: translateX(-3px);

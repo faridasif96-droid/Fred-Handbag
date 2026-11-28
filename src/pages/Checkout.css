@@ -14,7 +14,7 @@
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--accent-text);
 }
 .checkout__head h1 {
   margin: 0;
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border-bottom: 1px solid #efe9e2;
+  border-bottom: 1px solid var(--border);
 }
 .pay-item {
   display: flex;
@@ -60,8 +60,8 @@
   width: 72px;
   height: 72px;
   border-radius: 10px;
-  border: 1px solid #efe9e2;
-  background: var(--white);
+  border: 1px solid var(--border);
+  background: var(--surface);
   overflow: hidden;
 }
 .pay-item__thumb img {
@@ -165,8 +165,8 @@
   gap: 18px;
   padding: 28px;
   border-radius: 16px;
-  border: 1px solid #eae3da;
-  background: var(--white);
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 .pay-card__row {
   display: grid;
@@ -193,20 +193,20 @@
   height: 48px;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid #d1d5db;
-  background: var(--white);
+  border: 1px solid var(--field-border);
+  background: var(--surface);
   font-family: var(--font-sans);
   font-size: 16px;
   color: var(--ink);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .field input::placeholder {
-  color: #9ca3af;
+  color: var(--placeholder);
 }
 .field select {
   appearance: none;
   padding-right: 40px;
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7176' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7176' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   cursor: pointer;
 }
 .field__optional {
@@ -218,7 +218,7 @@
 .pay-card__section {
   margin: 0;
   padding-top: 20px;
-  border-top: 1px solid #efe9e2;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -242,7 +242,7 @@
 .pay-card__totals {
   margin: 0;
   padding-top: 18px;
-  border-top: 1px solid #efe9e2;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -370,7 +370,7 @@
   flex-direction: column;
   gap: 18px;
   padding-left: 32px;
-  border-left: 1px solid #efe9e2;
+  border-left: 1px solid var(--border);
 }
 .pay-card__cols .pay-card__section {
   padding-top: 0;
@@ -389,7 +389,7 @@
     align-self: flex-start;
     margin: 10px 0 -8px -12px;
     padding: 0 12px;
-    color: #000;
+    color: var(--ink-strong);
   }
 }
 @media (max-width: 860px) {
@@ -400,7 +400,7 @@
   .pay-card__col-pay {
     padding: 20px 0 0;
     border-left: 0;
-    border-top: 1px solid #efe9e2;
+    border-top: 1px solid var(--border);
   }
 }
 

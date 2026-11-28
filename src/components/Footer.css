@@ -1,5 +1,5 @@
 .copyright-footer {
-  background: var(--ink);
+  background: var(--night);
   color: var(--white);
 }
 .copyright-footer__inner {
@@ -63,11 +63,11 @@
   width: 1px;
   height: 16px;
   margin: 4px 0 0 4px;
-  background: var(--white);
+  background: var(--surface);
 }
 
 .brand-footer {
-  background: var(--ink);
+  background: var(--night);
   color: var(--white);
   padding: 64px 120px;
   display: flex;
@@ -99,7 +99,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: var(--orange);
+  color: #f0904f; /* light orange: the footer is always dark */
 }
 
 .mobile-footer {

@@ -120,7 +120,7 @@ export const products = [
       deep: '#5B4033',
       band: '#EAD5B8',
       bandText: '#3E2C22',
-      bandMuted: '#7E5E38',
+      bandMuted: '#6E5232',
       bandRule: '#A07A4C',
     },
     name: 'Riviera Clutch',

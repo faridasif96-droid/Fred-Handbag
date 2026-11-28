@@ -10,8 +10,8 @@
   gap: 10px;
   padding: 28px 28px 24px;
   border-radius: 20px;
-  background: var(--white);
-  box-shadow: 0 0 0 1px #e5ded6, 0 24px 48px -16px #3d1f0d4d;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 24px 48px -16px #3d1f0d4d;
   animation: nl-rise 0.4s var(--ease-out, ease) both;
 }
 
@@ -35,7 +35,7 @@
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--accent-text);
 }
 .nl-card h2 {
   margin: 0;

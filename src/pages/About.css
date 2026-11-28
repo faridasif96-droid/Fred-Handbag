@@ -299,7 +299,7 @@ h1.chapter__title {
 .about-icon__price {
   font-weight: 600;
   font-size: 17px;
-  color: var(--orange);
+  color: var(--accent-text);
 }
 /* "Shop now →", same as the homepage's handpicked cards */
 .about-icon__cta {
@@ -307,7 +307,7 @@ h1.chapter__title {
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 14px;
-  color: var(--orange);
+  color: var(--accent-text);
 }
 .about-icon__cta span {
   display: inline-block;
@@ -345,7 +345,7 @@ h1.chapter__title {
   border-radius: 999px;
   background: var(--cream);
   box-shadow: 5px 4px 4px #00000040, 0 4px 4px #00000040;
-  color: var(--orange);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 16px;
   transition: transform 0.15s ease;
@@ -554,7 +554,7 @@ h1.chapter__title {
 
 /* ---------- Hero, matched to Paper's Learn More "hero-intro" ---------- */
 .about-hero {
-  background: linear-gradient(180deg, #f7f3ee 0%, #b8b4b0 207.4%);
+  background: linear-gradient(180deg, var(--hero-a) 0%, var(--hero-c) 207.4%);
 }
 @media (min-width: 1101px) {
   .about-hero {

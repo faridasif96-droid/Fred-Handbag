@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { images } from '../data/images.js';
 import { delay } from '../hooks/useReveal.js';
+import { useTheme } from '../utils/theme.js';
 import './Account.css';
 
 const NAV = ['My Profile', 'My Orders', 'Saved Items', 'Payment Methods', 'Addresses', 'Settings'];
@@ -29,8 +30,42 @@ const PLACEHOLDER = {
   'Saved Items': 'Pieces you save while browsing will be kept here.',
   'Payment Methods': 'Saved cards will appear here once you check out.',
   Addresses: 'Your shipping and billing addresses will appear here.',
-  Settings: 'Email preferences and privacy settings will appear here.',
 };
+
+const APPEARANCE = [
+  { id: 'light', label: 'Light', note: 'Warm cream pages' },
+  { id: 'dark', label: 'Dark', note: 'Easier on the eyes at night' },
+  { id: 'system', label: 'Match device', note: 'Follows your phone or computer' },
+];
+
+/** Light / Dark / Match device. Applies to every page straight away and is remembered in this browser. */
+function Appearance() {
+  const [choice, setChoice] = useTheme();
+  return (
+    <section className="profile-card appearance" aria-labelledby="appearance-title" data-reveal style={delay(100)}>
+      <div>
+        <h2 id="appearance-title">Appearance</h2>
+        <p className="appearance__lead">Choose how FRED HANDBAG looks on this device. It changes every page.</p>
+      </div>
+      <div className="appearance__options" role="radiogroup" aria-labelledby="appearance-title">
+        {APPEARANCE.map((o) => (
+          <label key={o.id} className={`appearance__option appearance__option--${o.id}${choice === o.id ? ' is-active' : ''}`}>
+            <input type="radio" name="appearance" value={o.id} checked={choice === o.id} onChange={() => setChoice(o.id)} />
+            <span className="appearance__swatch" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+            <span className="appearance__text">
+              <strong>{o.label}</strong>
+              <span>{o.note}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <p className="appearance__more">Email preferences and privacy settings will appear here.</p>
+    </section>
+  );
+}
 
 const INVITE_LINK = 'https://fredhandbag.com/invite/ALEXANDRA50';
 
@@ -192,6 +227,8 @@ export default function Account() {
               Save Changes
             </button>
           </form>
+        ) : active === 'Settings' ? (
+          <Appearance />
         ) : active === 'My Orders' ? null : (
           <div className="profile-card profile-card--empty" data-reveal>
             <p>{PLACEHOLDER[active]}</p>
