@@ -383,7 +383,7 @@
 
 @media (max-width: 1100px) {
   .account {
-    padding-inline: 40px;
+    padding-inline: 48px;
     gap: 40px;
   }
   .account__side {
@@ -423,7 +423,7 @@
 @media (max-width: 860px) {
   .account {
     flex-direction: column;
-    padding: 40px 20px 80px;
+    padding: 40px 48px 80px;
   }
   .account__side {
     flex: none;
@@ -455,5 +455,12 @@
   }
   .profile-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: the same 24px side gutter as the other pages */
+@media (max-width: 768px) {
+  .account {
+    padding-inline: 24px;
   }
 }

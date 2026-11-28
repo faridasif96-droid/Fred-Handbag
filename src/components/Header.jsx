@@ -16,8 +16,8 @@ const MOBILE_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/collection', label: 'Shop' },
   { to: '/about', label: 'About' },
-  { to: '/account', label: 'Account' },
   { to: '/cart', label: 'Cart' },
+  { to: '/account', label: 'Account' },
 ];
 
 export default function Header() {

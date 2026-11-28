@@ -6,7 +6,7 @@
 .product__hero {
   display: flex;
   gap: 80px;
-  padding: 32px 80px 64px;
+  padding: 32px 120px 64px; /* same 120px edge as the sections below */
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -851,7 +851,7 @@
   display: flex; /* no extra line-height space under the button */
   max-width: 1440px;
   margin: 0 auto;
-  padding: 41px 80px 0;
+  padding: 41px 120px 0;
 }
 @media (max-width: 1200px) {
   .product__backrow {

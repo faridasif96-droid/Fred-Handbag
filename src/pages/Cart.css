@@ -445,7 +445,7 @@
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .cart {
-    padding-inline: 40px;
+    padding-inline: 48px;
   }
   .cart__layout {
     grid-template-columns: minmax(0, 1fr);
@@ -478,7 +478,7 @@
 /* ---------- Phone ---------- */
 @media (max-width: 768px) {
   .cart {
-    padding: 0 20px 40px;
+    padding: 0 24px 40px; /* same 24px phone gutter as the other pages */
   }
   .cart__back {
     display: inline-flex;
@@ -593,11 +593,11 @@
   .cart-recs__row {
     display: flex;
     gap: 14px;
-    margin-inline: -20px;
-    padding-inline: 20px;
+    margin-inline: -24px;
+    padding-inline: 24px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
+    scroll-padding-inline: 24px;
     scrollbar-width: none;
   }
   .cart-recs__row::-webkit-scrollbar {
@@ -916,7 +916,7 @@
   .cart__back {
     display: inline-flex;
     height: 73px;
-    margin: 0 0 0 -20px;
+    margin: 0 0 0 -24px;
     padding: 18px 23px;
     align-items: flex-start;
   }
