@@ -128,4 +128,12 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
+  /* Slides out of the way while scrolling down to read, back in on scroll up (see Header.jsx) */
+  .site-header {
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+  }
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+    box-shadow: none;
+  }
 }
