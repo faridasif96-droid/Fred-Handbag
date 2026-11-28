@@ -1,0 +1,305 @@
+/* Our Promise: built in the site's system (serif headings, ink body, cream ground, real Fred photographs) */
+.promise {
+  background: var(--cream);
+}
+
+.promise__eyebrow {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* ---------- Hero ---------- */
+.promise-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: center;
+  gap: 80px;
+  min-height: calc(100vh - var(--header-h));
+  padding: 64px 120px 72px;
+  background: linear-gradient(180deg, #f7f3ee 0%, #ebe4dc 100%);
+}
+.promise-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 640px;
+}
+.promise-hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 72px;
+  color: var(--ink);
+}
+.promise-hero h1 i,
+.promise-close h2 i {
+  font-weight: 400;
+}
+.promise-hero p {
+  margin: 0;
+  max-width: 540px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--ink-soft);
+}
+.promise-facts {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 24px 0 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid #d9d0c6;
+}
+.promise-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.promise-facts strong {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+  color: var(--ink);
+}
+.promise-facts span {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-soft);
+}
+.promise-hero__photo {
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 40px 80px -40px #3d1f0d80;
+}
+.promise-hero__photo img,
+.promise-ch__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+.promise-hero__photo:hover img,
+.promise-ch__photo:hover img {
+  transform: scale(1.03);
+}
+
+/* ---------- Chapters ---------- */
+.promise-ch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 96px;
+  padding: 112px 120px;
+  background: var(--white);
+}
+.promise-ch--reverse {
+  background: var(--cream);
+}
+.promise-ch--reverse .promise-ch__photo {
+  order: 2;
+}
+.promise-ch__photo {
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 1;
+}
+.promise-ch__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 540px;
+}
+.promise-ch h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 52px;
+  color: var(--ink);
+}
+.promise-ch__text > p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 29px;
+  color: var(--ink-soft);
+}
+.promise-ch__points,
+.promise-ch__steps {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.promise-ch__points li,
+.promise-ch__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #e5ded6;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--ink);
+}
+.promise-ch__points li::before {
+  content: '';
+  flex: 0 0 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: translateY(-2px);
+}
+.promise-ch__steps {
+  counter-reset: step;
+}
+.promise-ch__steps li {
+  counter-increment: step;
+}
+.promise-ch__steps li::before {
+  content: counter(step);
+  flex: 0 0 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 15px;
+  align-self: center;
+}
+
+/* ---------- Close ---------- */
+.promise-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 120px 120px 128px;
+  background: var(--espresso);
+  text-align: center;
+}
+.promise-close h2 {
+  margin: 0;
+  max-width: 760px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 60px;
+  color: #fbf6f0;
+}
+.promise-close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.promise-close__story {
+  background: transparent;
+  color: #fbf6f0;
+  box-shadow: inset 0 0 0 1.5px #fbf6f0;
+}
+.promise-close__story:hover {
+  background: #fbf6f01a;
+}
+.promise-close :focus-visible {
+  outline-color: #fbf6f0;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .promise-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    gap: 48px;
+    padding: 56px 48px;
+    min-height: 0;
+  }
+  .promise-hero h1 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  .promise-ch {
+    gap: 56px;
+    padding: 88px 48px;
+  }
+  .promise-ch h2 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+  .promise-close {
+    padding: 96px 48px;
+  }
+  .promise-close h2 {
+    font-size: 42px;
+    line-height: 50px;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 768px) {
+  .promise-hero,
+  .promise-ch {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 24px 56px;
+  }
+  .promise-hero h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+  .promise-hero p {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .promise-facts {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .promise-facts li {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .promise-facts strong {
+    flex: 0 0 96px;
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .promise-hero__photo {
+    aspect-ratio: 4 / 5;
+  }
+  .promise-ch--reverse .promise-ch__photo {
+    order: 0;
+  }
+  .promise-ch h2 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+  .promise-ch__text > p {
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .promise-close {
+    padding: 72px 24px 80px;
+  }
+  .promise-close h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .promise-close__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

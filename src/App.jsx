@@ -1,0 +1,85 @@
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Header from './components/Header.jsx';
+import NewsletterModal from './components/NewsletterModal.jsx';
+import { BrandFooter, CopyrightFooter } from './components/Footer.jsx';
+import useReveal from './hooks/useReveal.js';
+import Home from './pages/Home.jsx';
+import Collection from './pages/Collection.jsx';
+import Product from './pages/Product.jsx';
+import Cart from './pages/Cart.jsx';
+import Checkout from './pages/Checkout.jsx';
+import Confirmation from './pages/Confirmation.jsx';
+import Account from './pages/Account.jsx';
+import Features from './pages/Features.jsx';
+import About from './pages/About.jsx';
+import MobilePreview from './pages/MobilePreview.jsx';
+import NotFound from './pages/NotFound.jsx';
+import DevDataToggle from './dev/DevDataToggle.jsx';
+
+const TITLES = {
+  '/': 'FRED HANDBAG — Handcrafted Italian Leather',
+  '/collection': 'The Collection — FRED HANDBAG',
+  '/cart': 'My Cart — FRED HANDBAG',
+  '/checkout': 'Checkout — FRED HANDBAG',
+  '/confirmation': 'Order Confirmed — FRED HANDBAG',
+  '/account': 'My Account — FRED HANDBAG',
+  '/features': 'Our Promise — FRED HANDBAG',
+  '/about': 'The Art of the Handbag — FRED HANDBAG',
+  '/mobile': 'View on Mobile — FRED HANDBAG',
+};
+
+function RouteEffects() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    // Product pages set their own title.
+    if (!pathname.startsWith('/product/')) document.title = TITLES[pathname] || 'FRED HANDBAG';
+  }, [pathname]);
+  return null;
+}
+
+/** Picks the footer that matches each page in the design. */
+function SiteFooter() {
+  const { pathname } = useLocation();
+  if (pathname === '/checkout' || pathname === '/confirmation') return null; // full-screen photo pages
+  if (pathname === '/about') return <BrandFooter />;
+  // Product and cart pages end with a small sign-off on mobile instead of the full footer.
+  const compactOnMobile = pathname === '/cart' || pathname.startsWith('/product/');
+  return <CopyrightFooter mobile={!compactOnMobile} />;
+}
+
+export default function App() {
+  const location = useLocation();
+  useReveal();
+
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <RouteEffects />
+      <Header />
+      <main id="main">
+        <div key={location.pathname} className="page-fade">
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/collection" element={<Collection />} />
+            <Route path="/product/:slug" element={<Product />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/confirmation" element={<Confirmation />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/features" element={<Features />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/mobile" element={<MobilePreview />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
+      </main>
+      <SiteFooter />
+      <NewsletterModal />
+      {import.meta.env.DEV && <DevDataToggle />}
+    </>
+  );
+}

@@ -1,0 +1,134 @@
+.mpreview {
+  min-height: calc(100vh - var(--header-h));
+  background: linear-gradient(180deg, #f7f3ee 0%, #e4ded7 100%);
+  padding: 40px 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 96px;
+}
+
+/* ---------- Text side ---------- */
+.mpreview__intro {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.mpreview__eyebrow {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.mpreview h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 64px;
+  color: var(--ink);
+}
+.mpreview h1 i {
+  font-weight: 400;
+}
+.mpreview__intro p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink-soft);
+}
+.mpreview__pages {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mpreview__chip {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px #e5ded6;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.mpreview__chip:hover {
+  box-shadow: inset 0 0 0 1px var(--orange);
+  color: var(--orange);
+}
+.mpreview__chip.is-active {
+  background: var(--orange);
+  box-shadow: none;
+  color: var(--white);
+}
+.mpreview__back {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+.mpreview__back:hover {
+  color: var(--orange);
+}
+
+/* ---------- Phone ---------- */
+.mpreview__phone {
+  position: relative;
+  flex-shrink: 0;
+  width: 414px; /* 390px screen + 12px bezel each side */
+  height: min(868px, calc(100vh - var(--header-h) - 80px));
+  min-height: 640px;
+  padding: 12px;
+  border-radius: 56px;
+  background: #111827;
+  box-shadow: 0 0 0 2px #2b3445, 0 40px 80px -30px #3d1f0d80, 0 18px 36px -18px #00000059;
+}
+.mpreview__notch {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 1;
+  width: 110px;
+  height: 30px;
+  border-radius: 999px;
+  background: #111827;
+  transform: translateX(-50%);
+}
+.mpreview__screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 44px;
+  background: var(--white);
+}
+
+@media (max-width: 1100px) {
+  .mpreview {
+    padding-inline: 48px;
+    gap: 48px;
+  }
+  .mpreview h1 {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}
+
+/* Phones: no frame needed */
+@media (max-width: 768px) {
+  .mpreview {
+    min-height: 60vh;
+    padding: 48px 24px;
+    justify-content: flex-start;
+  }
+  .mpreview h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}

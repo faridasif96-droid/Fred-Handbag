@@ -1,0 +1,76 @@
+.spin360 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.spin360__stage {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+  cursor: grab;
+  touch-action: pan-y; /* horizontal drags turn the bag; vertical swipes still scroll the page */
+  user-select: none;
+  border-radius: 12px;
+}
+.spin360__stage:active {
+  cursor: grabbing;
+}
+.spin360__stage:focus-visible {
+  outline: 2px solid var(--pt-accent, var(--orange));
+  outline-offset: 2px;
+}
+.spin360__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--spin-zoom, 1)); /* the photos have generous white margins */
+  mix-blend-mode: multiply; /* blends the photos' white backdrop into the card */
+  opacity: 0;
+  pointer-events: none;
+}
+.spin360__stage img.is-active {
+  opacity: 1;
+}
+
+.spin360__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.spin360__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #e5ded6;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.spin360__btn:hover {
+  background: var(--pt-deep, var(--ink));
+  color: var(--white);
+}
+.spin360__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--pt-label, var(--grey-cool));
+  transition: opacity 0.4s ease;
+}
+.spin360__hint.is-quiet {
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .spin360__stage {
+    height: 240px;
+  }
+}

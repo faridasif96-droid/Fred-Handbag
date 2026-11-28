@@ -1,0 +1,19 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Vercel CLI link + its OIDC token
+.vercel
+.env*
+
+# Full-size design exports (~144 MB). The site uses the compressed copies in public/images;
+# regenerate them with `npm run images` from a local copy of this folder.
+design-originals/
+
+# Audit output and the headless Chrome profile it uses (~105 MB)
+.taste-skill/
+
+# Not part of the site
+houston-techno/
+*.url

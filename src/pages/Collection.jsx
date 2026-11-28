@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CartIcon } from '../components/Icons.jsx';
+import { useCart } from '../context/CartContext.jsx';
+import { formatPrice, products } from '../data/products.js';
+import { delay } from '../hooks/useReveal.js';
+import './Collection.css';
+
+/** Adds the bag in its first colour and shows "Added" for a moment. */
+function AddToCart({ product }) {
+  const { add } = useCart();
+  const [added, setAdded] = useState(false);
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const onClick = () => {
+    const { capped } = add(product.slug, product.colors[0].name);
+    setAdded(capped ? 'max' : 'added');
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 1800);
+  };
+
+  return (
+    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={onClick} aria-label={`Add ${product.name} to cart`}>
+      <CartIcon aria-hidden="true" />
+      <span aria-live="polite">{added === 'max' ? 'Max 10 in cart' : added ? 'Added' : 'Add to cart'}</span>
+    </button>
+  );
+}
+
+export default function Collection() {
+  return (
+    <div className="collection">
+      <header className="collection__head" data-reveal>
+        <h1>The Collection</h1>
+        <span className="collection__rule" />
+        <p>
+          A seasonal curation of handcrafted excellence, blending timeless Italian silhouettes with contemporary utility.
+        </p>
+      </header>
+
+      <div className="collection__grid">
+        {products.map((p, i) => {
+          const name = p.name.startsWith('The') ? p.name : `The ${p.name}`;
+          return (
+            <article key={p.slug} className="c-card" data-reveal style={delay((i % 3) * 120)}>
+              <Link to={`/product/${p.slug}`} className="c-card__link" aria-label={`${name}, ${formatPrice(p.price)}`}>
+                <div className="c-card__frame">
+                  {p.pickImage ? (
+                    <div className="c-card__img c-card__img--wide" style={{ '--pick-img': `url(${p.pickImage})` }} />
+                  ) : (
+                    <div className="c-card__img bg-cover" style={{ backgroundImage: `url(${p.cardImage})` }} />
+                  )}
+                </div>
+                <div className="c-card__body">
+                  <h2>{name}</h2>
+                  <div className="c-card__meta">
+                    <span className="c-card__price">{formatPrice(p.price)}</span>
+                    <span className="c-card__badge">{p.badge}</span>
+                  </div>
+                </div>
+              </Link>
+              <div className="c-card__actions">
+                <Link to={`/product/${p.slug}`} className="c-card__cta" tabIndex={-1} aria-hidden="true">
+                  Explore Piece
+                </Link>
+                <AddToCart product={p} />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

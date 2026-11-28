@@ -1,0 +1,128 @@
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { CloseIcon } from './Icons.jsx';
+import './NewsletterModal.css';
+
+const SEEN_KEY = 'fred-newsletter-seen';
+const MIN_DELAY_MS = 8000; // never in the first seconds of a visit
+const SCROLL_SHARE = 0.45; // ...then once the visitor has scrolled this far down the homepage
+
+function alreadySeen() {
+  try {
+    return localStorage.getItem(SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markSeen() {
+  try {
+    localStorage.setItem(SEEN_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Newsletter card. Slides in at the bottom corner once per visitor, after they have scrolled about halfway
+ * down the homepage (or move to leave the page on desktop). It doesn't block the page or take keyboard focus.
+ */
+export default function NewsletterModal() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    // Not inside the mobile preview's phone frame
+    if (pathname !== '/' || alreadySeen() || window.self !== window.top) return undefined;
+    const start = Date.now();
+    const show = () => {
+      if (Date.now() - start < MIN_DELAY_MS) return;
+      setOpen(true);
+      cleanup();
+    };
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= SCROLL_SHARE) show();
+    };
+    const onLeave = (e) => {
+      if (!e.relatedTarget && e.clientY <= 0) show();
+    };
+    function cleanup() {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('mouseout', onLeave);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseout', onLeave);
+    return cleanup;
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  function close() {
+    markSeen();
+    setOpen(false);
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setError('');
+    setDone(true);
+    markSeen();
+    setTimeout(() => setOpen(false), 2200);
+  }
+
+  if (!open) return null;
+
+  return (
+    <aside className="nl-card" role="dialog" aria-labelledby="nl-title">
+        <button className="nl-close" onClick={close} aria-label="Close newsletter popup">
+          <CloseIcon width="18" height="18" />
+        </button>
+        <span className="nl-eyebrow">The Fred letter</span>
+        <h2 id="nl-title">New bags, first.</h2>
+        <p>One email a month: new leather handbags from the Florence studio, before they reach the shop.</p>
+        {done ? (
+          <p className="nl-thanks" role="status">
+            Thank you — you&apos;re on the list.
+          </p>
+        ) : (
+          <form className="nl-form" onSubmit={submit} noValidate>
+            <label htmlFor="nl-email" className="nl-label">
+              Email address
+            </label>
+            <input
+              ref={inputRef}
+              id="nl-email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={!!error}
+              aria-describedby={error ? 'nl-error' : undefined}
+            />
+            {error && (
+              <span id="nl-error" className="nl-error">
+                {error}
+              </span>
+            )}
+            <button type="submit" className="pill pill--orange nl-submit">
+              Subscribe
+            </button>
+          </form>
+        )}
+    </aside>
+  );
+}

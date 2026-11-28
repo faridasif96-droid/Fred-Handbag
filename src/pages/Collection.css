@@ -1,0 +1,211 @@
+/* One layout at every size: cream page, outlined white cards, navy buttons. */
+.collection {
+  background: var(--cream-2);
+}
+
+.collection__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 80px var(--page-x) 56px;
+  text-align: center;
+  color: #1a1a1a;
+}
+.collection__head h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 64px;
+  text-transform: uppercase;
+}
+.collection__rule {
+  width: 80px;
+  height: 1px;
+  background: #7a4a23;
+}
+.collection__head p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--grey-cool);
+}
+
+.collection__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px 32px;
+  padding: 0 var(--page-x) 100px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.c-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 20px;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px #eae3da, 0 16px 32px -20px #3d1f0d40;
+  transition: box-shadow 0.3s ease, transform 0.3s var(--ease-out);
+}
+.c-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px #e0d6ca, 0 22px 40px -20px #3d1f0d59;
+}
+.c-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+.c-card__frame {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.c-card__img {
+  aspect-ratio: 347 / 320;
+  transition: transform 0.8s var(--ease-out);
+}
+.c-card:hover .c-card__img {
+  transform: scale(1.05);
+}
+.c-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.c-card__body h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+.c-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.c-card__price {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 22px;
+  color: var(--navy);
+}
+.c-card__badge {
+  padding: 3px 8px;
+  border: 1px solid #7a4a23;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #7a4a23;
+}
+.c-card__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.c-card__cta,
+.c-card__add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 24px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+}
+.c-card__cta {
+  background: var(--navy);
+  color: var(--white);
+}
+.c-card__cta:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+.c-card__add {
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+  color: var(--navy);
+}
+.c-card__add svg {
+  width: 18px;
+  height: 18px;
+}
+.c-card__add:hover {
+  background: #00437012;
+  transform: translateY(-2px);
+}
+.c-card__add.is-added {
+  background: var(--navy);
+  color: var(--white);
+}
+
+@media (max-width: 1100px) {
+  .collection__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 28px;
+  }
+  .collection__head h1 {
+    font-size: 46px;
+    line-height: 54px;
+  }
+}
+
+@media (max-width: 768px) {
+  .collection__head {
+    padding: 44px 24px 40px;
+    gap: 12px;
+  }
+  .collection__head h1 {
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .collection__rule {
+    width: 60px;
+  }
+  .collection__head p {
+    font-size: 15px;
+  }
+  .collection__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 24px 60px;
+  }
+  .c-card__body h2 {
+    font-size: 22px;
+  }
+  .c-card__price {
+    font-size: 17px;
+  }
+  .c-card:hover,
+  .c-card:hover .c-card__img {
+    transform: none;
+  }
+  .c-card__cta,
+  .c-card__add {
+    font-size: 15px;
+  }
+}
+
+/* Wide photo (Riviera Clutch): whole bag fits, cream blended above and below (matches Paper and the homepage) */
+.c-card__img--wide {
+  background-color: #eed8bd;
+  background-image: linear-gradient(180deg, #edd5b8 0%, #edd5b8 12%, #edd5b800 26%, #efdac100 74%, #efdac1 88%, #efdac1 100%),
+    var(--pick-img);
+  background-size: 100% 100%, 170% auto;
+  background-position: 50% 50%, 46% 50%;
+  background-repeat: no-repeat;
+}

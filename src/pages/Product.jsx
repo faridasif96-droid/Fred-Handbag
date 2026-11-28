@@ -1,0 +1,295 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import QuantityControl from '../components/QuantityControl.jsx';
+import BackPill from '../components/BackPill.jsx';
+import Spin360 from '../components/Spin360.jsx';
+import { BackArrow, TruckIcon } from '../components/Icons.jsx';
+import { MobileSignoff } from '../components/Footer.jsx';
+import { useCart } from '../context/CartContext.jsx';
+import { formatPrice, getProduct, products } from '../data/products.js';
+import NotFound from './NotFound.jsx';
+import { delay } from '../hooks/useReveal.js';
+import { goBack } from '../utils/navigation.js';
+import './Product.css';
+
+const arrow = (d) => () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d.map((path) => <path key={path} d={path} />)}
+  </svg>
+);
+const DELIVERY = [
+  { text: 'Complimentary express shipping worldwide', d: ['M3 7h11v9H3z', 'M14 10h4l3 3v3h-7', 'M5.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0', 'M15.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0'] },
+  { text: '30-day free returns', d: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'] },
+  { text: 'Two-year warranty on hardware', d: ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z', 'm9 12 2 2 4-4'] },
+];
+const SIZE_LABELS = [
+  { label: 'Width', Icon: arrow(['M3 12h18', 'm7 8-4 4 4 4', 'm17 8 4 4-4 4']) },
+  { label: 'Height', Icon: arrow(['M12 3v18', 'm8 7 4-4 4 4', 'm8 17 4 4 4-4']) },
+  { label: 'Depth', Icon: arrow(['M5 19 19 5', 'M5 13v6h6', 'M13 5h6v6']) },
+];
+
+export default function Product() {
+  const { slug } = useParams();
+  const product = getProduct(slug);
+  const navigate = useNavigate();
+  const { add } = useCart();
+
+  const [color, setColor] = useState(product?.colors[0].name);
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const [capped, setCapped] = useState(false); // hit the 10-per-bag limit
+
+  useEffect(() => {
+    if (!product) return;
+    setColor(product.colors[0].name);
+    setQty(1);
+    setAdded(false);
+  }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (product) document.title = `${product.name} — FRED HANDBAG`;
+    return () => {
+      document.title = 'FRED HANDBAG';
+    };
+  }, [product]);
+
+  // Warm the cache for the other colour photos so switching swatches is instant.
+  useEffect(() => {
+    product?.colors.forEach((c) => {
+      if (c.image) new Image().src = c.image;
+    });
+  }, [product]);
+
+  if (!product) return <NotFound />;
+
+  // Each colour can have its own photo; without one, the product's own images are used.
+  const variantImage = product.colors.find((c) => c.name === color)?.image;
+  const mainImage = variantImage || product.image;
+  const mobileImage = variantImage ? null : product.mobileImage;
+
+  // The next three bags in the collection (wrapping round), so every page recommends different pieces.
+  const start = products.findIndex((p) => p.slug === product.slug);
+  const recommended = [1, 2, 3].map((n) => products[(start + n) % products.length]);
+
+  const addToCart = () => {
+    const { capped } = add(product.slug, color, qty);
+    setAdded(false);
+    setCapped(capped);
+    // Re-show the confirmation on every click so the animation replays.
+    requestAnimationFrame(() => setAdded(true));
+  };
+
+  // Per-bag colour mood, fed to the CSS as variables
+  const pers = product.personality;
+  const themeVars = pers
+    ? {
+        '--pt-tint': pers.tint,
+        '--pt-accent': pers.accent,
+        '--pt-label': pers.label,
+        '--pt-tagline': pers.taglineColor,
+        '--pt-deep': pers.deep,
+        '--pt-price': pers.price || pers.deep,
+        '--pt-band': pers.band,
+        '--pt-band-text': pers.bandText,
+        '--pt-band-muted': pers.bandMuted,
+        '--pt-band-rule': pers.bandRule || pers.bandMuted,
+      }
+    : undefined;
+
+  const buyNow = () => {
+    add(product.slug, color, qty);
+    navigate('/checkout');
+  };
+
+  return (
+    <div className={`product${pers ? ' product--themed' : ''}`} style={themeVars}>
+      <div className="product__backrow desktop-only">
+        <BackPill fallback="/collection" />
+      </div>
+      <section className="product__hero">
+        <div className="product__media" data-reveal="fade">
+          <div
+            key={mainImage}
+            className="product__image product__image--swap bg-cover"
+            style={{ backgroundImage: `url(${mainImage})` }}
+            role="img"
+            aria-label={`${product.name} in ${color}`}
+          />
+          {mobileImage && (
+            <div
+              className="product__image product__image--mobile bg-cover"
+              style={{ backgroundImage: `url(${mobileImage})` }}
+              aria-hidden="true"
+            />
+          )}
+          <button className="product__back mobile-only" onClick={() => goBack(navigate, '/collection')} aria-label="Go back">
+            <BackArrow />
+          </button>
+        </div>
+
+        <div className="product__info">
+          <div className="product__titleblock" data-reveal style={delay(80)}>
+            <span className="product__badge desktop-only">{product.badge}</span>
+            <h1>{product.name}</h1>
+            {pers && <p className="product__tagline">{pers.tagline}</p>}
+            <div className="product__pricerow">
+              <span className="product__price">{formatPrice(product.price)}</span>
+              <span className="product__badge-m mobile-only">{product.badge.toUpperCase()}</span>
+            </div>
+          </div>
+
+          <p className="product__desc" data-reveal style={delay(160)}>
+            <span className="desktop-only">{product.description}</span>
+            <span className="mobile-only">{product.mobileDescription || product.description}</span>
+          </p>
+
+          <div className="product__options" data-reveal style={delay(240)}>
+            <fieldset className="product__colors">
+              <legend>
+                Select Color<span className="desktop-only">: {color}</span>
+              </legend>
+              <div className="product__swatches">
+                {product.colors.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    className={`swatch ${c.name === color ? 'is-active' : ''}`}
+                    style={{ '--swatch': c.hex }}
+                    onClick={() => setColor(c.name)}
+                    aria-label={c.name}
+                    aria-pressed={c.name === color}
+                    title={c.name}
+                  />
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="product__qtyblock">
+              <span className="product__label mobile-only">Quantity</span>
+              <div className="product__buyrow">
+                <QuantityControl value={qty} onChange={setQty} className="product__qty" />
+                <button className="btn btn--lg btn--rust product__add" onClick={addToCart}>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <button className="btn btn--lg btn--blue btn--block product__buy" onClick={buyNow}>
+              Buy Now
+            </button>
+
+            {added && (
+              <p className="product__added" role="status">
+                {capped ? 'You have the maximum of 10 of this bag in your cart.' : 'Added to your cart.'} <Link to="/cart">View cart →</Link>
+              </p>
+            )}
+
+            <p className="product__shipping desktop-only">
+              <TruckIcon style={{ color: 'var(--rust)' }} />
+              Complimentary express shipping worldwide
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {pers && (
+        <section className="story-band" aria-label={pers.persona} data-reveal>
+          <span className="story-band__persona">{pers.persona}</span>
+          <blockquote className="story-band__quote">“{pers.story}”</blockquote>
+          <span className="story-band__rule" aria-hidden="true" />
+        </section>
+      )}
+
+      <section className="pdetails" aria-labelledby="pdetails-title">
+        <header className="pdetails__head" data-reveal>
+          <span className="pdetails__eyebrow">The details</span>
+          <h2 id="pdetails-title">Product details</h2>
+        </header>
+        <div className="pdetails__grid">
+          <div className="pd-card pd-size" data-reveal style={delay(80)}>
+            <h3>Bag size</h3>
+            {product.spin ? (
+              <Spin360 key={product.slug} frames={product.spin} alt={product.name} zoom={Math.min(product.cutoutZoom ?? 1.22, 1.06)} />
+            ) : (
+              <div className="pd-size__img" style={{ '--zoom': product.cutoutZoom ?? 1.22 }}>
+                <img src={product.cutout} alt={`${product.name}, front view`} loading="lazy" />
+              </div>
+            )}
+            <dl className="pd-size__stats">
+              {SIZE_LABELS.map(({ label, Icon }, i) => (
+                <div key={label}>
+                  <Icon />
+                  <dt>{label}</dt>
+                  <dd>{product.size.cm[i]} cm</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="pd-size__note">{product.size.note}</p>
+          </div>
+          <div className="pd-card pd-specs" data-reveal style={delay(180)}>
+            <h3>Materials &amp; care</h3>
+            <dl>
+              {product.specs.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>{product.details.care}</p>
+            <div className="pd-delivery">
+              <span className="pd-delivery__title">Delivery &amp; returns</span>
+              <ul>
+                {DELIVERY.map(({ text, d }) => (
+                  <li key={text}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {d.map((path) => <path key={path} d={path} />)}
+                    </svg>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="recs" aria-labelledby="recs-title">
+        <header className="recs__head" data-reveal>
+          <div>
+            <span className="recs__eyebrow">You may also like</span>
+            <h2 id="recs-title">Recommended for you</h2>
+          </div>
+          <Link to="/collection" className="recs__all">
+            View all <span aria-hidden="true">→</span>
+          </Link>
+        </header>
+        <div className="recs__list">
+          {recommended.map((p, i) => (
+            <Link
+              key={p.slug}
+              to={`/product/${p.slug}`}
+              className="rec-card"
+              data-reveal
+              style={delay(i * 110)}
+              aria-label={`${p.name}, ${formatPrice(p.price)}`}
+            >
+              <div className="rec-card__img">
+                <img src={p.cardImage} alt="" loading="lazy" />
+              </div>
+              <div className="rec-card__body">
+                <h3>{p.shortName}</h3>
+                <span>{formatPrice(p.price)}</span>
+              </div>
+              <span className="rec-card__cta">
+                Shop now <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <MobileSignoff />
+    </div>
+  );
+}

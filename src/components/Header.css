@@ -1,0 +1,221 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px 0 26px;
+  background: var(--grad-nav);
+  transition: box-shadow 0.3s ease;
+}
+.site-header.is-scrolled {
+  box-shadow: 0 6px 20px #00000033;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  padding-top: 4px;
+  transition: opacity 0.2s ease;
+}
+.site-header__logo:hover {
+  opacity: 0.85;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  height: 52px;
+  padding: 5px 20px;
+  border-radius: 5px;
+  background: var(--navy);
+  box-shadow: 0 4px 10px #00000040, 0 2px 2px #00000040;
+}
+
+.site-nav__link {
+  position: relative;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+/* Underline grows from the left on hover, stays for the current page. */
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-nav__link:hover::after,
+.site-nav__link.active::after {
+  transform: scaleX(1);
+}
+
+.site-nav__cart {
+  position: relative;
+  display: inline-flex;
+  color: var(--white);
+  transition: transform 0.25s var(--ease-out);
+}
+.site-nav__cart:hover {
+  transform: translateY(-2px);
+}
+
+.site-nav__badge {
+  position: absolute;
+  top: -9px;
+  right: -11px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  animation: badge-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+}
+
+.site-header__menu {
+  position: relative;
+  color: var(--white);
+  display: inline-flex;
+}
+.site-header__menu .site-nav__badge {
+  top: -8px;
+  right: -10px;
+}
+
+/* ---------- Mobile drawer ---------- */
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #00000066;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 60;
+}
+.mobile-menu-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(286px, 80vw);
+  overflow-y: auto;
+  background: var(--white);
+  z-index: 61;
+  padding: 44px 28px;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  box-shadow: 8px 0 24px #0000001f;
+}
+.mobile-menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.4s var(--ease-out), visibility 0s;
+}
+
+.mobile-menu__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-left: -10px;
+}
+.mobile-menu__logo {
+  filter: drop-shadow(0 4px 4px #00000026);
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.mobile-menu__links a {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: #000;
+  transition: color 0.2s ease, transform 0.25s var(--ease-out);
+}
+.mobile-menu__links a:active {
+  transform: translateX(4px);
+}
+.mobile-menu__links a.active {
+  color: var(--orange);
+}
+/* Links slide in one after another when the menu opens. */
+.mobile-menu.is-open .mobile-menu__links a {
+  animation: menu-link-in 0.45s var(--ease-out) backwards;
+  animation-delay: calc(120ms + var(--i, 0) * 45ms);
+}
+@keyframes menu-link-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 769px) {
+  .site-header {
+    padding-inline: 20px;
+  }
+  .site-nav {
+    gap: 18px;
+  }
+  .site-nav__link {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0 46px 0 16px;
+    background: none;
+  }
+  /* Translucent blur lives on a pseudo-element: putting backdrop-filter on the header
+     itself would trap the fixed-position menu inside the 86px bar. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #752f00cc;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}

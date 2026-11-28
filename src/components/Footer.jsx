@@ -1,0 +1,103 @@
+import { Link } from 'react-router-dom';
+import { CopyrightIcon, FacebookIcon, InstagramIcon, XIcon } from './Icons.jsx';
+import './Footer.css';
+
+const PhoneIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="6" y="2" width="12" height="20" rx="2.5" />
+    <path d="M11 18h2" />
+  </svg>
+);
+
+/**
+ * Slim dark footer from the Collection / Features designs, used site-wide on desktop.
+ * `mobile` controls whether the full mobile footer shows on phones
+ * (product and cart pages use a small sign-off instead).
+ */
+export function CopyrightFooter({ mobile = true }) {
+  return (
+    <footer className={`copyright-footer ${mobile ? '' : 'copyright-footer--desktop-only'}`}>
+      <div className="copyright-footer__inner desktop-only">
+        <nav className="copyright-footer__links" aria-label="Footer">
+          <Link to="/collection">Collection</Link>
+          <Link to="/features">Our Promise</Link>
+          <Link to="/about">About</Link>
+          <Link to="/account">Account</Link>
+          <Link to="/mobile" className="footer-mobile-link">
+            <PhoneIcon />
+            View mobile
+          </Link>
+        </nav>
+        <p className="copyright-footer__legal">
+          <span>Copyright</span>
+          <CopyrightIcon />
+          <span>2026 Farid Asif</span>
+          <span className="copyright-footer__rule" aria-hidden="true" />
+          <span>All Rights Reserved</span>
+        </p>
+      </div>
+      {mobile && <MobileFooter />}
+    </footer>
+  );
+}
+
+/** Full footer from the "Learn more" design. */
+export function BrandFooter() {
+  return (
+    <footer className="brand-footer">
+      <div className="brand-footer__row desktop-only">
+        <span className="brand-footer__name">FRED HANDBAG</span>
+        <nav className="brand-footer__links" aria-label="Footer">
+          <Link to="/">Home</Link>
+          <Link to="/collection">Collection</Link>
+          <Link to="/features">Our Promise</Link>
+          <Link to="/account">Account</Link>
+          <Link to="/about">About</Link>
+          <Link to="/mobile" className="footer-mobile-link">
+            <PhoneIcon />
+            View mobile
+          </Link>
+        </nav>
+      </div>
+      <div className="brand-footer__row desktop-only">
+        <span className="brand-footer__legal">© 2026 FRED HANDBAG. ALL RIGHTS RESERVED.</span>
+        <span className="brand-footer__est">ESTABLISHED 2024</span>
+      </div>
+      <MobileFooter />
+    </footer>
+  );
+}
+
+/** Dark mobile footer from the mobile homepage design. */
+export function MobileFooter() {
+  return (
+    <div className="mobile-footer mobile-only">
+      <nav className="mobile-footer__links" aria-label="Footer">
+        <Link to="/collection">Collection</Link>
+        <Link to="/features">Promise</Link>
+        <Link to="/about">About</Link>
+        <Link to="/account">Account</Link>
+      </nav>
+      <div className="mobile-footer__social">
+        <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <InstagramIcon />
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+          <FacebookIcon />
+        </a>
+        <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
+          <XIcon />
+        </a>
+      </div>
+      <div className="mobile-footer__meta">
+        <span>EST. 2024 • FRED HANDBAG</span>
+        <small>VIA DE&apos; TORNABUONI, FIRENZE, ITALY</small>
+      </div>
+    </div>
+  );
+}
+
+/** Small "EST. 2024" sign-off at the bottom of mobile product and cart pages. */
+export function MobileSignoff() {
+  return <p className="mobile-signoff mobile-only">EST. 2024 • FRED HANDBAG</p>;
+}

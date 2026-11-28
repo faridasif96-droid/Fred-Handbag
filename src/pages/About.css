@@ -1,0 +1,574 @@
+.about {
+  background: var(--cream);
+  overflow-x: clip;
+}
+.about i {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ---------- Chapter heading block (orange, runs off one page edge) ---------- */
+.chapter {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--orange);
+  box-shadow: 0 12px 24px -8px #3d1f0d59;
+  color: var(--white);
+}
+.chapter::after {
+  /* fine inner frame, open on the side that touches the page edge */
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ffffff59;
+  pointer-events: none;
+}
+.chapter--left {
+  padding: 32px 72px 38px 120px;
+}
+.chapter--left::after {
+  left: -1px;
+  border-left: 0;
+}
+.chapter--right {
+  align-self: flex-end;
+  padding: 28px 120px 34px 64px;
+}
+.chapter--right::after {
+  right: -1px;
+  border-right: 0;
+}
+.chapter__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #fff4ec;
+}
+.chapter__eyebrow em {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.chapter__eyebrow span {
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+}
+.chapter__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 64px;
+  letter-spacing: -0.01em;
+}
+h1.chapter__title {
+  font-size: clamp(48px, 4.4vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1101px) {
+  h1.chapter__title {
+    white-space: nowrap;
+  }
+}
+
+.about-circle {
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: drop-shadow(5px 7px 3.7px #00000040) drop-shadow(0 4px 2px #00000040);
+}
+.about-rule {
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: var(--orange);
+}
+
+/* ---------- Hero ---------- */
+.about-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 96px 120px 112px 0;
+}
+.about-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  min-width: 0;
+}
+.about-hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 120px;
+}
+.about-hero__intro p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.about-hero__photo {
+  width: clamp(360px, 30vw, 460px);
+}
+
+/* ---------- Our Craft ---------- */
+.about-craft {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 96px 0 120px;
+  background: #003f6b;
+  color: var(--white);
+}
+.about-craft__body {
+  display: flex;
+  align-items: center;
+  gap: 96px;
+  padding-inline: 120px;
+}
+.about-craft__photo {
+  width: 520px;
+}
+.about-craft__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.about-craft__headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 62px;
+  letter-spacing: -0.01em;
+}
+.about-pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid #ffffff33;
+}
+.about-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding-block: 28px;
+  border-top: 1px solid #ffffff33;
+}
+.about-pillar__icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(5px 7px 3.7px #00000040) drop-shadow(0 4px 2px #00000040);
+}
+.about-pillar__icon svg {
+  width: 26px;
+  height: 26px;
+}
+.about-pillar h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 32px;
+}
+.about-pillar p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #ffffffd9;
+}
+
+/* ---------- Quote ---------- */
+.about-quote {
+  padding: 140px 120px;
+  background: var(--cocoa);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  text-align: center;
+}
+.about-quote__rule {
+  width: 80px;
+  height: 2px;
+  background: var(--orange);
+}
+.about-quote blockquote {
+  margin: 0;
+  max-width: 960px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 42px;
+  line-height: 1.4;
+  color: var(--white);
+}
+.about-quote cite {
+  padding: 14px 28px;
+  background: var(--orange);
+  box-shadow: 0 12px 24px -8px #00000066;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ---------- Meet the Icons ---------- */
+.about-icons {
+  padding: 120px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+.about-icons__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-right: 120px;
+}
+.about-icons__more {
+  flex-shrink: 0;
+  padding-bottom: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.about-icons__more:hover {
+  border-color: var(--ink);
+}
+.about-icons__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding-inline: 120px;
+}
+.about-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-icon__img {
+  aspect-ratio: 378 / 480;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  box-shadow: 0 16px 32px -12px #3d1f0d4d;
+  transition: transform 0.3s var(--ease-out, ease), box-shadow 0.3s ease;
+}
+.about-icon:hover .about-icon__img {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -14px #3d1f0d66;
+}
+.about-icon h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--ink);
+}
+.about-icon__price {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--orange);
+}
+/* "Shop now →", same as the homepage's handpicked cards */
+.about-icon__cta {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--orange);
+}
+.about-icon__cta span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+.about-icon:hover .about-icon__cta span {
+  transform: translateX(4px);
+}
+
+/* ---------- CTA ---------- */
+.about-cta {
+  padding: 80px 120px;
+  background: var(--orange);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.about-cta h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 58px;
+}
+.about-cta p {
+  margin: 0;
+  font-size: 18px;
+  opacity: 0.9;
+}
+.about-cta__btn {
+  flex-shrink: 0;
+  padding: 20px 40px;
+  border-radius: 999px;
+  background: var(--cream);
+  box-shadow: 5px 4px 4px #00000040, 0 4px 4px #00000040;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.15s ease;
+}
+.about-cta__btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Tablet / small laptop ---------- */
+@media (max-width: 1100px) {
+  .about-hero {
+    padding-right: 48px;
+    gap: 40px;
+  }
+  .about-hero__intro {
+    padding-left: 48px;
+  }
+  .about-hero__intro p {
+    font-size: 19px;
+  }
+  .about-hero__photo {
+    width: 340px;
+  }
+  .chapter--left {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .chapter--right {
+    padding-right: 48px;
+  }
+  .chapter__title {
+    font-size: 44px;
+    line-height: 52px;
+  }
+  h1.chapter__title {
+    font-size: 48px;
+  }
+  .about-craft__body {
+    padding-inline: 48px;
+    gap: 48px;
+  }
+  .about-craft__photo {
+    width: 340px;
+  }
+  .about-craft__headline {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .about-icons__head {
+    padding-right: 48px;
+  }
+  .about-icons__grid {
+    padding-inline: 48px;
+    gap: 24px;
+  }
+  .about-quote,
+  .about-cta {
+    padding-inline: 48px;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 768px) {
+  .about-hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    padding: 48px 0 64px;
+  }
+  .about-hero__text {
+    gap: 28px;
+  }
+  .chapter--left {
+    padding: 22px 32px 26px 24px;
+  }
+  .chapter--right {
+    padding: 22px 24px 26px 32px;
+  }
+  .chapter::after {
+    inset: 8px;
+  }
+  .chapter--left::after {
+    left: -1px;
+  }
+  .chapter--right::after {
+    right: -1px;
+  }
+  .chapter__eyebrow {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .chapter__eyebrow em {
+    font-size: 16px;
+  }
+  .chapter__eyebrow span {
+    width: 24px;
+  }
+  .chapter__title,
+  h1.chapter__title {
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .about-hero__intro {
+    padding-inline: 24px;
+    gap: 20px;
+  }
+  .about-hero__intro p {
+    font-size: 17px;
+  }
+  .about-hero__photo {
+    width: min(300px, 80vw);
+    align-self: center;
+  }
+
+  .about-craft {
+    padding: 64px 0 72px;
+    gap: 40px;
+  }
+  .about-craft__body {
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: 24px;
+    gap: 40px;
+  }
+  .about-craft__photo {
+    width: min(280px, 75vw);
+    align-self: center;
+  }
+  .about-craft__text {
+    gap: 24px;
+  }
+  .about-craft__headline {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .about-pillar {
+    gap: 18px;
+    padding-block: 22px;
+  }
+  .about-pillar__icon {
+    width: 44px;
+    height: 44px;
+  }
+  .about-pillar__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .about-pillar h4 {
+    font-size: 21px;
+    line-height: 28px;
+  }
+  .about-pillar p {
+    font-size: 15px;
+  }
+
+  .about-quote {
+    padding: 72px 24px;
+    gap: 28px;
+  }
+  .about-quote blockquote {
+    font-size: 26px;
+  }
+  .about-quote cite {
+    font-size: 12px;
+    padding: 12px 18px;
+  }
+
+  .about-icons {
+    padding: 64px 0;
+    gap: 40px;
+  }
+  .about-icons__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-right: 0;
+  }
+  .about-icons__more {
+    margin-left: 24px;
+  }
+  .about-icons__grid {
+    grid-template-columns: 1fr;
+    padding-inline: 24px;
+  }
+
+  .about-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 56px 24px;
+  }
+  .about-cta h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+/* Wide photo (Riviera Clutch): whole bag fits, cream blended above and below (matches Paper) */
+.about-icon__img--wide {
+  background-color: #eed8bd;
+  background-image: linear-gradient(180deg, #edd5b8 0%, #edd5b8 16%, #edd5b800 28%, #efdac100 72%, #efdac1 84%, #efdac1 100%),
+    var(--pick-img);
+  background-size: 100% 100%, 200% auto;
+  background-position: 50% 50%, 46% 50%;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Hero, matched to Paper's Learn More "hero-intro" ---------- */
+.about-hero {
+  background: linear-gradient(180deg, #f7f3ee 0%, #b8b4b0 207.4%);
+}
+@media (min-width: 1101px) {
+  .about-hero {
+    gap: 64px;
+  }
+  .about-hero .chapter--left {
+    padding: 36px 72px 44px 120px;
+  }
+  .about-hero h1.chapter__title {
+    font-size: 72px;
+    line-height: 80px;
+    color: #f5f0ebf7;
+  }
+  .about-hero__photo {
+    width: 500px;
+  }
+}

@@ -1,0 +1,118 @@
+/* Newsletter card: slides in at the bottom corner, never covers the page centre or takes focus */
+.nl-card {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  width: min(380px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 28px 24px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px #e5ded6, 0 24px 48px -16px #3d1f0d4d;
+  animation: nl-rise 0.4s var(--ease-out, ease) both;
+}
+
+.nl-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+.nl-close:hover {
+  background: #0000000d;
+}
+
+.nl-eyebrow {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.nl-card h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 34px;
+  color: var(--ink);
+}
+.nl-card > p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-soft);
+}
+
+.nl-form {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nl-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+.nl-form input {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--grey);
+  font-size: 16px;
+  color: var(--ink);
+}
+.nl-form input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+.nl-error {
+  color: #b42318;
+  font-size: 14px;
+}
+.nl-submit {
+  margin-top: 6px;
+  width: 100%;
+  height: 52px;
+}
+
+.nl-thanks {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+@keyframes nl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (max-width: 600px) {
+  .nl-card {
+    right: 16px;
+    bottom: 16px;
+    padding: 24px 20px 20px;
+  }
+  .nl-card h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-card {
+    animation: none;
+  }
+}

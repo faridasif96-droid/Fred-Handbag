@@ -1,0 +1,425 @@
+.checkout {
+  min-height: calc(100vh - var(--header-h));
+  background: var(--cream);
+  padding: 24px 120px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.checkout__head h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--ink);
+}
+
+.checkout__body {
+  display: flex;
+  gap: 40px;
+  align-items: stretch;
+}
+.checkout__photo {
+  flex: 0 0 420px;
+  min-width: 0;
+  /* Runs the full height of the payment card beside it */
+  align-self: stretch;
+  min-height: 520px;
+  border-radius: 16px;
+  box-shadow: 0 16px 32px -12px #3d1f0d4d;
+}
+
+/* ---------- Order row ---------- */
+.pay-card__items {
+  margin: 0;
+  padding: 0 0 20px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-bottom: 1px solid #efe9e2;
+}
+.pay-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pay-item__thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  border: 1px solid #efe9e2;
+  background: var(--white);
+  overflow: hidden;
+}
+.pay-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.pay-item__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pay-item__info strong {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--ink);
+}
+.pay-item__info span {
+  font-size: 14px;
+  color: var(--grey-cool);
+}
+.pay-item__thumb--photo img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.pay-item__warn {
+  font-weight: 600;
+  color: #b42318 !important;
+}
+.pay-item__price {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pay-card__totals dd {
+  font-variant-numeric: tabular-nums;
+}
+.pay-card__blocked {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: #b42318;
+}
+.pay-card__blocked a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.pay-card__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* Narrow phones: give the bag name the width; the price moves under it */
+@media (max-width: 400px) {
+  .pay-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      'thumb info'
+      'thumb price';
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: start;
+  }
+  .pay-item__thumb {
+    grid-area: thumb;
+    width: 56px;
+    height: 56px;
+  }
+  .pay-item__info {
+    grid-area: info;
+  }
+  .pay-item__info strong {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .pay-item__price {
+    grid-area: price;
+  }
+}
+.pay-card__items + .pay-card__section {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- Payment card ---------- */
+.pay-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #eae3da;
+  background: var(--white);
+}
+.pay-card__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field label {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field input::placeholder {
+  color: #9ca3af;
+}
+.field select {
+  appearance: none;
+  padding-right: 40px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7176' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  cursor: pointer;
+}
+.field__optional {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--grey-cool);
+}
+.pay-card__section {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid #efe9e2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.pay-card__section h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--ink);
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #b3470026;
+}
+
+.pay-card__totals {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid #efe9e2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pay-card__totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.pay-card__totals dt {
+  font-size: 15px;
+  color: var(--grey-cool);
+}
+.pay-card__totals dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+.pay-card__totals .pay-card__total {
+  padding-top: 6px;
+}
+.pay-card__total dt,
+.pay-card__total dd {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.pay-card__btn {
+  height: 56px;
+  border-radius: 12px;
+  background: var(--orange);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: filter 0.2s ease, transform 0.2s var(--ease-out);
+}
+.pay-card__btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ---------- Empty cart ---------- */
+.checkout--empty {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+.checkout--empty h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 40px;
+  color: var(--ink);
+}
+.checkout--empty p {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .checkout {
+    padding-inline: 48px;
+  }
+  /* Not enough room for the photo beside a two-column form */
+  .checkout__photo {
+    display: none;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 860px) {
+  .checkout {
+    padding: 32px 20px 48px;
+    gap: 20px;
+  }
+  .checkout__head h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .checkout__body {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .checkout__photo {
+    display: block;
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .pay-card {
+    flex-basis: auto;
+    padding: 22px;
+  }
+  .pay-card__total dt,
+  .pay-card__total dd {
+    font-size: 22px;
+  }
+}
+
+.pay-card__section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Shipping on the left; payment, totals and Pay on the right */
+.pay-card__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+.pay-card__col-pay {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 32px;
+  border-left: 1px solid #efe9e2;
+}
+.pay-card__cols .pay-card__section {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Phone: one column (after the base rules above) */
+@media (max-width: 768px) {
+  /* Back arrow under the header, like the cart page */
+  .checkout {
+    padding-top: 0;
+  }
+  .checkout__back {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: 10px 0 -8px -12px;
+    padding: 0 12px;
+    color: #000;
+  }
+}
+@media (max-width: 860px) {
+  .pay-card__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .pay-card__col-pay {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid #efe9e2;
+  }
+}
+
+/* Desktop back pill above the heading */
+@media (min-width: 769px) {
+  .checkout {
+    padding-top: 41px;
+  }
+}
+
+/* Phone back arrow: its own row under the nav (matches Paper) */
+@media (max-width: 768px) {
+  .checkout__back {
+    height: 73px;
+    margin: 0 0 -10px -20px;
+    padding: 18px 23px;
+    align-items: flex-start;
+  }
+  .checkout__back svg {
+    width: 42px;
+    height: 37px;
+  }
+}

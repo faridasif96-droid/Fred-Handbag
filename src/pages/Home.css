@@ -1,0 +1,511 @@
+.home {
+  background: var(--cream);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, calc(100vh - var(--header-h)), 760px);
+  padding: 80px 120px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Photo fills the right side and melts into the cream on its left edge. */
+.hero__media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 64%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+}
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+  animation: hero-settle 1.8s var(--ease-out) both;
+}
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+.hero__content {
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.hero__eyebrow,
+.featured__eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--chestnut);
+}
+.hero p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+/* "Our story" as a white button beside the orange one */
+.hero__story {
+  gap: 8px;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.hero__story:hover {
+  background: var(--white);
+}
+.hero__story span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+.hero__story:hover span {
+  transform: translateX(4px);
+}
+.hero__link,
+.featured__all {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.hero__link span,
+.featured__all span,
+.pick-card__cta span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+.hero__link:hover span,
+.featured__all:hover span,
+.pick-card:hover .pick-card__cta span {
+  transform: translateX(4px);
+}
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 24px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid #1118271a;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--grey);
+}
+.hero__trust li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero__trust li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* ---------- Featured bags ---------- */
+.featured {
+  /* Full width, same side padding as the info cards below so their edges line up */
+  padding: 96px 120px 24px;
+}
+.featured__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.featured__head h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.featured__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.featured__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.pick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--ink);
+}
+.pick-card__img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cream-2);
+  transition: box-shadow 0.4s var(--ease-out);
+}
+.pick-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+/* Wide photo (Riviera Clutch): scaled so the whole bag fits, cream blended above and below (matches Paper) */
+.pick-card__img--wide {
+  background: #eed8bd;
+}
+.pick-card__wide {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, #edd5b8 0%, #edd5b8 16%, #edd5b800 28%, #efdac100 72%, #efdac1 84%, #efdac1 100%),
+    var(--pick-img);
+  background-size: 100% 100%, 200% auto;
+  background-position: 50% 50%, 46% 50%;
+  background-repeat: no-repeat;
+  transition: transform 0.9s var(--ease-out);
+}
+.pick-card:hover .pick-card__wide {
+  transform: scale(1.05);
+}
+.pick-card:hover .pick-card__img {
+  box-shadow: 0 20px 40px #2d140926;
+}
+.pick-card:hover .pick-card__img img {
+  transform: scale(1.05);
+}
+.pick-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #ffffffe6;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--espresso);
+}
+.pick-card__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pick-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.pick-card__price {
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--chestnut);
+}
+.pick-card__cta {
+  margin-top: -8px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--orange);
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .featured {
+    padding-inline: 48px;
+  }
+  .hero {
+    min-height: 560px;
+  }
+  .hero__media {
+    width: 58%;
+  }
+  .hero__media img {
+    object-position: 62% 60%;
+  }
+  .hero__content {
+    max-width: 380px;
+  }
+  .hero h1 {
+    font-size: 46px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .featured__list {
+    gap: 20px;
+  }
+  .pick-card h3 {
+    font-size: 19px;
+  }
+}
+
+/* Phones: photo on top, text underneath; featured bags become a swipeable row. */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0 0 48px;
+  }
+  .hero__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 340px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  .hero__media img {
+    object-position: 50% 70%;
+  }
+  .hero__content {
+    max-width: none;
+    margin-top: -24px;
+    padding: 0 24px;
+    gap: 16px;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .hero__actions {
+    gap: 12px;
+  }
+  .hero__trust {
+    margin-top: 12px;
+    gap: 8px 16px;
+    font-size: 12px;
+  }
+
+  .featured {
+    padding: 56px 0 48px;
+  }
+  .featured__head {
+    padding: 0 24px;
+    margin-bottom: 24px;
+  }
+  .featured__head h2 {
+    font-size: 28px;
+  }
+  .featured__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .featured__actions {
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .featured__list {
+    display: flex;
+    gap: 16px;
+    padding: 0 24px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  .featured__list::-webkit-scrollbar {
+    display: none;
+  }
+  .pick-card {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    gap: 12px;
+  }
+  .pick-card h3 {
+    font-size: 18px;
+  }
+  .pick-card__price {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Pillar cards ---------- */
+.home-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 56px 120px 72px;
+}
+.home-pillars > div {
+  display: flex;
+}
+.home-pillar {
+  flex: 1;
+  min-height: 260px;
+  padding: 24px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--white);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.home-pillar:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px #00000030;
+}
+.home-pillar__icon {
+  transition: transform 0.4s var(--ease-out);
+}
+.home-pillar:hover .home-pillar__icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+.home-pillar--espresso {
+  background: var(--espresso);
+}
+.home-pillar--navy {
+  background: var(--navy);
+}
+.home-pillar--chestnut {
+  background: var(--chestnut);
+}
+.home-pillar__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+}
+.home-pillar h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+}
+.home-pillar p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffffcc;
+}
+
+@media (max-width: 1100px) {
+  .home-pillars {
+    padding-inline: 48px;
+  }
+  .home-pillars {
+    gap: 16px;
+  }
+  .home-pillar {
+    min-height: 220px;
+  }
+  .home-pillar h2 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .home {
+    background: var(--cream-mobile);
+  }
+}
+
+.m-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 24px;
+  background: #f5f2ef;
+  border-block: 1px solid var(--line);
+}
+.m-chip {
+  padding: 10px 16px;
+  border-radius: 100px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.m-story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 80px 32px;
+  text-align: center;
+}
+.m-story h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  color: #1a1a1a;
+}
+.m-story p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--grey-cool);
+}
+.m-story__cta {
+  width: 160px;
+  padding: 2px 0;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.m-lifestyle {
+  height: 450px;
+}
