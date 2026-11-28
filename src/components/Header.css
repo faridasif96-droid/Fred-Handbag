@@ -127,10 +127,5 @@
     background: #752f00cc;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    transition: background-color 0.3s ease;
-  }
-  /* Once the page scrolls, the bar turns almost solid so text underneath doesn't show through */
-  .site-header.is-scrolled::before {
-    background: #752f00f5;
   }
 }
