@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
+import BottomNav from './components/BottomNav.jsx';
 import NewsletterModal from './components/NewsletterModal.jsx';
 import { BrandFooter, CopyrightFooter } from './components/Footer.jsx';
 import useReveal from './hooks/useReveal.js';
@@ -78,6 +79,7 @@ export default function App() {
         </div>
       </main>
       <SiteFooter />
+      <BottomNav />
       <NewsletterModal />
       {import.meta.env.DEV && <DevDataToggle />}
     </>

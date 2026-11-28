@@ -6,7 +6,7 @@ import { devDataState } from '../context/CartContext.jsx';
 const wrap = {
   position: 'fixed',
   left: '50%',
-  bottom: 16,
+  bottom: window.innerWidth <= 768 ? 80 : 16, // clear the phone tab bar
   transform: 'translateX(-50%)',
   zIndex: 9999,
   display: 'flex',

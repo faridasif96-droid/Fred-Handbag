@@ -1,0 +1,99 @@
+/* Phone tab bar: fixed to the bottom of the screen (hidden from 769px up by .mobile-only) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50; /* under the slide-out menu (60/61), over the page */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* clear the iPhone home bar */
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 -1px 0 var(--border), 0 -8px 24px -12px #3d1f0d2e;
+}
+
+.bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--grey);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+/* Short bar above the current tab */
+.bottom-nav__item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--orange);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.25s var(--ease-out);
+}
+.bottom-nav__item.is-active {
+  color: var(--accent-text);
+}
+.bottom-nav__item.is-active::before {
+  transform: translateX(-50%) scaleX(1);
+}
+.bottom-nav__item:active .bottom-nav__icon {
+  transform: scale(0.9);
+}
+.bottom-nav__item:focus-visible {
+  outline-offset: -4px;
+}
+
+.bottom-nav__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  transition: transform 0.15s ease;
+}
+.bottom-nav__item.is-active svg {
+  stroke-width: 2.2;
+}
+
+.bottom-nav__label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.02em;
+}
+
+.bottom-nav__badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--orange);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  animation: badge-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav__badge {
+    animation: none;
+  }
+}

@@ -43,6 +43,7 @@
 
   --page-x: 80px;
   --header-h: 86px;
+  --bottom-nav-h: 64px; /* phone tab bar (components/BottomNav) */
 }
 
 *,
@@ -361,6 +362,8 @@ input {
   }
   body {
     background: var(--cream-mobile);
+    /* room for the fixed tab bar, so nothing ends up hidden behind it */
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
   }
 }
 

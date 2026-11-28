@@ -102,7 +102,7 @@
 @media (max-width: 600px) {
   .nl-card {
     right: 16px;
-    bottom: 16px;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px); /* above the tab bar */
     padding: 24px 20px 20px;
   }
   .nl-card h2 {
