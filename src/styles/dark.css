@@ -87,20 +87,9 @@ html[data-theme='dark'] .profile-msg--error {
 html[data-theme='dark'] .profile-msg--ok {
   color: #6ee7a0;
 }
-html[data-theme='dark'] .c-card__badge,
 html[data-theme='dark'] .product__badge-m {
   color: #d9a77e;
   border-color: #d9a77e;
-}
-html[data-theme='dark'] .collection__rule {
-  background: #d9a77e;
-}
-html[data-theme='dark'] .c-card__add {
-  color: #9cc7ec;
-  box-shadow: inset 0 0 0 1.5px #9cc7ec;
-}
-html[data-theme='dark'] .c-card__add:hover {
-  background: #9cc7ec1a;
 }
 html[data-theme='dark'] .c-card:hover {
   box-shadow: inset 0 0 0 1px #4a3e36, 0 22px 40px -20px #000000a0;

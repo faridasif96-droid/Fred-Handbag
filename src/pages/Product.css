@@ -361,11 +361,9 @@
     gap: 8px;
   }
   .product__titleblock h1 {
-    font-family: var(--font-sans);
-    font-size: 30px;
+    font-size: 32px;
     line-height: 38px;
-    text-transform: uppercase;
-    color: var(--ink-strong);
+    letter-spacing: -0.01em;
   }
   .product__price {
     font-family: var(--font-sans);

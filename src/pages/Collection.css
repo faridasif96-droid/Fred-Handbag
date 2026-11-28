@@ -1,4 +1,5 @@
-/* One layout at every size: cream page, outlined white cards, navy buttons. */
+/* One layout at every size: cream page, outlined cards; serif titles and the site's pill buttons
+   (orange primary, ink outline secondary), same as the home and product pages. */
 .collection {
   background: var(--cream-2);
 }
@@ -10,20 +11,21 @@
   gap: 16px;
   padding: 80px var(--page-x) 56px;
   text-align: center;
-  color: var(--ink-strong);
+  color: var(--ink);
 }
 .collection__head h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 56px;
   line-height: 64px;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .collection__rule {
   width: 80px;
   height: 1px;
-  background: #7a4a23;
+  background: var(--accent-text);
 }
 .collection__head p {
   margin: 0;
@@ -80,12 +82,11 @@
 }
 .c-card__body h2 {
   margin: 0;
-  font-family: var(--font-sans);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-weight: 600;
   font-size: 24px;
   line-height: 30px;
-  text-transform: uppercase;
-  color: var(--ink-strong);
+  color: var(--ink);
 }
 .c-card__meta {
   display: flex;
@@ -96,17 +97,19 @@
   font-weight: 600;
   font-size: 18px;
   line-height: 22px;
-  color: var(--navy);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 .c-card__badge {
   padding: 3px 8px;
-  border: 1px solid #7a4a23;
+  border: 1px solid currentColor;
   border-radius: 4px;
   font-weight: 700;
   font-size: 12px;
   line-height: 16px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7a4a23;
+  color: var(--accent-text);
 }
 .c-card__actions {
   display: grid;
@@ -123,34 +126,38 @@
   border-radius: 24px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 16px;
-  text-transform: uppercase;
+  font-size: 15px;
   white-space: nowrap;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out), filter 0.2s ease;
 }
 .c-card__cta {
-  background: var(--navy);
+  background: var(--orange);
   color: var(--white);
 }
 .c-card__cta:hover {
-  background: var(--blue);
+  filter: brightness(1.08);
   transform: translateY(-2px);
 }
+.c-card__cta:active,
+.c-card__add:active {
+  transform: translateY(0);
+  transition-duration: 0.08s;
+}
 .c-card__add {
-  box-shadow: inset 0 0 0 1.5px var(--navy);
-  color: var(--navy);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
 }
 .c-card__add svg {
   width: 18px;
   height: 18px;
 }
 .c-card__add:hover {
-  background: #00437012;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
   transform: translateY(-2px);
 }
 .c-card__add.is-added {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--ink);
+  color: var(--surface);
 }
 
 @media (max-width: 1100px) {
@@ -196,7 +203,7 @@
   }
   .c-card__cta,
   .c-card__add {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 

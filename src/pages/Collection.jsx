@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartIcon } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { formatPrice, products } from '../data/products.js';
+import { formatPrice, products, fullName } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './Collection.css';
 
@@ -41,7 +41,7 @@ export default function Collection() {
 
       <div className="collection__grid">
         {products.map((p, i) => {
-          const name = p.name.startsWith('The') ? p.name : `The ${p.name}`;
+          const name = fullName(p);
           return (
             <article key={p.slug} className="c-card" data-reveal style={delay((i % 3) * 120)}>
               <Link to={`/product/${p.slug}`} className="c-card__link" aria-label={`${name}, ${formatPrice(p.price)}`}>
@@ -62,7 +62,7 @@ export default function Collection() {
               </Link>
               <div className="c-card__actions">
                 <Link to={`/product/${p.slug}`} className="c-card__cta" tabIndex={-1} aria-hidden="true">
-                  Explore Piece
+                  Explore piece
                 </Link>
                 <AddToCart product={p} />
               </div>

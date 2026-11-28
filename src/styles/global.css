@@ -57,6 +57,24 @@ html {
   overflow-x: clip;
 }
 
+/* Browser surfaces from the palette: selection, caret, form accents, scrollbar */
+::selection {
+  background: color-mix(in srgb, var(--orange) 26%, transparent);
+  color: inherit;
+}
+html {
+  accent-color: var(--orange);
+  caret-color: var(--accent-text);
+  scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+}
+/* Prices line up in every card row */
+.pick-card__price,
+.rec-card__body span,
+.cart-rec__meta span,
+.product__price {
+  font-variant-numeric: tabular-nums;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
