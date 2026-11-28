@@ -100,96 +100,6 @@
   }
 }
 
-.site-header__menu {
-  position: relative;
-  color: var(--white);
-  display: inline-flex;
-}
-.site-header__menu .site-nav__badge {
-  top: -8px;
-  right: -10px;
-}
-
-/* ---------- Mobile drawer ---------- */
-.mobile-menu-backdrop {
-  position: fixed;
-  inset: 0;
-  background: #00000066;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: 60;
-}
-.mobile-menu-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.mobile-menu {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: min(286px, 80vw);
-  overflow-y: auto;
-  background: var(--surface);
-  z-index: 61;
-  padding: 44px 28px;
-  transform: translateX(-100%);
-  visibility: hidden;
-  transition: transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-  box-shadow: 8px 0 24px #0000001f;
-}
-.mobile-menu.is-open {
-  transform: translateX(0);
-  visibility: visible;
-  transition: transform 0.4s var(--ease-out), visibility 0s;
-}
-
-.mobile-menu__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-left: -10px;
-}
-.mobile-menu__logo {
-  filter: drop-shadow(0 4px 4px #00000026);
-}
-
-.mobile-menu__links {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-.mobile-menu__links a {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 22px;
-  text-transform: uppercase;
-  color: var(--ink-strong);
-  transition: color 0.2s ease, transform 0.25s var(--ease-out);
-}
-.mobile-menu__links a:active {
-  transform: translateX(4px);
-}
-.mobile-menu__links a.active {
-  color: var(--accent-text);
-}
-/* Links slide in one after another when the menu opens. */
-.mobile-menu.is-open .mobile-menu__links a {
-  animation: menu-link-in 0.45s var(--ease-out) backwards;
-  animation-delay: calc(120ms + var(--i, 0) * 45ms);
-}
-@keyframes menu-link-in {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-}
-
 @media (max-width: 1000px) and (min-width: 769px) {
   .site-header {
     padding-inline: 20px;
@@ -204,11 +114,11 @@
 
 @media (max-width: 768px) {
   .site-header {
-    padding: 0 46px 0 16px;
+    padding: 0 16px; /* logo only: navigation is the bottom tab bar */
     background: none;
   }
-  /* Translucent blur lives on a pseudo-element: putting backdrop-filter on the header
-     itself would trap the fixed-position menu inside the 86px bar. */
+  /* Translucent blur lives on a pseudo-element so the header itself never becomes
+     a containing block for fixed-position children. */
   .site-header::before {
     content: '';
     position: absolute;

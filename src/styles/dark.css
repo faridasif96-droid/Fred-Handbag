@@ -39,14 +39,6 @@ html[data-theme='dark'] main .bg-cover {
 
 /* Focus outline: ink is now light, so it already shows on the dark page */
 
-/* ---------- Header and menus ---------- */
-html[data-theme='dark'] .mobile-menu {
-  background: var(--surface);
-}
-html[data-theme='dark'] .mobile-menu-backdrop {
-  background: #000000a6;
-}
-
 /* ---------- Footers (already dark: keep them a step darker than the page) ---------- */
 html[data-theme='dark'] .mobile-footer {
   background: var(--night);
