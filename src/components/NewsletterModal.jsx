@@ -91,7 +91,6 @@ export default function NewsletterModal() {
         <button className="nl-close" onClick={close} aria-label="Close newsletter popup">
           <CloseIcon width="18" height="18" />
         </button>
-        <span className="nl-eyebrow">The Fred letter</span>
         <h2 id="nl-title">New bags, first.</h2>
         <p>One email a month: new leather handbags from the Florence studio, before they reach the shop.</p>
         {done ? (

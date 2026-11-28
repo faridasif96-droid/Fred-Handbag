@@ -51,14 +51,11 @@ const BagIcon = () => (
 );
 
 /** "You may also like" row: used under a full cart and on the empty cart. */
-function CartRecs({ recs, eyebrow, title, add, className = '' }) {
+function CartRecs({ recs, title, add, className = '' }) {
   return (
     <section className={`cart-recs ${className}`} aria-labelledby="cart-recs-title" data-reveal style={delay(180)}>
       <div className="cart-recs__head">
-        <div>
-          <span className="cart-recs__eyebrow">{eyebrow}</span>
-          <h2 id="cart-recs-title">{title}</h2>
-        </div>
+        <h2 id="cart-recs-title">{title}</h2>
         <Link to="/collection" className="cart-recs__more desktop-only">
           Continue shopping →
         </Link>
@@ -132,7 +129,7 @@ export default function Cart() {
               </Link>
             </div>
           </section>
-          <CartRecs recs={EMPTY_RECS} eyebrow="Start here" title="Recommended for you" add={add} className="cart-recs--empty" />
+          <CartRecs recs={EMPTY_RECS} title="Recommended for you" add={add} className="cart-recs--empty" />
         </div>
       ) : (
         <div className="cart__layout">
@@ -268,7 +265,7 @@ export default function Cart() {
             </ul>
           </aside>
 
-          {recs.length > 0 && <CartRecs recs={recs} eyebrow="Complete the look" title="You may also like" add={add} />}
+          {recs.length > 0 && <CartRecs recs={recs} title="You may also like" add={add} />}
         </div>
       )}
       <MobileSignoff />

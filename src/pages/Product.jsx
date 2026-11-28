@@ -203,7 +203,6 @@ export default function Product() {
 
       <section className="pdetails" aria-labelledby="pdetails-title">
         <header className="pdetails__head" data-reveal>
-          <span className="pdetails__eyebrow">The details</span>
           <h2 id="pdetails-title">Product details</h2>
         </header>
         <div className="pdetails__grid">
@@ -257,10 +256,7 @@ export default function Product() {
 
       <section className="recs" aria-labelledby="recs-title">
         <header className="recs__head" data-reveal>
-          <div>
-            <span className="recs__eyebrow">You may also like</span>
-            <h2 id="recs-title">Recommended for you</h2>
-          </div>
+          <h2 id="recs-title">Recommended for you</h2>
           <Link to="/collection" className="recs__all">
             View all <span aria-hidden="true">→</span>
           </Link>

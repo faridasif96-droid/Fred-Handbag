@@ -41,9 +41,6 @@ export default function Home() {
           <img src={images.homeHero} alt="A cream croc-embossed Fred handbag on a stone plinth" fetchpriority="high" />
         </div>
         <div className="hero__content">
-          <span className="hero__eyebrow" data-reveal>
-            Handcrafted in Florence
-          </span>
           <h1 data-reveal style={delay(80)}>
             Elevate your everyday with <em>quiet luxury.</em>
           </h1>
@@ -59,8 +56,8 @@ export default function Home() {
             </Link>
           </div>
           <ul className="hero__trust" data-reveal="fade" style={delay(340)}>
+            <li>Made in Florence</li>
             <li>Full-grain leather</li>
-            <li>Hand-stitched</li>
             <li>2-year warranty</li>
           </ul>
         </div>
@@ -69,10 +66,7 @@ export default function Home() {
       {/* ---------- Featured bags (same three as the Paper design) ---------- */}
       <section className="featured" aria-labelledby="featured-title">
         <header className="featured__head" data-reveal>
-          <div>
-            <span className="featured__eyebrow">Featured</span>
-            <h2 id="featured-title">Handpicked for you</h2>
-          </div>
+          <h2 id="featured-title">Handpicked for you</h2>
           <div className="featured__actions">
             <Link to="/collection" className="featured__all">
               View all <span aria-hidden="true">→</span>

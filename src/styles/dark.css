@@ -127,8 +127,6 @@ html[data-theme='dark'] .rec-card__img {
 html[data-theme='dark'] .product--themed {
   background: color-mix(in srgb, var(--pt-tint) 7%, #15110e);
 }
-html[data-theme='dark'] .product--themed .pdetails__eyebrow,
-html[data-theme='dark'] .product--themed .recs__eyebrow,
 html[data-theme='dark'] .product--themed .rec-card__cta,
 html[data-theme='dark'] .product--themed .product__badge-m,
 html[data-theme='dark'] .product--themed .spin360__hint {

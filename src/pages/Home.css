@@ -41,15 +41,7 @@
   align-items: flex-start;
   gap: 20px;
 }
-.hero__eyebrow,
-.featured__eyebrow {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
+
 .hero h1 {
   margin: 0;
   font-family: var(--font-serif);

@@ -487,15 +487,7 @@
   justify-content: space-between;
   gap: 24px;
 }
-.recs__eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
+
 .recs__head h2 {
   margin: 0;
   font-family: var(--font-serif);
@@ -592,9 +584,7 @@
   .recs__head {
     padding-inline: 24px;
   }
-  .recs__eyebrow {
-    font-size: 12px;
-  }
+
   .recs__head h2 {
     font-size: 26px;
     line-height: 32px;
@@ -653,15 +643,7 @@
 .pdetails__head {
   margin-bottom: 28px;
 }
-.pdetails__eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
+
 .pdetails__head h2 {
   margin: 0;
   font-family: var(--font-serif);
@@ -786,9 +768,7 @@
   .pdetails__head {
     margin-bottom: 20px;
   }
-  .pdetails__eyebrow {
-    font-size: 12px;
-  }
+
   .pdetails__head h2 {
     font-size: 26px;
     line-height: 32px;
@@ -879,8 +859,6 @@
 .product--themed .swatch.is-active {
   box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--pt-deep);
 }
-.product--themed .pdetails__eyebrow,
-.product--themed .recs__eyebrow,
 .product--themed .rec-card__cta {
   color: var(--pt-label);
 }

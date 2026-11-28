@@ -3,14 +3,6 @@
   background: var(--cream);
 }
 
-.promise__eyebrow {
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-
 /* ---------- Hero ---------- */
 .promise-hero {
   display: grid;

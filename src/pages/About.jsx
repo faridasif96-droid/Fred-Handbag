@@ -24,17 +24,11 @@ const CRAFT = [
 ];
 
 /**
- * Orange heading block that runs off one edge of the page (the Features-page look),
- * with a numbered "chapter" line and a fine inner frame.
+ * Orange heading block that runs off one edge of the page, with a fine inner frame.
  */
-function ChapterBlock({ no, label, side = 'left', as: Tag = 'h2', children, ...rest }) {
+function ChapterBlock({ side = 'left', as: Tag = 'h2', children, ...rest }) {
   return (
     <div className={`chapter chapter--${side}`} {...rest}>
-      <span className="chapter__eyebrow">
-        <em>No. {no}</em>
-        <span aria-hidden="true" />
-        {label}
-      </span>
       <Tag className="chapter__title">{children}</Tag>
     </div>
   );
@@ -49,7 +43,7 @@ export default function About() {
       {/* ---------- Hero ---------- */}
       <section className="about-hero">
         <div className="about-hero__text">
-          <ChapterBlock no="01" label="Our Story" as="h1" data-reveal="left">
+          <ChapterBlock as="h1" data-reveal="left">
             The Art of <i>the Handbag</i>
           </ChapterBlock>
           <div className="about-hero__intro" data-reveal style={delay(150)}>
@@ -71,7 +65,7 @@ export default function About() {
 
       {/* ---------- Our Craft ---------- */}
       <section className="about-craft">
-        <ChapterBlock no="02" label="The Atelier" side="right" data-reveal="right">
+        <ChapterBlock side="right" data-reveal="right">
           Our <i>Craft</i>
         </ChapterBlock>
         <div className="about-craft__body">
@@ -120,7 +114,7 @@ export default function About() {
       {/* ---------- Meet the Icons ---------- */}
       <section className="about-icons">
         <div className="about-icons__head">
-          <ChapterBlock no="03" label="The Collection" data-reveal="left">
+          <ChapterBlock data-reveal="left">
             Meet <i>the Icons</i>
           </ChapterBlock>
           <Link to="/collection" className="about-icons__more" data-reveal="fade">

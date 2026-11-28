@@ -11,7 +11,6 @@ const FACTS = [
 const CHAPTERS = [
   {
     id: 'leather',
-    eyebrow: 'No. 01 · The leather',
     title: 'Full-grain leather from Tuscan tanneries',
     image: images.featureLeather,
     imageAlt: 'Close-up of tan full-grain leather on an Artisan Carryall',
@@ -20,7 +19,6 @@ const CHAPTERS = [
   },
   {
     id: 'quality',
-    eyebrow: 'No. 02 · The making',
     title: 'Stitched by hand, guaranteed for life',
     image: img('feature-soho-tote-2.png'),
     imageAlt: 'An artisan hand-stitching black leather in the Florence studio',
@@ -29,7 +27,6 @@ const CHAPTERS = [
   },
   {
     id: 'warranty',
-    eyebrow: 'No. 03 · The warranty',
     title: 'Two years of cover on every clasp and buckle',
     image: img('feature-soho-tote-3.png'),
     imageAlt: 'Brushed brass turn-lock on a black Soho Tote',
@@ -43,7 +40,6 @@ export default function Features() {
     <div className="promise">
       <section className="promise-hero" aria-labelledby="promise-title">
         <div className="promise-hero__text" data-reveal="left">
-          <span className="promise__eyebrow">Our Promise</span>
           <h1 id="promise-title">
             Leather handbags made to last, <i>and backed if they don’t</i>
           </h1>
@@ -68,7 +64,6 @@ export default function Features() {
             <img src={c.image} alt={c.imageAlt} loading="lazy" />
           </div>
           <div className="promise-ch__text" data-reveal style={{ '--reveal-delay': '120ms' }}>
-            <span className="promise__eyebrow">{c.eyebrow}</span>
             <h2 id={`${c.id}-title`}>{c.title}</h2>
             <p>{c.text}</p>
             {c.points && (

@@ -30,13 +30,6 @@
   background: #0000000d;
 }
 
-.nl-eyebrow {
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
 .nl-card h2 {
   margin: 0;
   font-family: var(--font-serif);

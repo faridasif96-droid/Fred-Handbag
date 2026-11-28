@@ -24,7 +24,6 @@ export default function MobilePreview() {
   return (
     <div className="mpreview">
       <div className="mpreview__intro" data-reveal>
-        <span className="mpreview__eyebrow">Preview</span>
         <h1>
           View on <i>mobile</i>
         </h1>

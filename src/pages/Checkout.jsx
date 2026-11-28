@@ -195,7 +195,6 @@ export default function Checkout() {
         <BackPill fallback="/cart" />
       </div>
       <header className="checkout__head" data-reveal>
-        <span className="checkout__eyebrow">Secure checkout</span>
         <h1>Payment details</h1>
       </header>
 

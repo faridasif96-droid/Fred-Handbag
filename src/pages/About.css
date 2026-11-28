@@ -41,29 +41,7 @@
   right: -1px;
   border-right: 0;
 }
-.chapter__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 16px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #fff4ec;
-}
-.chapter__eyebrow em {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  line-height: 24px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.chapter__eyebrow span {
-  width: 40px;
-  height: 1px;
-  background: currentColor;
-}
+
 .chapter__title {
   margin: 0;
   font-family: var(--font-serif);
@@ -433,16 +411,7 @@ h1.chapter__title {
   .chapter--right::after {
     right: -1px;
   }
-  .chapter__eyebrow {
-    font-size: 11px;
-    gap: 10px;
-  }
-  .chapter__eyebrow em {
-    font-size: 16px;
-  }
-  .chapter__eyebrow span {
-    width: 24px;
-  }
+
   .chapter__title,
   h1.chapter__title {
     font-size: 34px;
