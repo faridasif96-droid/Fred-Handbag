@@ -183,6 +183,9 @@ html[data-theme='dark'] .confirm__thumb img {
   html[data-theme='dark'] .site-header::before {
     background: #3a1704e0;
   }
+  html[data-theme='dark'] .site-header.is-scrolled::before {
+    background: #3a1704f7;
+  }
 }
 
 /* Short colour cross-fade while switching theme (added by utils/theme.js, then removed) */
