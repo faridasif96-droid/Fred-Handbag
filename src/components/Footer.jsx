@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CopyrightIcon, FacebookIcon, InstagramIcon, XIcon } from './Icons.jsx';
+import { enterMobileView, inMobileFrame, requestDesktopSite } from '../utils/mobileView.js';
 import './Footer.css';
 
 const PhoneIcon = () => (
@@ -8,6 +9,12 @@ const PhoneIcon = () => (
     <path d="M11 18h2" />
   </svg>
 );
+
+/** Switch this window to the mobile site (no separate page). */
+const openMobile = (e) => {
+  e.preventDefault();
+  enterMobileView();
+};
 
 /**
  * Slim dark footer from the Collection / Features designs, used site-wide on desktop.
@@ -23,7 +30,7 @@ export function CopyrightFooter({ mobile = true }) {
           <Link to="/features">Our Promise</Link>
           <Link to="/about">About</Link>
           <Link to="/account">Account</Link>
-          <Link to="/mobile" className="footer-mobile-link">
+          <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
             <PhoneIcon />
             View mobile
           </Link>
@@ -53,7 +60,7 @@ export function BrandFooter() {
           <Link to="/features">Our Promise</Link>
           <Link to="/account">Account</Link>
           <Link to="/about">About</Link>
-          <Link to="/mobile" className="footer-mobile-link">
+          <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
             <PhoneIcon />
             View mobile
           </Link>
@@ -92,6 +99,11 @@ export function MobileFooter() {
       <div className="mobile-footer__meta">
         <span>EST. 2024 • FRED HANDBAG</span>
         <small>VIA DE&apos; TORNABUONI, FIRENZE, ITALY</small>
+        {inMobileFrame && (
+          <button type="button" className="mobile-footer__desktop" onClick={requestDesktopSite}>
+            Desktop site
+          </button>
+        )}
       </div>
     </div>
   );

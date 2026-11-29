@@ -1,0 +1,59 @@
+/* Desktop "mobile site": one phone-width column on a plain ground, filling the window height */
+html.is-mobile-view,
+html.is-mobile-view body {
+  overflow: hidden;
+}
+
+/* Inside the column: no desktop scrollbar, like a phone */
+html.in-mobile-frame {
+  scrollbar-width: none;
+}
+html.in-mobile-frame::-webkit-scrollbar {
+  display: none;
+}
+
+.mview {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  background: color-mix(in srgb, var(--ink) 9%, var(--cream));
+}
+
+.mview__screen {
+  display: block;
+  width: 430px;
+  max-width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--cream-mobile);
+  box-shadow: 0 0 0 1px var(--border), 0 24px 60px -24px #3d1f0d40;
+}
+
+.mview__desktop {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.mview__desktop:hover {
+  box-shadow: 0 0 0 1px var(--border), 0 8px 20px -10px #3d1f0d40;
+}
+.mview__desktop:active {
+  transform: scale(0.97);
+}

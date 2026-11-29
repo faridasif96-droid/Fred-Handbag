@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import NewsletterModal from './components/NewsletterModal.jsx';
@@ -14,7 +14,8 @@ import Confirmation from './pages/Confirmation.jsx';
 import Account from './pages/Account.jsx';
 import Features from './pages/Features.jsx';
 import About from './pages/About.jsx';
-import MobilePreview from './pages/MobilePreview.jsx';
+import MobileView from './components/MobileView.jsx';
+import { enterMobileView, inMobileFrame, useMobileView } from './utils/mobileView.js';
 import NotFound from './pages/NotFound.jsx';
 import DevDataToggle from './dev/DevDataToggle.jsx';
 
@@ -27,7 +28,6 @@ const TITLES = {
   '/account': 'My Account — FRED HANDBAG',
   '/features': 'Our Promise — FRED HANDBAG',
   '/about': 'The Art of the Handbag — FRED HANDBAG',
-  '/mobile': 'View on Mobile — FRED HANDBAG',
 };
 
 function RouteEffects() {
@@ -38,6 +38,14 @@ function RouteEffects() {
     if (!pathname.startsWith('/product/')) document.title = TITLES[pathname] || 'FRED HANDBAG';
   }, [pathname]);
   return null;
+}
+
+/** Old /mobile links: switch the window to the mobile site, starting on the home page. */
+function OpenMobileView() {
+  useEffect(() => {
+    if (!inMobileFrame && window.innerWidth > 768) enterMobileView();
+  }, []);
+  return <Navigate to="/" replace />;
 }
 
 /** Picks the footer that matches each page in the design. */
@@ -51,7 +59,10 @@ function SiteFooter() {
 
 export default function App() {
   const location = useLocation();
+  const mobileView = useMobileView();
   useReveal();
+
+  if (mobileView) return <MobileView />;
 
   return (
     <>
@@ -72,7 +83,7 @@ export default function App() {
             <Route path="/account" element={<Account />} />
             <Route path="/features" element={<Features />} />
             <Route path="/about" element={<About />} />
-            <Route path="/mobile" element={<MobilePreview />} />
+            <Route path="/mobile" element={<OpenMobileView />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
