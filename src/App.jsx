@@ -44,9 +44,8 @@ function RouteEffects() {
 function SiteFooter() {
   const { pathname } = useLocation();
   if (pathname === '/about') return <BrandFooter />;
-  // Product, cart, checkout and confirmation get the footer on desktop only (no full footer on phones).
-  const compactOnMobile =
-    pathname === '/cart' || pathname === '/checkout' || pathname === '/confirmation' || pathname.startsWith('/product/');
+  // Product and cart pages end with a small sign-off on mobile instead of the full footer.
+  const compactOnMobile = pathname === '/cart' || pathname.startsWith('/product/');
   return <CopyrightFooter mobile={!compactOnMobile} />;
 }
 
