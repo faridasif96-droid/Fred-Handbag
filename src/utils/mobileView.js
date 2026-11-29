@@ -47,3 +47,46 @@ export function useMobileView() {
     () => on,
   );
 }
+
+// On a real phone, "Desktop site" widens the viewport so the desktop layout shows (like a browser's desktop-site option).
+const DESKTOP_KEY = 'fred-desktop-view';
+const PHONE_VIEWPORT = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+const DESKTOP_VIEWPORT = 'width=1280, viewport-fit=cover';
+
+export function isDesktopOnPhone() {
+  try {
+    return sessionStorage.getItem(DESKTOP_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setViewport(content) {
+  document.querySelector('meta[name="viewport"]')?.setAttribute('content', content);
+  window.scrollTo(0, 0);
+}
+
+/** The phone footer's "Desktop site": back out of the desktop column, or widen a real phone's view. */
+export function openDesktopSite() {
+  if (inMobileFrame) return requestDesktopSite();
+  try {
+    sessionStorage.setItem(DESKTOP_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+  setViewport(DESKTOP_VIEWPORT);
+}
+
+/** The desktop footer's "View mobile": undo a phone's desktop view, else show the mobile column. */
+export function openMobileSite() {
+  if (isDesktopOnPhone()) {
+    try {
+      sessionStorage.removeItem(DESKTOP_KEY);
+    } catch {
+      /* ignore */
+    }
+    setViewport(PHONE_VIEWPORT);
+    return;
+  }
+  enterMobileView();
+}

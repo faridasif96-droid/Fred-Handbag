@@ -17,6 +17,11 @@
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#2C1205');
         }
       } catch (e) {}
+      // A phone that chose "Desktop site" keeps the desktop layout (see src/utils/mobileView.js)
+      try {
+        if (sessionStorage.getItem('fred-desktop-view') === '1')
+          document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280, viewport-fit=cover');
+      } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>FRED HANDBAG — Handcrafted Italian Leather</title>

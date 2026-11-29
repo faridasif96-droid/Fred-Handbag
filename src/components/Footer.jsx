@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CopyrightIcon, FacebookIcon, InstagramIcon, XIcon } from './Icons.jsx';
-import { enterMobileView, inMobileFrame, requestDesktopSite } from '../utils/mobileView.js';
+import { inMobileFrame, openDesktopSite, openMobileSite } from '../utils/mobileView.js';
 import './Footer.css';
 
 const PhoneIcon = () => (
@@ -10,10 +10,20 @@ const PhoneIcon = () => (
   </svg>
 );
 
+const DesktopIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="4" width="20" height="13" rx="2" />
+    <path d="M8 21h8M12 17v4" />
+  </svg>
+);
+
+// "Desktop site" works on touch phones (wider viewport) and in the desktop mobile column; a narrow desktop window can't widen.
+const canShowDesktop = inMobileFrame || (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
+
 /** Switch this window to the mobile site (no separate page). */
 const openMobile = (e) => {
   e.preventDefault();
-  enterMobileView();
+  openMobileSite();
 };
 
 /**
@@ -99,12 +109,15 @@ export function MobileFooter() {
       <div className="mobile-footer__meta">
         <span>EST. 2024 • FRED HANDBAG</span>
         <small>VIA DE&apos; TORNABUONI, FIRENZE, ITALY</small>
-        {inMobileFrame && (
-          <button type="button" className="mobile-footer__desktop" onClick={requestDesktopSite}>
+      </div>
+      {canShowDesktop && (
+        <div className="mobile-footer__view">
+          <button type="button" className="mobile-footer__desktop" onClick={openDesktopSite}>
+            <DesktopIcon />
             Desktop site
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
