@@ -26,23 +26,21 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 36px;
   height: 52px;
-  padding: 5px 20px;
-  border-radius: 5px;
-  background: var(--navy);
-  box-shadow: 0 4px 10px #00000040, 0 2px 2px #00000040;
 }
 
+/* Quiet, tracked links in cream: the leather gradient behind them carries the colour */
 .site-nav__link {
   position: relative;
+  padding: 6px 0;
   font-family: var(--font-ui);
-  font-style: italic;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--white);
+  color: #fbf6f0;
 }
 /* Underline grows from the left on hover, stays for the current page. */
 .site-nav__link::after {
@@ -50,10 +48,10 @@
   position: absolute;
   left: 2px;
   right: 2px;
-  bottom: -3px;
-  height: 2px;
+  bottom: 0;
+  height: 1.5px;
   border-radius: 2px;
-  background: var(--orange);
+  background: #fbf6f0;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease-out);
@@ -66,7 +64,7 @@
 .site-nav__cart {
   position: relative;
   display: inline-flex;
-  color: var(--white);
+  color: #fbf6f0;
   transition: transform 0.25s var(--ease-out);
 }
 .site-nav__cart:hover {
@@ -81,22 +79,21 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--orange);
-  color: var(--white);
+  background: #fbf6f0;
+  color: var(--espresso);
   font-family: var(--font-ui);
   font-style: normal;
   font-size: 11px;
   font-weight: 700;
   line-height: 18px;
   text-align: center;
-  animation: badge-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  font-variant-numeric: tabular-nums;
+  animation: badge-pop 0.35s var(--ease-out);
 }
 @keyframes badge-pop {
-  0% {
-    transform: scale(0.4);
-  }
-  60% {
-    transform: scale(1.2);
+  from {
+    opacity: 0;
+    transform: scale(0.6);
   }
 }
 
@@ -105,10 +102,11 @@
     padding-inline: 20px;
   }
   .site-nav {
-    gap: 18px;
+    gap: 24px;
   }
   .site-nav__link {
-    font-size: 20px;
+    font-size: 14px;
+    letter-spacing: 0.1em;
   }
 }
 

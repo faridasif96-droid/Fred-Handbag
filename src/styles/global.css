@@ -25,7 +25,8 @@
   --surface-2: #f5f2ef;
   --border: #eae3da;
   --field-border: #d1d5db;
-  --placeholder: #9ca3af;
+  --placeholder: #6b7280; /* 4.8:1 on white */
+  --danger: #b42318;
   --ink-strong: #000000;
   --accent-text: var(--orange); /* orange used as text */
   --night: #111827; /* always-dark grounds (footers) */
@@ -33,7 +34,8 @@
   --hero-b: #ebe4dc;
   --hero-c: #b8b4b0;
 
-  --grad-nav: linear-gradient(97deg, #752f00 -6%, #a84400 45.8%, #cd804d 108%);
+  /* Ends deep, not light, so the cream nav links on the right keep 4.5:1 */
+  --grad-nav: linear-gradient(97deg, #752f00 -6%, #a84400 45.8%, #8f3c08 108%);
   --grad-collection: linear-gradient(138deg, #d65600 -8.5%, #a34200 56%, #702d00 120.5%);
 
   --font-serif: 'Source Serif 4', Georgia, serif;
@@ -73,6 +75,13 @@ html {
 .cart-rec__meta span,
 .product__price {
   font-variant-numeric: tabular-nums;
+}
+
+/* No single-word last lines in running text */
+p,
+li,
+blockquote {
+  text-wrap: pretty;
 }
 
 body {
@@ -267,7 +276,7 @@ input {
   z-index: 200;
   padding: 10px 16px;
   border-radius: 6px;
-  background: var(--navy);
+  background: var(--espresso);
   color: var(--white);
   font-weight: 700;
   transition: top 0.2s ease;

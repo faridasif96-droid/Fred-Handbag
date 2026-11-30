@@ -9,7 +9,7 @@ const NAV = ['My Profile', 'My Orders', 'Saved Items', 'Payment Methods', 'Addre
 
 const ORDERS = [
   {
-    id: '#FD-2024-9182',
+    id: '#FD-2026-9182',
     name: 'Artisan Carryall - Espresso',
     thumb: images.orderThumbs.carryall,
     slug: 'artisan-carryall',
@@ -17,7 +17,7 @@ const ORDERS = [
     status: 'Delivered',
   },
   {
-    id: '#FD-2024-8841',
+    id: '#FD-2026-8841',
     name: 'Monaco Hobo - Tan',
     thumb: images.orderThumbs.hobo,
     slug: 'monaco-hobo',

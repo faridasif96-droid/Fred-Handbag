@@ -6,7 +6,7 @@ import Spin360 from '../components/Spin360.jsx';
 import { BackArrow, TruckIcon } from '../components/Icons.jsx';
 import { MobileSignoff } from '../components/Footer.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { formatPrice, getProduct, products } from '../data/products.js';
+import { formatPrice, fullName, getProduct, POLICY, products } from '../data/products.js';
 import NotFound from './NotFound.jsx';
 import { delay } from '../hooks/useReveal.js';
 import { goBack } from '../utils/navigation.js';
@@ -18,9 +18,9 @@ const arrow = (d) => () => (
   </svg>
 );
 const DELIVERY = [
-  { text: 'Complimentary express shipping worldwide', d: ['M3 7h11v9H3z', 'M14 10h4l3 3v3h-7', 'M5.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0', 'M15.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0'] },
-  { text: '30-day free returns', d: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'] },
-  { text: 'Two-year warranty on hardware', d: ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z', 'm9 12 2 2 4-4'] },
+  { text: POLICY.shipping, d: ['M3 7h11v9H3z', 'M14 10h4l3 3v3h-7', 'M5.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0', 'M15.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0'] },
+  { text: POLICY.returns, d: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'] },
+  { text: POLICY.warranty, d: ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z', 'm9 12 2 2 4-4'] },
 ];
 const SIZE_LABELS = [
   { label: 'Width', Icon: arrow(['M3 12h18', 'm7 8-4 4 4 4', 'm17 8 4 4-4 4']) },
@@ -36,7 +36,7 @@ export default function Product() {
 
   const [color, setColor] = useState(product?.colors[0].name);
   const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
+  const [added, setAdded] = useState(false); // false, or the colour that was added
   const [capped, setCapped] = useState(false); // hit the 10-per-bag limit
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function Product() {
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (product) document.title = `${product.name} — FRED HANDBAG`;
+    if (product) document.title = `${fullName(product)} — FRED HANDBAG`;
     return () => {
       document.title = 'FRED HANDBAG';
     };
@@ -76,7 +76,7 @@ export default function Product() {
     setAdded(false);
     setCapped(capped);
     // Re-show the confirmation on every click so the animation replays.
-    requestAnimationFrame(() => setAdded(true));
+    requestAnimationFrame(() => setAdded(color));
   };
 
   // Per-bag colour mood, fed to the CSS as variables
@@ -129,12 +129,11 @@ export default function Product() {
 
         <div className="product__info">
           <div className="product__titleblock" data-reveal style={delay(80)}>
-            <span className="product__badge desktop-only">{product.badge}</span>
-            <h1>{product.name}</h1>
+            <h1>{fullName(product)}</h1>
             {pers && <p className="product__tagline">{pers.tagline}</p>}
             <div className="product__pricerow">
               <span className="product__price">{formatPrice(product.price)}</span>
-              <span className="product__badge-m mobile-only">{product.badge.toUpperCase()}</span>
+              {product.badge && <span className="product__badge">{product.badge}</span>}
             </div>
           </div>
 
@@ -146,7 +145,7 @@ export default function Product() {
           <div className="product__options" data-reveal style={delay(240)}>
             <fieldset className="product__colors">
               <legend>
-                Select Color<span className="desktop-only">: {color}</span>
+                Color: <span className="product__colorname">{color}</span>
               </legend>
               <div className="product__swatches">
                 {product.colors.map((c) => (
@@ -179,14 +178,20 @@ export default function Product() {
             </button>
 
             {added && (
-              <p className="product__added" role="status">
-                {capped ? 'You have the maximum of 10 of this bag in your cart.' : 'Added to your cart.'} <Link to="/cart">View cart →</Link>
+              <p className={`product__added${capped ? ' product__added--capped' : ''}`} role="status">
+                {!capped && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m5 12 5 5 9-10" />
+                  </svg>
+                )}
+                <span>{capped ? 'You have the maximum of 10 of this bag in your cart.' : `${fullName(product)} in ${added} is in your cart.`}</span>
+                <Link to="/cart">View cart</Link>
               </p>
             )}
 
             <p className="product__shipping desktop-only">
               <TruckIcon style={{ color: 'var(--rust)' }} />
-              Complimentary express shipping worldwide
+              {POLICY.shipping}
             </p>
           </div>
 
@@ -249,6 +254,9 @@ export default function Product() {
                   </li>
                 ))}
               </ul>
+              <Link to="/features" className="pd-delivery__more">
+                Our promise: returns, warranty and repairs
+              </Link>
             </div>
           </div>
         </div>

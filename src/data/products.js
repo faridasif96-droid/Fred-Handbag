@@ -2,8 +2,8 @@ import { img } from './images.js';
 
 const FEATURE_COPY = [
   { title: 'Premium Leather', text: 'Sourced from eco-certified Tuscan tanneries.' },
-  { title: 'Quality Guarantee', text: 'Lifetime craftsmanship promise on all stitches.' },
-  { title: 'Warranty Details', text: 'Full two-year coverage on all hardware.' },
+  { title: 'Quality Guarantee', text: 'Free stitch repairs for as long as you own the bag.' },
+  { title: 'Warranty Details', text: 'Two years of cover on materials and hardware.' },
 ];
 
 // 360° view: photos every 45°, turning the bag so its right side comes forward first
@@ -17,7 +17,7 @@ export const products = [
     personality: {
       persona: 'The Heritage Traveller',
       tagline: 'Made to travel. Made to last.',
-      story: 'Cut from a single tan hide and stitched by hand in Tuscany, it’s built for long journeys — and only grows richer with every one.',
+      story: 'Cut from a single full-grain hide and stitched by hand in Florence, it’s built for long journeys — and only grows richer with every one.',
       tint: '#F4EADF',
       accent: '#AE612D',
       label: '#A25429',
@@ -80,7 +80,6 @@ export const products = [
     fullName: 'The Soho Tote',
     shortName: 'Soho Tote',
     price: 1450,
-    badge: 'Limited Edition',
     image: img('4BR8WX11TYEQE86PGH50FZCV8M.png'),
     cardImage: img('variant-soho-tote-black.png'),
     mobileCardImage: img('46M5A6YCNXE3XTXTFW2YXCAY33.png'),
@@ -127,7 +126,6 @@ export const products = [
     fullName: 'The Riviera Clutch',
     shortName: 'Riviera Clutch',
     price: 890,
-    badge: 'Limited Edition',
     image: img('3QY9WQ9TZ6XPC8YJJHSG1VX98G.png'),
     cardImage: img('variant-riviera-clutch-cream.png'),
     mobileCardImage: img('5T87WCYQM5HJHY5TE0EWKCV52B.png'),
@@ -177,7 +175,6 @@ export const products = [
     fullName: 'The Milano Satchel',
     shortName: 'Milano Satchel',
     price: 1100,
-    badge: 'Limited Edition',
     image: img('43YV0MRXVAPP88PZH9AGFS4ZDR.png'),
     cardImage: img('7YSX63ATMV91RMD5TM7MS26C2S.png'),
     description:
@@ -221,7 +218,6 @@ export const products = [
     name: 'The Paris Crossbody',
     shortName: 'Paris Crossbody',
     price: 750,
-    badge: 'Limited Edition',
     image: img('1F7B6VGESPX7JDFGKNR31ZW4FC.png'),
     cardImage: img('1F7B6VGESPX7JDFGKNR31ZW4FC.png'),
     description:
@@ -265,7 +261,6 @@ export const products = [
     name: 'The Monaco Hobo',
     shortName: 'Monaco Hobo',
     price: 980,
-    badge: 'Limited Edition',
     image: img('variant-monaco-hobo-brown.png'),
     cardImage: img('variant-monaco-hobo-brown.png'),
     description:
@@ -314,4 +309,19 @@ export const fullName = (product) => product.fullName || product.name;
 export const formatPrice = (n) =>
   `$${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 
-export const SHIPPING = 70;
+/**
+ * House policies: the one place every page reads its promises from, so they never disagree.
+ * Shipping is complimentary on every order (every bag is $750 or more).
+ */
+export const SHIPPING = 0;
+export const POLICY = {
+  shipping: 'Complimentary express shipping worldwide',
+  returns: 'Free returns within 30 days',
+  warranty: '2-year warranty on materials and hardware',
+  repairs: 'Free stitch repairs for life',
+  leather: 'Full-grain leather from Tuscan tanneries',
+  studio: 'Handmade in our Florence studio',
+};
+
+/** Shipping as shown in totals: "Complimentary" when free. */
+export const shippingLabel = (n) => (n ? formatPrice(n) : 'Complimentary');

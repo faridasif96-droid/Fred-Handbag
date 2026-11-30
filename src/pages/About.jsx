@@ -9,7 +9,7 @@ const CRAFT = [
   {
     icon: ShieldIcon,
     title: 'Premium Leather',
-    text: 'Full-grain hides from European tanneries, chosen to develop a unique patina over decades of use.',
+    text: 'Full-grain hides from eco-certified Tuscan tanneries, chosen to develop a unique patina over decades of use.',
   },
   {
     icon: PinIcon,
@@ -18,8 +18,8 @@ const CRAFT = [
   },
   {
     icon: AwardIcon,
-    title: 'Lifetime Quality',
-    text: 'Every Fred piece carries a lifetime warranty on materials and artisanal workmanship.',
+    title: 'Built to Be Kept',
+    text: 'Every Fred piece carries a two-year warranty on materials and hardware, and free stitch repairs for as long as you own it.',
   },
 ];
 
@@ -118,7 +118,7 @@ export default function About() {
             Meet <i>the Icons</i>
           </ChapterBlock>
           <Link to="/collection" className="about-icons__more" data-reveal="fade">
-            View Lookbook <span aria-hidden="true">→</span>
+            See the collection <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="about-icons__grid">

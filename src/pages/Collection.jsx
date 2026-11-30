@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartIcon } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { formatPrice, products, fullName } from '../data/products.js';
+import { formatPrice, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './Collection.css';
 
@@ -41,7 +41,7 @@ export default function Collection() {
 
       <div className="collection__grid">
         {products.map((p, i) => {
-          const name = fullName(p);
+          const name = p.shortName || p.name; // cards use the short name, as on the home page
           return (
             <article key={p.slug} className="c-card" data-reveal style={delay((i % 3) * 120)}>
               <Link to={`/product/${p.slug}`} className="c-card__link" aria-label={`${name}, ${formatPrice(p.price)}`}>
@@ -56,7 +56,7 @@ export default function Collection() {
                   <h2>{name}</h2>
                   <div className="c-card__meta">
                     <span className="c-card__price">{formatPrice(p.price)}</span>
-                    <span className="c-card__badge">{p.badge}</span>
+                    {p.badge && <span className="c-card__badge">{p.badge}</span>}
                   </div>
                 </div>
               </Link>

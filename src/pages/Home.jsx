@@ -16,12 +16,12 @@ const PILLARS = [
     icon: CheckCircleIcon,
     title: 'Quality Guarantee',
     text: 'Every piece is inspected for craftsmanship and finish before it leaves our studio.',
-    tone: 'navy',
+    tone: 'orange',
   },
   {
     icon: DocIcon,
     title: 'Warranty Details',
-    text: 'Comprehensive support for materials and workmanship — built for long-term ownership.',
+    text: 'Two years of cover on materials and hardware, and free stitch repairs for as long as you own the bag.',
     tone: 'chestnut',
   },
 ];
@@ -89,7 +89,7 @@ export default function Home() {
                 ) : (
                   <img src={p.cardImage} alt="" loading="lazy" />
                 )}
-                <span className="pick-card__badge">{p.badge}</span>
+                {p.badge && <span className="pick-card__badge">{p.badge}</span>}
               </div>
               <div className="pick-card__body">
                 <h3>{p.shortName}</h3>

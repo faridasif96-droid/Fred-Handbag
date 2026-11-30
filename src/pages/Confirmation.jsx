@@ -73,7 +73,16 @@ export default function Confirmation() {
         <h1>
           Thank you. <i>Your order is confirmed.</i>
         </h1>
-        <p>We're preparing your bag in our Florence studio. We'll email you as soon as it ships.</p>
+        <p>
+          We’re preparing your bag in our Florence studio.{' '}
+          {order?.email ? (
+            <>
+              We’ve sent your receipt to <strong>{order.email}</strong> and will email you as soon as it ships.
+            </>
+          ) : (
+            'We’ll email you as soon as it ships.'
+          )}
+        </p>
       </div>
 
       {order?.lines?.length > 0 && (

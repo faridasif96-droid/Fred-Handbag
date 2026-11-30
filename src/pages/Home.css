@@ -373,12 +373,14 @@
 }
 .home-pillar {
   flex: 1;
-  min-height: 260px;
-  padding: 24px;
+  min-height: 220px;
+  padding: 28px;
   border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 14px 12px;
   color: var(--white);
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
 }
@@ -386,28 +388,25 @@
   transform: translateY(-6px);
   box-shadow: 0 18px 34px #00000030;
 }
-.home-pillar__icon {
-  transition: transform 0.4s var(--ease-out);
-}
-.home-pillar:hover .home-pillar__icon {
-  transform: rotate(-8deg) scale(1.08);
-}
 .home-pillar--espresso {
   background: var(--espresso);
 }
-.home-pillar--navy {
-  background: var(--navy);
+.home-pillar--orange {
+  background: var(--orange);
 }
 .home-pillar--chestnut {
   background: var(--chestnut);
 }
+/* Icon sits inline before the heading, no tile */
 .home-pillar__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--orange);
   display: grid;
   place-items: center;
+  color: #fbf6f0;
+  opacity: 0.85;
+}
+.home-pillar__icon svg {
+  width: 26px;
+  height: 26px;
 }
 .home-pillar h2 {
   margin: 0;
@@ -417,10 +416,12 @@
   line-height: 30px;
 }
 .home-pillar p {
+  grid-column: 1 / -1;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #ffffffcc;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #fbf6f0;
 }
 
 @media (max-width: 1100px) {
@@ -458,8 +459,8 @@
 .m-chip {
   padding: 10px 16px;
   border-radius: 100px;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--espresso);
+  color: #fbf6f0;
   font-family: var(--font-ui);
   font-weight: 900;
   font-size: 11px;

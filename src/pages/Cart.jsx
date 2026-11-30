@@ -1,19 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import { BackArrow, BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
 import { MobileSignoff } from '../components/Footer.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { colorImage, formatPrice, fullName, products } from '../data/products.js';
+import { colorImage, formatPrice, fullName, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import { goBack } from '../utils/navigation.js';
 import './Cart.css';
 
 const ASSURANCES = [
-  { icon: BadgeCheckIcon, label: 'Premium Handcrafted Leather', short: 'Handcrafted' },
-  { icon: LockIcon, label: 'Secure Encrypted Payment', short: 'Secure payment' },
-  { icon: ReturnIcon, label: '30-Day Free Returns', short: '30-day returns' },
+  { icon: BadgeCheckIcon, label: 'Handmade from full-grain leather', short: 'Handmade' },
+  { icon: LockIcon, label: 'Secure encrypted payment', short: 'Secure payment' },
+  { icon: ReturnIcon, label: 'Free returns within 30 days', short: '30-day returns' },
 ];
 
 const GiftIcon = () => (
@@ -87,6 +87,22 @@ export default function Cart() {
   const navigate = useNavigate();
   const [promo, setPromo] = useState('');
   const [promoMsg, setPromoMsg] = useState('');
+  const [removed, setRemoved] = useState(null); // last removed line, for Undo
+
+  useEffect(() => {
+    if (!removed) return undefined;
+    const t = setTimeout(() => setRemoved(null), 8000);
+    return () => clearTimeout(t);
+  }, [removed]);
+
+  const removeLine = (l) => {
+    setRemoved({ slug: l.product.slug, color: l.color, qty: l.qty, name: fullName(l.product) });
+    remove(l.id);
+  };
+  const undoRemove = () => {
+    add(removed.slug, removed.color, removed.qty);
+    setRemoved(null);
+  };
 
   const applyPromo = (e) => {
     e.preventDefault();
@@ -171,7 +187,7 @@ export default function Cart() {
                     className="cart-line__qty"
                     label={`Quantity for ${l.product.name}`}
                   />
-                  <button className="cart-line__remove" onClick={() => remove(l.id)}>
+                  <button className="cart-line__remove" onClick={() => removeLine(l)}>
                     <TrashIcon />
                     Remove
                   </button>
@@ -202,7 +218,7 @@ export default function Cart() {
                 </div>
                 <div>
                   <dt>Shipping</dt>
-                  <dd className="summary__ship">{formatPrice(shipping)}</dd>
+                  <dd className="summary__ship">{shippingLabel(shipping)}</dd>
                 </div>
                 <div className="summary__total">
                   <dt>Total</dt>
@@ -262,6 +278,9 @@ export default function Cart() {
                   {label}
                 </li>
               ))}
+              <li className="assurances__more">
+                <Link to="/features">Read our promise</Link>
+              </li>
             </ul>
           </aside>
 
@@ -269,6 +288,18 @@ export default function Cart() {
         </div>
       )}
       <MobileSignoff />
+      <div className="cart-undo" role="status">
+        {removed && (
+          <>
+            <span>
+              Removed {removed.name} ({removed.color}).
+            </span>
+            <button type="button" onClick={undoRemove}>
+              Undo
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }

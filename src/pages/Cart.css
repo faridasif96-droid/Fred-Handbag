@@ -326,6 +326,58 @@
   border-radius: 12px;
 }
 
+/* Undo bar after removing a bag: bottom centre, above the phone tab bar */
+.cart-undo:empty {
+  display: none;
+}
+.cart-undo {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 10px 10px 20px;
+  border-radius: 14px;
+  background: var(--espresso);
+  color: #fbf6f0;
+  box-shadow: 0 16px 32px -12px #00000059;
+  font-size: 15px;
+  line-height: 20px;
+  animation: undo-in 0.3s var(--ease-out);
+}
+.cart-undo button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #fbf6f01f;
+  color: #fbf6f0;
+  font-weight: 700;
+}
+.cart-undo button:hover {
+  background: #fbf6f033;
+}
+@keyframes undo-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+@media (max-width: 768px) {
+  .cart-undo {
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-undo {
+    animation: none;
+  }
+}
+
 .assurances {
   list-style: none;
   margin: 0;
@@ -338,11 +390,16 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 15px;
+  line-height: 20px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink);
+}
+.assurances__more a {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .assurances span {
   width: 40px;
@@ -563,9 +620,7 @@
     gap: 4px;
     white-space: nowrap;
     font-weight: 600;
-    font-size: 9px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 12px;
     color: var(--ink);
   }
   .summary__trust svg {

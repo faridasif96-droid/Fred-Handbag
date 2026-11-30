@@ -85,7 +85,7 @@
 }
 .pay-item__warn {
   font-weight: 600;
-  color: #b42318 !important;
+  color: var(--danger) !important;
 }
 .pay-item__price {
   font-weight: 600;
@@ -101,7 +101,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 22px;
-  color: #b42318;
+  color: var(--danger);
 }
 .pay-card__blocked a {
   font-weight: 700;
@@ -230,6 +230,76 @@
   box-shadow: 0 0 0 3px #b3470026;
 }
 
+/* ---------- Errors (after the first Pay attempt) ---------- */
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.field input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
+}
+.field__error {
+  margin: -2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--danger);
+}
+.field__hint {
+  margin: -2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-cool);
+}
+.pay-card__errors {
+  margin: 0 0 4px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 22px;
+}
+.pay-card__errors p {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.pay-card__errors ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.pay-card__errors a {
+  color: var(--danger);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pay-card__contact {
+  padding-top: 0;
+  border-top: 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pay-card__contact .field {
+  max-width: 420px;
+}
+.pay-card__assure {
+  margin: -6px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-cool);
+  text-wrap: balance;
+}
+.pay-card__assure a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .pay-card__totals {
   margin: 0;
   padding-top: 18px;
@@ -334,12 +404,7 @@
     flex-direction: column;
     gap: 20px;
   }
-  .checkout__photo {
-    display: block;
-    flex: none;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-  }
+  /* Phone: no hero photo, so the form starts above the fold (the order row already shows the bag) */
   .pay-card {
     flex-basis: auto;
     padding: 22px;

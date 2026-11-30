@@ -13,7 +13,8 @@ html[data-theme='dark'] {
   --border: #3a302a;
   --line: #3a302a;
   --field-border: #6e6157;
-  --placeholder: #8f857b;
+  --placeholder: #a2978c;
+  --danger: #f97066;
 
   --ink: #f2ece5; /* 16:1 on the page */
   --ink-strong: #fbf6f0;
@@ -87,7 +88,7 @@ html[data-theme='dark'] .profile-msg--error {
 html[data-theme='dark'] .profile-msg--ok {
   color: #6ee7a0;
 }
-html[data-theme='dark'] .product__badge-m {
+html[data-theme='dark'] .product__badge {
   color: #d9a77e;
   border-color: #d9a77e;
 }
@@ -128,7 +129,7 @@ html[data-theme='dark'] .product--themed {
   background: color-mix(in srgb, var(--pt-tint) 7%, #15110e);
 }
 html[data-theme='dark'] .product--themed .rec-card__cta,
-html[data-theme='dark'] .product--themed .product__badge-m,
+html[data-theme='dark'] .product--themed .product__badge,
 html[data-theme='dark'] .product--themed .spin360__hint {
   color: color-mix(in srgb, var(--pt-label) 45%, #ffffff);
 }
