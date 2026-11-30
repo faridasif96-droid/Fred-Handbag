@@ -31,7 +31,7 @@ const CHAPTERS = [
     image: img('feature-soho-tote-3.png'),
     imageAlt: 'Brushed brass turn-lock on a black Soho Tote',
     text: 'Our warranty covers any defect in materials or hardware for two years from delivery. If a clasp, zip or strap fitting fails, we repair or replace it at no cost.',
-    steps: ['Keep your order number', 'Email our care team with a photo', 'We repair or replace it, free'],
+    steps: ['Find your order email from us', 'Reply to it with a photo of the problem', 'We repair or replace it, free'],
   },
 ];
 

@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { images } from '../data/images.js';
 import { delay } from '../hooks/useReveal.js';
 import { useTheme } from '../utils/theme.js';
+import { POLICY } from '../data/products.js';
+import { loadOrderRows, loadProfile, saveProfile } from '../utils/orders.js';
 import './Account.css';
 
 const NAV = ['My Profile', 'My Orders', 'Saved Items', 'Payment Methods', 'Addresses', 'Settings'];
@@ -67,37 +69,12 @@ function Appearance() {
   );
 }
 
-const INVITE_LINK = 'https://fredhandbag.com/invite/ALEXANDRA50';
-
-const INITIAL = {
-  firstName: 'Alexandra',
-  lastName: 'Mendes',
-  email: 'alexandra.mendes@example.com',
-  phone: '+1 (555) 012-3456',
-  dob: 'May 14, 1992',
-};
-
 export default function Account() {
   const [active, setActive] = useState('My Profile');
-  const [profile, setProfile] = useState(INITIAL);
+  const [profile, setProfile] = useState(loadProfile);
+  const [orders] = useState(() => [...loadOrderRows(), ...ORDERS]); // orders placed here, then the sample history
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
   const [msg, setMsg] = useState(null);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return undefined;
-    const t = setTimeout(() => setCopied(false), 2200);
-    return () => clearTimeout(t);
-  }, [copied]);
-
-  const copyInvite = async () => {
-    try {
-      await navigator.clipboard.writeText(INVITE_LINK);
-    } catch {
-      /* clipboard blocked — still show the link below */
-    }
-    setCopied(true);
-  };
 
   const field = (key) => ({
     value: profile[key],
@@ -115,6 +92,7 @@ export default function Account() {
       if (!pw.current) return setMsg({ type: 'error', text: 'Enter your current password to change it.' });
     }
     setPw({ current: '', next: '', confirm: '' });
+    saveProfile(profile);
     setMsg({ type: 'ok', text: 'Your changes have been saved.' });
   };
 
@@ -129,16 +107,7 @@ export default function Account() {
           <h2>
             {profile.firstName} {profile.lastName ? `${profile.lastName[0]}.` : ''}
           </h2>
-          <span className="account__tier">Gold Member</span>
-        </div>
-        <div className="account__points">
-          <div>
-            <span>1240 / 2000 PTS</span>
-            <span className="account__points-next">760 TO PLATINUM</span>
-          </div>
-          <div className="account__bar" role="progressbar" aria-valuenow={1240} aria-valuemin={0} aria-valuemax={2000}>
-            <span className="account__bar-fill" style={{ width: '62%' }} />
-          </div>
+          <span className="account__tier">Member since 2024</span>
         </div>
 
         <nav className="account__nav" aria-label="Account">
@@ -157,17 +126,12 @@ export default function Account() {
           ))}
         </nav>
 
-        <div className="account__refer">
-          <h3>Refer a Friend</h3>
-          <p>Give $50, get $50 on your next Artisan handbag.</p>
-          <button type="button" onClick={copyInvite}>
-            {copied ? 'Link copied ✓' : 'Get My Invite Link →'}
-          </button>
-          {copied && (
-            <span className="account__invite" role="status">
-              {INVITE_LINK}
-            </span>
-          )}
+        <div className="account__care">
+          <h3>Care &amp; repairs</h3>
+          <p>
+            {POLICY.repairs}, and a {POLICY.warranty.charAt(0).toLowerCase() + POLICY.warranty.slice(1)}.
+          </p>
+          <Link to="/promise">How repairs work →</Link>
         </div>
       </aside>
 
@@ -255,7 +219,7 @@ export default function Account() {
               </span>
               <span role="columnheader" aria-hidden="true" />
             </div>
-            {ORDERS.map((o) => (
+            {orders.map((o) => (
               <div className="orders__row" role="row" key={o.id}>
                 <span role="cell" className="orders__id">
                   {o.id}

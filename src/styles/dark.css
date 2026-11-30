@@ -139,12 +139,8 @@ html[data-theme='dark'] .product__tagline {
 html[data-theme='dark'] .product--themed .product__price {
   color: var(--ink);
 }
-html[data-theme='dark'] .product--themed .swatch.is-active {
-  box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--ink);
-}
 html[data-theme='dark'] .product--themed .product__buy {
-  background: color-mix(in srgb, var(--pt-deep) 88%, #ffffff);
-  box-shadow: inset 0 0 0 1px #ffffff26;
+  color: var(--ink);
 }
 
 /* ---------- Cut-out photos: they're shot on white and blended in with multiply,

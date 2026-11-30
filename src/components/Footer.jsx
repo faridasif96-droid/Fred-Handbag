@@ -37,7 +37,7 @@ export function CopyrightFooter({ mobile = true }) {
       <div className="copyright-footer__inner desktop-only">
         <nav className="copyright-footer__links" aria-label="Footer">
           <Link to="/collection">Collection</Link>
-          <Link to="/features">Our Promise</Link>
+          <Link to="/promise">Our Promise</Link>
           <Link to="/about">About</Link>
           <Link to="/account">Account</Link>
           <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
@@ -46,6 +46,8 @@ export function CopyrightFooter({ mobile = true }) {
           </Link>
         </nav>
         <p className="copyright-footer__legal">
+          <span>Via de&apos; Tornabuoni, Firenze</span>
+          <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Copyright</span>
           <CopyrightIcon />
           <span>2026 Farid Asif</span>
@@ -67,7 +69,7 @@ export function BrandFooter() {
         <nav className="brand-footer__links" aria-label="Footer">
           <Link to="/">Home</Link>
           <Link to="/collection">Collection</Link>
-          <Link to="/features">Our Promise</Link>
+          <Link to="/promise">Our Promise</Link>
           <Link to="/account">Account</Link>
           <Link to="/about">About</Link>
           <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
@@ -91,7 +93,7 @@ export function MobileFooter() {
     <div className="mobile-footer mobile-only">
       <nav className="mobile-footer__links" aria-label="Footer">
         <Link to="/collection">Collection</Link>
-        <Link to="/features">Promise</Link>
+        <Link to="/promise">Promise</Link>
         <Link to="/about">About</Link>
         <Link to="/account">Account</Link>
       </nav>

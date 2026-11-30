@@ -112,7 +112,7 @@ h1.chapter__title {
   flex-direction: column;
   gap: 56px;
   padding: 96px 0 120px;
-  background: #003f6b;
+  background: var(--espresso);
   color: var(--white);
 }
 .about-craft__body {

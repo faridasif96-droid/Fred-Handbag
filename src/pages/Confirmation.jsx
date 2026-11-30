@@ -1,25 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { formatPrice } from '../data/products.js';
+import { loadLastOrder } from '../utils/orders.js';
 import './Confirmation.css';
-
-const STORAGE_KEY = 'fred-last-order';
-
-/** Keep the last order for this browser tab so a refresh still shows it. */
-export function saveOrder(order) {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ placedAt: Date.now(), ...order }));
-  } catch {
-    /* storage unavailable — the confirmation still gets the order via router state */
-  }
-}
-
-function loadOrder() {
-  try {
-    return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
-  } catch {
-    return null;
-  }
-}
 
 /** Adds working days (skips Saturday and Sunday). */
 function addBusinessDays(date, days) {
@@ -57,7 +39,7 @@ const STEPS = [
 
 export default function Confirmation() {
   const { state } = useLocation();
-  const order = state?.order || loadOrder();
+  const order = state?.order || loadLastOrder();
   const placed = new Date(order?.placedAt || Date.now());
   const eta = `${shortDate(addBusinessDays(placed, 2))} – ${shortDate(addBusinessDays(placed, 4))}`;
   const ship = order?.shipTo;

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import BackPill from '../components/BackPill.jsx';
 import { BackArrow } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { colorImage, colorThumb, formatPrice, fullName, shippingLabel } from '../data/products.js';
+import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
 import { goBack } from '../utils/navigation.js';
-import { saveOrder } from './Confirmation.jsx';
+import { loadProfile, saveOrder } from '../utils/orders.js';
 import './Checkout.css';
 
 // Front-end demo only: the form is checked in the browser and nothing is sent anywhere.
@@ -22,7 +22,20 @@ const formatExpiry = (s) => {
   return d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
 };
 
-const COUNTRIES = ['United States', 'Canada', 'United Kingdom', 'Ireland', 'Italy', 'France', 'Germany', 'Australia'];
+// Complimentary shipping is worldwide, so every country is offered (names from the browser, in English).
+const COUNTRY_CODES =
+  'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS YE ZA ZM ZW'.split(' ');
+const COUNTRIES = (() => {
+  try {
+    const names = new Intl.DisplayNames(['en'], { type: 'region' });
+    return COUNTRY_CODES.map((c) => names.of(c)).sort((a, b) => a.localeCompare(b));
+  } catch {
+    return ['Australia', 'Canada', 'France', 'Germany', 'Ireland', 'Italy', 'United Kingdom', 'United States'];
+  }
+})();
+
+/** Countries whose addresses need a state or province, and what to call it. */
+const REGION_LABEL = { 'United States': 'State', Canada: 'Province', Australia: 'State / territory' };
 
 const EMPTY_ADDRESS = {
   fullName: '',
@@ -31,6 +44,8 @@ const EMPTY_ADDRESS = {
   city: '',
   postcode: '',
   country: 'United States',
+  region: '',
+  phone: '',
 };
 
 /** Luhn checksum: catches most mistyped card numbers before they reach a payment provider. */
@@ -56,6 +71,8 @@ function validate(email, ship, form) {
   if (!ship.address.trim()) e['ship-address'] = 'Enter a street address.';
   if (!ship.city.trim()) e['ship-city'] = 'Enter a city.';
   if (!ship.postcode.trim()) e['ship-postcode'] = 'Enter a ZIP or postcode.';
+  if (REGION_LABEL[ship.country] && !ship.region.trim()) e['ship-region'] = `Enter a ${REGION_LABEL[ship.country].toLowerCase()}.`;
+  if (digits(ship.phone).length < 7) e['ship-phone'] = 'Enter a phone number so the courier can reach you.';
   if (!form.name.trim()) e.name = 'Enter the name as it appears on the card.';
   const card = digits(form.card);
   if (!card) e.card = 'Enter your card number.';
@@ -70,7 +87,7 @@ function validate(email, ship, form) {
     if (exp.length < 4 || mm < 1 || mm > 12) e.expiry = 'Enter the expiry date as MM / YY.';
     else if (yy < cy || (yy === cy && mm < now.getMonth() + 1)) e.expiry = 'This card has expired. Use a different card.';
   }
-  if (!form.cvv) e.cvv = 'Enter the 3 or 4 digits on the back of your card.';
+  if (!form.cvv) e.cvv = 'Enter the security code: 3 digits on the back, or 4 on the front for Amex.';
   else if (form.cvv.length < 3) e.cvv = 'The security code is 3 or 4 digits.';
   return e;
 }
@@ -81,10 +98,12 @@ const FIELD_LABELS = {
   'ship-address': 'Street address',
   'ship-city': 'City',
   'ship-postcode': 'ZIP / Postcode',
+  'ship-region': 'State / province',
+  'ship-phone': 'Phone',
   name: 'Name on card',
   card: 'Card number',
   expiry: 'Expiry date',
-  cvv: 'CVV',
+  cvv: 'Security code',
 };
 
 /** aria wiring for an input that may carry an error message. */
@@ -117,7 +136,7 @@ function AddressFields({ id, section, value, onChange, withName, errors }) {
           <FieldError errors={errors} id={`${id}-name`} />
         </div>
       )}
-      <div className="pay-card__row">
+      <div className="pay-card__row pay-card__row--address">
         <div className="field">
           <label htmlFor={`${id}-address`}>Street address</label>
           <input
@@ -178,6 +197,32 @@ function AddressFields({ id, section, value, onChange, withName, errors }) {
           ))}
         </select>
       </div>
+      {REGION_LABEL[value.country] && (
+        <div className="field">
+          <label htmlFor={`${id}-region`}>{REGION_LABEL[value.country]}</label>
+          <input
+            id={`${id}-region`}
+            autoComplete={`${section} address-level1`}
+            value={value.region}
+            onChange={set('region')}
+            {...errProps(errors, `${id}-region`)}
+          />
+          <FieldError errors={errors} id={`${id}-region`} />
+        </div>
+      )}
+      <div className="field">
+        <label htmlFor={`${id}-phone`}>Phone</label>
+        <input
+          id={`${id}-phone`}
+          type="tel"
+          autoComplete={`${section} tel`}
+          value={value.phone}
+          onChange={set('phone')}
+          {...errProps(errors, `${id}-phone`)}
+        />
+        <FieldError errors={errors} id={`${id}-phone`} />
+        <p className="field__hint">Only for the courier, if they need to reach you.</p>
+      </div>
     </>
   );
 }
@@ -203,8 +248,16 @@ export default function Checkout() {
   const navigate = useNavigate();
   const { lines, subtotal, shipping, total, clear, unavailable } = useCart();
   const [form, setForm] = useState({ name: '', card: '', expiry: '', cvv: '' });
-  const [ship, setShip] = useState(EMPTY_ADDRESS);
-  const [email, setEmail] = useState('');
+  // Signed-in member: start from the details already on the account
+  const [profile] = useState(loadProfile);
+  const [ship, setShip] = useState(() => ({
+    ...EMPTY_ADDRESS,
+    fullName: [profile.firstName, profile.lastName].filter(Boolean).join(' '),
+    phone: profile.phone || '',
+  }));
+  const [email, setEmail] = useState(profile.email || '');
+  const [submitting, setSubmitting] = useState(false);
+  const paying = useRef(false); // set at once on Pay, so a fast second click can't place a second order
   const [tried, setTried] = useState(false); // errors show only after the first Pay attempt
   const errors = tried ? validate(email, ship, form) : {};
   const errorIds = Object.keys(errors);
@@ -218,7 +271,7 @@ export default function Checkout() {
 
   const submit = (e) => {
     e.preventDefault();
-    if (!lines.length || unavailable) return;
+    if (!lines.length || unavailable || paying.current) return; // no double orders
     const problems = Object.keys(validate(email, ship, form));
     if (problems.length) {
       setTried(true);
@@ -242,12 +295,15 @@ export default function Checkout() {
       shipTo: ship,
       email: email.trim(),
     };
-    saveOrder(order);
-    clear();
-    navigate('/confirmation', { state: { order } });
+    paying.current = true;
+    setSubmitting(true);
+    // Stand-in for the payment provider's round trip
+    setTimeout(() => {
+      const saved = saveOrder(order);
+      clear();
+      navigate('/confirmation', { state: { order: saved } });
+    }, 900);
   };
-
-  const hero = lines[0];
 
   if (!lines.length) {
     return (
@@ -287,39 +343,8 @@ export default function Checkout() {
         <h1>Checkout</h1>
       </header>
 
-      <div className="checkout__body">
-        <div
-          className="checkout__photo bg-cover"
-          style={{
-            backgroundImage: `url(${colorImage(hero.product, hero.color)})`,
-          }}
-          role="img"
-          aria-label={`${hero.product.name} in ${hero.color}`}
-          data-reveal="fade"
-        />
-
-        <form className="pay-card" onSubmit={submit} noValidate data-reveal style={{ '--reveal-delay': '120ms' }}>
-          <ul className="pay-card__items">
-            {lines.map((l) => {
-              const thumb = colorThumb(l.product, l.color);
-              return (
-              <li key={l.id} className={`pay-item${l.available ? '' : ' pay-item--unavailable'}`}>
-                <span className={`pay-item__thumb${thumb.photo ? ' pay-item__thumb--photo' : ''}`}>
-                  <img src={thumb.src} alt="" />
-                </span>
-                <span className="pay-item__info">
-                  <strong>{fullName(l.product)}</strong>
-                  <span>
-                    Color: {l.color} · Qty {l.qty}
-                  </span>
-                  {!l.available && <span className="pay-item__warn">This color is no longer available</span>}
-                </span>
-                <span className="pay-item__price">{formatPrice(l.product.price * l.qty)}</span>
-              </li>
-              );
-            })}
-          </ul>
-
+      <form className="checkout__body" onSubmit={submit} noValidate aria-busy={submitting} data-reveal>
+        <div className="pay-card pay-card--form">
           {errorIds.length > 0 && (
             <div className="pay-card__errors" role="alert">
               <p>{errorIds.length === 1 ? 'One detail needs' : `${errorIds.length} details need`} your attention before you pay:</p>
@@ -341,7 +366,7 @@ export default function Checkout() {
             </div>
           )}
 
-          <div className="pay-card__section pay-card__contact" role="group" aria-labelledby="contact-title">
+          <div className="pay-card__section" role="group" aria-labelledby="contact-title">
             <h2 id="contact-title">Contact</h2>
             <div className="field">
               <label htmlFor="email">Email</label>
@@ -353,101 +378,127 @@ export default function Checkout() {
                 onChange={(e) => setEmail(e.target.value)}
                 {...errProps(errors, 'email')}
               />
-              <FieldError errors={errors} id="email" />
-              <p className="field__hint">For your receipt and tracking updates.</p>
+              {errors.email ? <FieldError errors={errors} id="email" /> : <p className="field__hint">For your receipt and tracking updates.</p>}
             </div>
           </div>
 
-          <div className="pay-card__cols">
-            <div className="pay-card__section" role="group" aria-labelledby="shipping-title">
-              <h2 id="shipping-title">Shipping address</h2>
-              <AddressFields id="ship" section="shipping" value={ship} onChange={setShip} withName errors={errors} />
-            </div>
+          <div className="pay-card__section" role="group" aria-labelledby="shipping-title">
+            <h2 id="shipping-title">Shipping address</h2>
+            <AddressFields id="ship" section="shipping" value={ship} onChange={setShip} withName errors={errors} />
+          </div>
 
-            <div className="pay-card__col-pay">
-              <div className="pay-card__section" role="group" aria-labelledby="payment-title">
-                <h2 id="payment-title">Payment</h2>
-                <div className="field">
-                  <label htmlFor="name">Name on card</label>
-                  <input id="name" autoComplete="cc-name" value={form.name} onChange={set('name')} {...errProps(errors, 'name')} />
-                  <FieldError errors={errors} id="name" />
-                </div>
-                <div className="field">
-                  <label htmlFor="card">Card number</label>
-                  <input
-                    id="card"
-                    inputMode="numeric"
-                    autoComplete="cc-number"
-                    placeholder="1234 1234 1234 1234"
-                    value={form.card}
-                    onChange={set('card', formatCard)}
-                    {...errProps(errors, 'card')}
-                  />
-                  <FieldError errors={errors} id="card" />
-                </div>
-                <div className="pay-card__row">
-                  <div className="field">
-                    <label htmlFor="expiry">Expiry date</label>
-                    <input
-                      id="expiry"
-                      inputMode="numeric"
-                      autoComplete="cc-exp"
-                      placeholder="MM / YY"
-                      value={form.expiry}
-                      onChange={set('expiry', formatExpiry)}
-                      {...errProps(errors, 'expiry')}
-                    />
-                    <FieldError errors={errors} id="expiry" />
-                  </div>
-                  <div className="field">
-                    <label htmlFor="cvv">CVV</label>
-                    <input
-                      id="cvv"
-                      inputMode="numeric"
-                      autoComplete="cc-csc"
-                      placeholder="3 or 4 digits"
-                      maxLength={4}
-                      value={form.cvv}
-                      onChange={set('cvv', (v) => digits(v).slice(0, 4))}
-                      {...errProps(errors, 'cvv')}
-                    />
-                    <FieldError errors={errors} id="cvv" />
-                  </div>
-                </div>
+          <div className="pay-card__section" role="group" aria-labelledby="payment-title">
+            <h2 id="payment-title">Payment</h2>
+            <div className="field">
+              <label htmlFor="name">Name on card</label>
+              <input id="name" autoComplete="cc-name" value={form.name} onChange={set('name')} {...errProps(errors, 'name')} />
+              <FieldError errors={errors} id="name" />
+            </div>
+            <div className="field">
+              <label htmlFor="card">Card number</label>
+              <input
+                id="card"
+                inputMode="numeric"
+                autoComplete="cc-number"
+                placeholder="1234 1234 1234 1234"
+                value={form.card}
+                onChange={set('card', formatCard)}
+                {...errProps(errors, 'card')}
+              />
+              <FieldError errors={errors} id="card" />
+            </div>
+            <div className="pay-card__row">
+              <div className="field">
+                <label htmlFor="expiry">Expiry date</label>
+                <input
+                  id="expiry"
+                  inputMode="numeric"
+                  autoComplete="cc-exp"
+                  placeholder="MM / YY"
+                  value={form.expiry}
+                  onChange={set('expiry', formatExpiry)}
+                  {...errProps(errors, 'expiry')}
+                />
+                <FieldError errors={errors} id="expiry" />
               </div>
-
-              <dl className="pay-card__totals">
-                <div>
-                  <dt>Subtotal</dt>
-                  <dd>{formatPrice(subtotal)}</dd>
-                </div>
-                <div>
-                  <dt>Shipping</dt>
-                  <dd>{shippingLabel(shipping)}</dd>
-                </div>
-                <div className="pay-card__total">
-                  <dt>Total</dt>
-                  <dd>{formatPrice(total)}</dd>
-                </div>
-              </dl>
-
-              {unavailable > 0 && (
-                <p className="pay-card__blocked" role="alert">
-                  {unavailable === 1 ? 'One bag in your order is' : `${unavailable} bags in your order are`} no longer available.{' '}
-                  <Link to="/cart">Update your cart</Link> to continue.
-                </p>
-              )}
-              <button type="submit" className="pay-card__btn" disabled={unavailable > 0}>
-                <LockIcon />
-                Pay {formatPrice(total)}
-              </button>
-              <p className="pay-card__assure">
-                Secure encrypted payment · Free 30-day returns · <Link to="/features">Our promise</Link>
-              </p>
+              <div className="field">
+                <label htmlFor="cvv">Security code</label>
+                <input
+                  id="cvv"
+                  inputMode="numeric"
+                  autoComplete="cc-csc"
+                  placeholder="CVV"
+                  maxLength={4}
+                  value={form.cvv}
+                  onChange={set('cvv', (v) => digits(v).slice(0, 4))}
+                  {...errProps(errors, 'cvv')}
+                />
+                <FieldError errors={errors} id="cvv" />
+              </div>
             </div>
+            <p className="field__hint">We accept Visa, Mastercard and American Express.</p>
           </div>
-        </form>
-      </div>
+        </div>
+
+        <aside className="pay-card pay-card--summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" className="pay-card__summary-title">
+            Your order
+          </h2>
+          <ul className="pay-card__items">
+            {lines.map((l) => {
+              const thumb = colorThumb(l.product, l.color);
+              return (
+                <li key={l.id} className={`pay-item${l.available ? '' : ' pay-item--unavailable'}`}>
+                  <span className={`pay-item__thumb${thumb.photo ? ' pay-item__thumb--photo' : ''}`}>
+                    <img src={thumb.src} alt="" />
+                  </span>
+                  <span className="pay-item__info">
+                    <strong>{fullName(l.product)}</strong>
+                    <span>
+                      Color: {l.color} · Qty {l.qty}
+                    </span>
+                    {!l.available && <span className="pay-item__warn">This color is no longer available</span>}
+                  </span>
+                  <span className="pay-item__price">{formatPrice(l.product.price * l.qty)}</span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <dl className="pay-card__totals">
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{formatPrice(subtotal)}</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd>{shippingLabel(shipping)}</dd>
+            </div>
+            <div className="pay-card__total">
+              <dt>Total</dt>
+              <dd>{formatPrice(total)}</dd>
+            </div>
+          </dl>
+
+          <p className="pay-card__delivery">
+            Express courier, usually 2–4 business days. Gift-wrapped in our signature box and dust bag.
+          </p>
+
+          {unavailable > 0 && (
+            <p className="pay-card__blocked" role="alert">
+              {unavailable === 1 ? 'One bag in your order is' : `${unavailable} bags in your order are`} no longer available.{' '}
+              <Link to="/cart">Update your cart</Link> to continue.
+            </p>
+          )}
+          <button type="submit" className="pay-card__btn" disabled={unavailable > 0 || submitting}>
+            <LockIcon />
+            {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
+          </button>
+          <p className="pay-card__assure">
+            Secure encrypted payment · {POLICY.returns} · <Link to="/promise">Our promise</Link>
+          </p>
+        </aside>
+      </form>
     </div>
   );
 }

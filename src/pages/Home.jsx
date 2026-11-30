@@ -42,10 +42,10 @@ export default function Home() {
         </div>
         <div className="hero__content">
           <h1 data-reveal style={delay(80)}>
-            Elevate your everyday with <em>quiet luxury.</em>
+            Leather handbags, <em>made by hand in Florence.</em>
           </h1>
           <p data-reveal style={delay(160)}>
-            Premium leather, thoughtful organization and effortless style — crafted for the modern carry.
+            Full-grain Tuscan leather, cut and stitched in our studio on Via de’ Tornabuoni, and made to be carried for years.
           </p>
           <div className="hero__actions" data-reveal style={delay(240)}>
             <Link to="/collection" className="pill pill--orange">
@@ -106,7 +106,7 @@ export default function Home() {
       <section className="home-pillars desktop-only" aria-label="Why Fred">
         {PILLARS.map(({ icon: Icon, title, text, tone }, i) => (
           <div key={title} data-reveal style={delay(i * 110)}>
-          <Link to="/features" className={`home-pillar home-pillar--${tone}`}>
+          <Link to="/promise" className={`home-pillar home-pillar--${tone}`}>
             <span className="home-pillar__icon">
               <Icon />
             </span>
@@ -120,7 +120,7 @@ export default function Home() {
       {/* ---------- Mobile extras ---------- */}
       <section className="m-chips mobile-only" aria-label="Why Fred">
         {PILLARS.map((p, i) => (
-          <Link key={p.title} to="/features" className="m-chip" data-reveal="zoom" style={delay(i * 90)}>
+          <Link key={p.title} to="/promise" className="m-chip" data-reveal="zoom" style={delay(i * 90)}>
             {p.title}
           </Link>
         ))}

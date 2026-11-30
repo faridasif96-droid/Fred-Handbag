@@ -30,15 +30,12 @@ export const products = [
     name: 'The Artisan Carryall',
     shortName: 'Artisan Carryall',
     price: 1250,
-    badge: 'Limited Edition',
     image: img('2H3HHMW19GYXS5KS6BYRPHHFVT.jpg'),
     cardImage: img('variant-artisan-carryall-tan-studio.png'),
     mobileImage: img('2ZTHCGCYX0YN13EV7HVSSXGVBT.png'),
     mobileCardImage: img('5RMZKDA14KG9GH17YYHQE8PPGS.png'),
     description:
-      'A testament to timeless elegance and functional artistry. Hand-stitched by our master artisans in Tuscany, the Carryall features structured tan calfskin leather that ages into a rich, personal patina. Designed for the discerning traveler who values heritage craftsmanship.',
-    mobileDescription:
-      'Handcrafted from premium full-grain Italian leather, this limited edition carryall combines timeless elegance with modern durability. Features signature brushed-gold hardware and a reinforced base.',
+      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is built for travel: a structured shape, a reinforced base and brushed-gold hardware. The leather ages into a rich, personal patina.',
     colors: [
       { name: 'Tan', hex: '#C4622D', image: img('variant-artisan-carryall-tan-studio.png') },
       { name: 'Espresso', hex: '#2D1409', image: img('variant-artisan-carryall-espresso-studio.png') },
@@ -53,7 +50,7 @@ export const products = [
     spin: spinFrames('artisan-carryall'),
     cutoutZoom: 1,
     size: { cm: [34, 26, 14], note: 'Handle drop 11 cm · fits a 13" laptop' },
-    specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed gold'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Tuscany, Italy']],
+    specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed gold'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Full-grain Tuscan calfskin, brushed-gold hardware, cotton-twill lining. Hand-stitched edges.',
       dimensions: '34 × 26 × 14 cm. Handle drop 11 cm. Fits a 13" laptop.',
@@ -160,7 +157,7 @@ export const products = [
     personality: {
       persona: 'The Modern Architect',
       tagline: 'Precision, in pebbled calfskin.',
-      story: 'Clean lines, a signature turn-lock and a compact structured frame — designed in Milan for those who notice the details.',
+      story: 'Clean lines, a signature turn-lock and a compact structured frame — inspired by Milan, made in Florence for those who notice the details.',
       tint: '#ECEEF1',
       accent: '#1E2F4F',
       label: '#1E2F4F',
@@ -178,7 +175,7 @@ export const products = [
     image: img('43YV0MRXVAPP88PZH9AGFS4ZDR.png'),
     cardImage: img('7YSX63ATMV91RMD5TM7MS26C2S.png'),
     description:
-      'Refined Milanese craftsmanship in a compact structured form. The Milano Satchel features a pebbled leather exterior, polished silver hardware, and a signature turn-lock closure.',
+      'Milanese lines, made by hand in our Florence studio. The Milano Satchel is a compact structured form with a pebbled leather exterior, polished silver hardware, and a signature turn-lock closure.',
     colors: [
       { name: 'Black', hex: '#141414' },
       { name: 'Navy', hex: '#001F3F', image: img('variant-milano-satchel-navy.png') },
@@ -192,7 +189,7 @@ export const products = [
     cutout: img('cutout-milano-satchel.png'),
     spin: spinFrames('milano-satchel'),
     size: { cm: [28, 21, 11], note: 'Handle drop 9 cm · adjustable shoulder strap' },
-    specs: [['Exterior', 'Pebbled calfskin'], ['Hardware', 'Polished silver turn-lock'], ['Interior', 'Microsuede lining, card slots'], ['Made in', 'Milan, Italy']],
+    specs: [['Exterior', 'Pebbled calfskin'], ['Hardware', 'Polished silver turn-lock'], ['Interior', 'Microsuede lining, card slots'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Pebbled calfskin, polished silver turn-lock, microsuede lining with card slots.',
       dimensions: '28 × 21 × 11 cm. Handle drop 9 cm. Adjustable shoulder strap.',

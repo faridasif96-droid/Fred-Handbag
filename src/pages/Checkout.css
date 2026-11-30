@@ -16,21 +16,36 @@
   color: var(--ink);
 }
 
+/* Details on the left, the order and Pay on the right (sticky while the form scrolls) */
 .checkout__body {
-  display: flex;
-  gap: 40px;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 32px;
+  align-items: start;
+  max-width: 1200px;
+  width: 100%;
 }
-.checkout__photo {
-  flex: 0 0 420px;
-  min-width: 0;
-  /* Runs the full height of the payment card beside it */
-  align-self: stretch;
-  min-height: 520px;
-  border-radius: 16px;
-  box-shadow: 0 16px 32px -12px #3d1f0d4d;
+.pay-card--form .pay-card__section {
+  max-width: 640px;
 }
-
+.pay-card--summary {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.pay-card__summary-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--ink);
+}
+.pay-card__delivery {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+}
 /* ---------- Order row ---------- */
 .pay-card__items {
   margin: 0;
@@ -276,15 +291,6 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.pay-card__contact {
-  padding-top: 0;
-  border-top: 0;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-}
-.pay-card__contact .field {
-  max-width: 420px;
-}
 .pay-card__assure {
   margin: -6px 0 0;
   text-align: center;
@@ -384,10 +390,6 @@
   .checkout {
     padding-inline: 48px;
   }
-  /* Not enough room for the photo beside a two-column form */
-  .checkout__photo {
-    display: none;
-  }
 }
 
 /* ---------- Phone ---------- */
@@ -401,12 +403,14 @@
     line-height: 40px;
   }
   .checkout__body {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+  .pay-card--summary {
+    position: static;
   }
   /* Phone: no hero photo, so the form starts above the fold (the order row already shows the bag) */
   .pay-card {
-    flex-basis: auto;
     padding: 22px;
   }
   .pay-card__total dt,
@@ -416,25 +420,6 @@
 }
 
 .pay-card__section:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-/* Shipping on the left; payment, totals and Pay on the right */
-.pay-card__cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px;
-}
-.pay-card__col-pay {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-left: 32px;
-  border-left: 1px solid var(--border);
-}
-.pay-card__cols .pay-card__section {
   padding-top: 0;
   border-top: 0;
 }
@@ -454,18 +439,6 @@
     color: var(--ink-strong);
   }
 }
-@media (max-width: 860px) {
-  .pay-card__cols {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .pay-card__col-pay {
-    padding: 20px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
-}
-
 /* Desktop back pill above the heading */
 @media (min-width: 769px) {
   .checkout {
@@ -485,4 +458,17 @@
     width: 42px;
     height: 37px;
   }
+}
+
+/* Phone: street and apartment each get the full width */
+@media (max-width: 600px) {
+  .pay-card__row--address {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pay while the payment is processing */
+.checkout__body[aria-busy='true'] .pay-card__btn {
+  opacity: 0.75;
+  cursor: progress;
 }

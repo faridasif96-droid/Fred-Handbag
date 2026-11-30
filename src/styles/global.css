@@ -77,11 +77,16 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* No single-word last lines in running text */
+/* No single-word last lines in running text; even line lengths in headings */
 p,
 li,
 blockquote {
   text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 body {
@@ -193,8 +198,15 @@ input {
 .btn--rust {
   background: var(--rust);
 }
-.btn--blue {
-  background: var(--blue);
+/* Secondary action: outlined, so the filled button stays the clear default */
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.btn--outline:hover:not(:disabled) {
+  filter: none;
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 .btn--block {
   width: 100%;

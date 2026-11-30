@@ -456,7 +456,8 @@
   }
   .product__buy {
     margin-top: -4px;
-    background: var(--espresso);
+    background: transparent;
+    filter: none;
   }
 
   .product__accordion {
@@ -878,7 +879,8 @@
   background: var(--pt-accent);
 }
 .product--themed .product__buy {
-  background: var(--pt-deep);
+  background: transparent;
+  color: var(--pt-deep);
 }
 .product--themed .rec-card__cta {
   color: var(--pt-label);
@@ -951,7 +953,8 @@
     background: var(--pt-accent);
   }
   .product--themed .product__buy {
-    background: var(--pt-deep);
+    background: transparent;
+    color: var(--pt-deep);
   }
   .product__tagline {
     margin: 0;

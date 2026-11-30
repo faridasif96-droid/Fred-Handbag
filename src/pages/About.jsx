@@ -14,7 +14,7 @@ const CRAFT = [
   {
     icon: PinIcon,
     title: 'Italian Craftsmanship',
-    text: 'Hand-finished in our Florence studio, every stitch placed with centuries-old technique and modern precision.',
+    text: 'Hand-finished in our Florence studio, every stitch placed by hand, the way Florentine leatherworkers always have.',
   },
   {
     icon: AwardIcon,
@@ -143,7 +143,7 @@ export default function About() {
       <section className="about-cta">
         <div data-reveal>
           <h2>Shop the Full Collection</h2>
-          <p>Discover our complete range of handbags and leather accessories.</p>
+          <p>Six handbags, each cut and stitched by hand in our Florence studio.</p>
         </div>
         <Link to="/collection" className="about-cta__btn" data-reveal="zoom" style={delay(150)}>
           Explore All Pieces

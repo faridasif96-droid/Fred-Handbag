@@ -22,6 +22,13 @@ function reducer(items, action) {
       return items.map((i) => (i.id === action.id ? { ...i, qty: Math.max(1, Math.min(action.qty, MAX_QTY)) } : i));
     case 'remove':
       return items.filter((i) => i.id !== action.id);
+    case 'restore': {
+      // Undo a removal: put the line back where it was
+      if (items.some((i) => i.id === action.item.id)) return items;
+      const next = [...items];
+      next.splice(Math.min(action.index, next.length), 0, action.item);
+      return next;
+    }
     case 'clear':
       return [];
     default:
@@ -90,6 +97,8 @@ export function CartProvider({ children }) {
       },
       setQty: (id, qty) => dispatch({ type: 'setQty', id, qty }),
       remove: (id) => dispatch({ type: 'remove', id }),
+      /** Puts a removed line back at its old position (cart Undo). */
+      restore: (item, index) => dispatch({ type: 'restore', item, index }),
       clear: () => dispatch({ type: 'clear' }),
     };
   }, [items]);

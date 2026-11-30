@@ -24,7 +24,7 @@ const GiftIcon = () => (
 );
 
 const PERKS = [
-  { icon: TruckIcon, title: 'Arrives in 2–4 business days', text: 'Express delivery from our Florence studio' },
+  { icon: TruckIcon, title: 'Complimentary express delivery', text: 'Usually 2–4 business days from our Florence studio' },
   { icon: GiftIcon, title: 'Complimentary gift wrapping', text: 'Signature box and dust bag included' },
 ];
 
@@ -83,10 +83,8 @@ function CartRecs({ recs, title, add, className = '' }) {
 }
 
 export default function Cart() {
-  const { lines, count, subtotal, shipping, total, setQty, remove, add, unavailable } = useCart();
+  const { lines, count, subtotal, shipping, total, setQty, remove, restore, add, unavailable } = useCart();
   const navigate = useNavigate();
-  const [promo, setPromo] = useState('');
-  const [promoMsg, setPromoMsg] = useState('');
   const [removed, setRemoved] = useState(null); // last removed line, for Undo
 
   useEffect(() => {
@@ -95,18 +93,18 @@ export default function Cart() {
     return () => clearTimeout(t);
   }, [removed]);
 
-  const removeLine = (l) => {
-    setRemoved({ slug: l.product.slug, color: l.color, qty: l.qty, name: fullName(l.product) });
+  const removeLine = (l, index) => {
+    setRemoved({
+      item: { id: l.id, slug: l.product.slug, color: l.color, qty: l.qty },
+      index,
+      name: fullName(l.product),
+      color: l.color,
+    });
     remove(l.id);
   };
   const undoRemove = () => {
-    add(removed.slug, removed.color, removed.qty);
+    restore(removed.item, removed.index);
     setRemoved(null);
-  };
-
-  const applyPromo = (e) => {
-    e.preventDefault();
-    setPromoMsg(promo.trim() ? `"${promo.trim()}" isn't a valid code.` : 'Enter a promo code.');
   };
 
   const recs = lines.length ? recommendationsFor(lines) : [];
@@ -157,13 +155,12 @@ export default function Cart() {
                     to={`/product/${l.slug}`}
                     className="cart-line__img bg-cover"
                     style={{ backgroundImage: `url(${colorImage(l.product, l.color)})` }}
-                    aria-label={l.product.name}
+                    aria-label={`${fullName(l.product)} in ${l.color}`}
                   />
                   <div className="cart-line__info">
                     <h2>
                       <Link to={`/product/${l.slug}`}>
-                        <span className="desktop-only">{fullName(l.product)}</span>
-                        <span className="mobile-only">{l.product.shortName || l.product.name}</span>
+                        {fullName(l.product)}
                       </Link>
                     </h2>
                     <span className="cart-line__meta">
@@ -185,9 +182,9 @@ export default function Cart() {
                     value={l.qty}
                     onChange={(q) => setQty(l.id, q)}
                     className="cart-line__qty"
-                    label={`Quantity for ${l.product.name}`}
+                    label={`Quantity for ${fullName(l.product)}`}
                   />
-                  <button className="cart-line__remove" onClick={() => removeLine(l)}>
+                  <button className="cart-line__remove" onClick={() => removeLine(l, i)} aria-label={`Remove ${fullName(l.product)} in ${l.color}`}>
                     <TrashIcon />
                     Remove
                   </button>
@@ -225,28 +222,6 @@ export default function Cart() {
                   <dd>{formatPrice(total)}</dd>
                 </div>
               </dl>
-              <form className="summary__promo" onSubmit={applyPromo}>
-                <div className="summary__promo-field">
-                  <label htmlFor="promo" className="visually-hidden">
-                    Promo code
-                  </label>
-                  <input
-                    id="promo"
-                    placeholder="Promo Code"
-                    value={promo}
-                    onChange={(e) => {
-                      setPromo(e.target.value);
-                      setPromoMsg('');
-                    }}
-                  />
-                  <button type="submit">Apply</button>
-                </div>
-                {promoMsg && (
-                  <span className="summary__promo-msg" role="status">
-                    {promoMsg}
-                  </span>
-                )}
-              </form>
               {unavailable > 0 && (
                 <p className="summary__blocked" role="alert">
                   Remove {unavailable === 1 ? 'the bag' : `the ${unavailable} bags`} marked “No longer available” to check out.
@@ -278,9 +253,6 @@ export default function Cart() {
                   {label}
                 </li>
               ))}
-              <li className="assurances__more">
-                <Link to="/features">Read our promise</Link>
-              </li>
             </ul>
           </aside>
 

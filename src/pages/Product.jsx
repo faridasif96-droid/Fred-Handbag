@@ -138,8 +138,7 @@ export default function Product() {
           </div>
 
           <p className="product__desc" data-reveal style={delay(160)}>
-            <span className="desktop-only">{product.description}</span>
-            <span className="mobile-only">{product.mobileDescription || product.description}</span>
+            {product.description}
           </p>
 
           <div className="product__options" data-reveal style={delay(240)}>
@@ -173,7 +172,7 @@ export default function Product() {
               </div>
             </div>
 
-            <button className="btn btn--lg btn--blue btn--block product__buy" onClick={buyNow}>
+            <button className="btn btn--lg btn--outline btn--block product__buy" onClick={buyNow}>
               Buy Now
             </button>
 
@@ -189,7 +188,7 @@ export default function Product() {
               </p>
             )}
 
-            <p className="product__shipping desktop-only">
+            <p className="product__shipping">
               <TruckIcon style={{ color: 'var(--rust)' }} />
               {POLICY.shipping}
             </p>
@@ -254,7 +253,7 @@ export default function Product() {
                   </li>
                 ))}
               </ul>
-              <Link to="/features" className="pd-delivery__more">
+              <Link to="/promise" className="pd-delivery__more">
                 Our promise: returns, warranty and repairs
               </Link>
             </div>

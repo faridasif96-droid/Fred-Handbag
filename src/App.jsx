@@ -26,7 +26,7 @@ const TITLES = {
   '/checkout': 'Checkout — FRED HANDBAG',
   '/confirmation': 'Order Confirmed — FRED HANDBAG',
   '/account': 'My Account — FRED HANDBAG',
-  '/features': 'Our Promise — FRED HANDBAG',
+  '/promise': 'Our Promise — FRED HANDBAG',
   '/about': 'The Art of the Handbag — FRED HANDBAG',
 };
 
@@ -81,7 +81,8 @@ export default function App() {
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/confirmation" element={<Confirmation />} />
             <Route path="/account" element={<Account />} />
-            <Route path="/features" element={<Features />} />
+            <Route path="/promise" element={<Features />} />
+            <Route path="/features" element={<Navigate to="/promise" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/mobile" element={<OpenMobileView />} />
             <Route path="*" element={<NotFound />} />

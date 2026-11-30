@@ -11,19 +11,20 @@ function AddToCart({ product }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
   const timer = useRef();
+  const color = product.colors[0].name; // quick add uses the bag's signature colour, and says so
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const onClick = () => {
-    const { capped } = add(product.slug, product.colors[0].name);
+    const { capped } = add(product.slug, color);
     setAdded(capped ? 'max' : 'added');
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setAdded(false), 1800);
   };
 
   return (
-    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={onClick} aria-label={`Add ${product.name} to cart`}>
+    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={onClick} aria-label={`Add ${product.shortName || product.name} in ${color} to cart`}>
       <CartIcon aria-hidden="true" />
-      <span aria-live="polite">{added === 'max' ? 'Max 10 in cart' : added ? 'Added' : 'Add to cart'}</span>
+      <span aria-live="polite">{added === 'max' ? 'Max 10 in cart' : added ? `Added in ${color}` : `Add in ${color}`}</span>
     </button>
   );
 }
