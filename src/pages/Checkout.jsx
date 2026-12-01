@@ -59,6 +59,7 @@ export default function Checkout() {
   const addr = profile.addresses.find((a) => a.id === addrId);
   const card = profile.cards.find((c) => c.id === cardId);
   const shipTo = { fullName: name, ...addr, phone: profile.phone };
+  const retrying = declined && declined.id === card.id; // the declined card is still the one selected
 
   const pickCard = (id) => {
     setCardId(id);
@@ -178,10 +179,7 @@ export default function Checkout() {
                         type="radio"
                         name="address"
                         checked={a.id === addrId}
-                        onChange={() => {
-                          setAddrId(a.id);
-                          setChanging(null);
-                        }}
+                        onChange={() => setAddrId(a.id)} // stays open to compare; Done closes it
                       />
                       <span>
                         <strong>{a.label}</strong>
@@ -231,7 +229,16 @@ export default function Checkout() {
                     const expired = isExpired(c.expiry);
                     return (
                       <label key={c.id} className={`saved__option${c.id === cardId ? ' is-active' : ''}${expired ? ' is-disabled' : ''}`}>
-                        <input type="radio" name="card" checked={c.id === cardId} disabled={expired} onChange={() => pickCard(c.id)} />
+                        <input
+                          type="radio"
+                          name="card"
+                          checked={c.id === cardId}
+                          disabled={expired}
+                          onChange={() => {
+                            setCardId(c.id); // stays open to compare; Done closes it
+                            setDeclined(null);
+                          }}
+                        />
                         <span>
                           <strong>{cardLabel(c)}</strong>
                           {expired ? (
@@ -326,10 +333,11 @@ export default function Checkout() {
                   {usable
                     .filter((c) => !c.declines && c.id !== declined.id)
                     .slice(0, 2)
-                    .map((c) => (
+                    .map((c, i) => (
                       <button
                         key={c.id}
                         type="button"
+                        className={i === 0 ? 'is-primary' : undefined}
                         onClick={() => {
                           pickCard(c.id);
                           pay(c);
@@ -349,9 +357,16 @@ export default function Checkout() {
             Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
             <span className="pay-card__demo">Demo site: no card is really charged.</span>
           </p>
-          <button type="button" className="pay-card__btn" onClick={() => pay()} disabled={unavailable > 0 || submitting} ref={payRef}>
+          {/* After a decline the recovery above is the main action; this one only retries the same card */}
+          <button
+            type="button"
+            className={`pay-card__btn${retrying ? ' pay-card__btn--retry' : ''}`}
+            onClick={() => pay()}
+            disabled={unavailable > 0 || submitting}
+            ref={payRef}
+          >
             <LockIcon />
-            {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
+            {submitting ? 'Processing…' : retrying ? `Try ${cardLabel(card)} again` : `Pay ${formatPrice(total)}`}
           </button>
           <p className="pay-card__assure">
             Secure encrypted payment · {POLICY.returns} · <Link to="/help">Help &amp; FAQ</Link>
@@ -365,9 +380,14 @@ export default function Checkout() {
           <small>Total</small>
           <strong>{formatPrice(total)}</strong>
         </span>
-        <button type="button" className="pay-card__btn" onClick={() => pay()} disabled={unavailable > 0 || submitting}>
+        <button
+          type="button"
+          className={`pay-card__btn${retrying ? ' pay-card__btn--retry' : ''}`}
+          onClick={() => pay()}
+          disabled={unavailable > 0 || submitting}
+        >
           <LockIcon />
-          {submitting ? 'Processing…' : 'Pay'}
+          {submitting ? 'Processing…' : retrying ? 'Try again' : 'Pay'}
         </button>
       </div>
     </div>

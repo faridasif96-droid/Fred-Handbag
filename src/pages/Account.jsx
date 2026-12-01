@@ -117,7 +117,7 @@ function Orders({ orders }) {
             Status
           </span>
           <span role="columnheader" className="visually-hidden">
-            Track
+            Order details
           </span>
         </div>
         {orders.map((o) => {
@@ -331,7 +331,8 @@ function AddressEditor({ address, onSave, onCancel, isNew }) {
           ),
         )}
       </div>
-      {tried && missing.length > 0 && (
+      {/* One missing field: its own message is enough. Several: a short summary too */}
+      {tried && missing.length > 1 && (
         <p className="profile-msg profile-msg--error" role="alert">
           Add the {named.length > 1 ? `${named.slice(0, -1).join(', ')} and ${named[named.length - 1]}` : named[0]} to save this address.
         </p>
@@ -504,7 +505,8 @@ function ExpiryEditor({ card, onSave, onCancel }) {
     e.preventDefault();
     const d = expiryDigits(value);
     const mm = Number(d.slice(0, 2));
-    if (d.length < 4 || mm < 1 || mm > 12) return setError('Enter the new expiry date as MM/YY.');
+    if (d.length < 4) return setError('Enter the new expiry date as MM/YY, for example 09/29.');
+    if (mm < 1 || mm > 12) return setError(`There’s no month ${d.slice(0, 2)}. Use 01 to 12 for the month.`);
     if (isExpired(formatExpiryInput(d))) return setError('That date has already passed. Check the date on your new card.');
     onSave(formatExpiryInput(d));
   };
@@ -574,7 +576,8 @@ function CardAdder({ onAdd, onCancel }) {
     else if (!LENGTHS[brand].includes(digitsOnly.length)) next.num = `A ${brand} number has ${LENGTHS[brand].join(' or ')} digits; this one has ${digitsOnly.length}.`;
     else if (!luhnOk(digitsOnly)) next.num = 'This card number isn’t valid. Check the digits and try again.';
     const d = expiryDigits(exp);
-    if (d.length < 4 || Number(d.slice(0, 2)) < 1 || Number(d.slice(0, 2)) > 12) next.exp = 'Enter the expiry date as MM/YY.';
+    if (d.length < 4) next.exp = 'Enter the expiry date as MM/YY, for example 09/29.';
+    else if (Number(d.slice(0, 2)) < 1 || Number(d.slice(0, 2)) > 12) next.exp = `There’s no month ${d.slice(0, 2)}. Use 01 to 12 for the month.`;
     else if (isExpired(formatExpiryInput(d))) next.exp = 'That date has passed. Check the date on the card.';
     setErrors(next);
     if (Object.keys(next).length) {

@@ -210,3 +210,9 @@
   font-size: 14px;
   color: var(--ink-soft);
 }
+.help__item summary mark {
+  background: color-mix(in srgb, var(--orange) 22%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}

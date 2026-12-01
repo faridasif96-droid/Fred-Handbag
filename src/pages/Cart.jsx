@@ -66,12 +66,12 @@ function CartRecs({ recs, title, add, className = '' }) {
       <ul className="cart-recs__row">
         {recs.map((p) => (
           <li key={p.slug} className="cart-rec">
-            <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={p.name} />
+            <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={fullName(p)} />
             <div className="cart-rec__meta">
               <Link to={`/product/${p.slug}`}>{fullName(p)}</Link>
               <span>{formatPrice(p.price)}</span>
             </div>
-            <button className="cart-rec__add" onClick={() => add(p.slug, p.colors[0].name)}>
+            <button className="cart-rec__add" onClick={() => add(p.slug, p.colors[0].name)} aria-label={`Add ${fullName(p)} in ${p.colors[0].name} to cart`}>
               <span className="cart-rec__add-text">Add to cart +</span>
               <PlusIcon size={11} className="cart-rec__add-icon" aria-hidden="true" />
             </button>
@@ -108,6 +108,8 @@ export default function Cart() {
     });
     setNotice(null);
     remove(l.id);
+    // Keyboard users land on Undo (focus keeps the bar open)
+    setTimeout(() => document.querySelector('.cart-undo button')?.focus(), 60);
   };
   const undoRemove = () => {
     const id = removed.item.id;

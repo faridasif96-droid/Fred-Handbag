@@ -110,6 +110,19 @@ const KEYWORDS = {
   payment: 'payment pay card visa mastercard amex american express declined charged billing address',
 };
 
+/** Marks the searched word in a title. */
+function highlight(text, query) {
+  const i = query ? text.toLowerCase().indexOf(query) : -1;
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark>{text.slice(i, i + query.length)}</mark>
+      {text.slice(i + query.length)}
+    </>
+  );
+}
+
 export default function Help() {
   const { hash } = useLocation();
   const [q, setQ] = useState('');
@@ -148,7 +161,7 @@ export default function Help() {
       <div className="help__list">
         {shown.map((s, i) => (
           <details key={s.id} id={s.id} className="help__item" open={query ? true : i === 0} data-reveal>
-            <summary>{s.title}</summary>
+            <summary>{highlight(s.title, query)}</summary>
             <div className="help__body">{s.body}</div>
           </details>
         ))}

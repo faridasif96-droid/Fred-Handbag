@@ -42,6 +42,9 @@ export default function BottomNav() {
     { to: '/account', label: 'Account', Icon: AccountIcon },
   ];
 
+  // Checkout stays focused: no tab bar, so Pay has the bottom of the screen to itself
+  if (pathname === '/checkout') return null;
+
   return (
     <nav className="bottom-nav mobile-only" aria-label="Shortcuts">
       {items.map(({ to, label, Icon, end, match }) => {

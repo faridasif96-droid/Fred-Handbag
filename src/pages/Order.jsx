@@ -8,6 +8,9 @@ import { addressLines, cardLabel, findOrder, orderDate, useCancellations, useRet
 import { shortDate } from '../components/OrderTracker.jsx';
 import './Confirmation.css';
 
+/** After a change, move focus to what changed so keyboard and screen-reader users keep their place. */
+const focusSoon = (selector) => setTimeout(() => document.querySelector(selector)?.focus(), 60);
+
 /** One order: where it is, what's in it, where it's going and how it was paid. */
 export default function Order() {
   const { number } = useParams();
@@ -62,7 +65,7 @@ export default function Order() {
         <h1>Order {order.number}</h1>
         {returnStarted && <span className="status status--return-started order-page__status">Return started</span>}
         {isCancelled && <span className="status status--return-started order-page__status">Cancelled</span>}
-        <p>
+        <p id="order-state" tabIndex={-1} aria-live="polite">
           {isCancelled
             ? `Cancelled ${shortDate(new Date(isCancelled.at))}. Nothing will ship, and the ${formatPrice(order.total)} goes back to the ${order.card ? cardLabel(order.card) : 'card you paid with'}.`
             : returnStarted
@@ -130,29 +133,31 @@ export default function Order() {
         </div>
       </section>
 
+      {/* The main action follows the order's state */}
       <div className="confirm__actions" data-reveal style={{ '--reveal-delay': '200ms' }}>
-        {delivered ? (
+        {delivered && !returnStarted && (
           <Link to="/account?tab=care" className="confirm__btn confirm__btn--primary">
             Request a repair
           </Link>
-        ) : (
-          <Link to="/collection" className="confirm__btn confirm__btn--primary">
+        )}
+        {delivered && !returnStarted && (
+          <button
+            type="button"
+            className="confirm__btn"
+            onClick={() => {
+              order.lines.forEach((l) => add(l.id.split('__')[0], l.color, l.qty));
+              navigate('/cart', {
+                state: { notice: `Added ${bagCount === 1 ? 'the bag' : `${bagCount} bags`} from order ${order.number} to your cart.` },
+              });
+            }}
+          >
+            Buy again
+          </button>
+        )}
+        {!delivered && (
+          <Link to="/collection" className="confirm__btn">
             Continue shopping
           </Link>
-        )}
-        {!returnStarted && (
-        <button
-          type="button"
-          className="confirm__btn"
-          onClick={() => {
-            order.lines.forEach((l) => add(l.id.split('__')[0], l.color, l.qty));
-            navigate('/cart', {
-              state: { notice: `Added ${bagCount === 1 ? 'the bag' : `${bagCount} bags`} from order ${order.number} to your cart.` },
-            });
-          }}
-        >
-          Buy again
-        </button>
         )}
         <Link to="/account" className="confirm__btn">
           All orders
@@ -164,7 +169,7 @@ export default function Order() {
           <h2 id="return-title">Returns</h2>
           {returnStarted ? (
             <>
-              <p role="status">
+              <p role="status" id="return-status" tabIndex={-1}>
                 Return started. We’ll email a prepaid label to {order.email} within one business day; your refund goes to the {order.card ? cardLabel(order.card) : 'card you paid with'} once the bag reaches the studio.
               </p>
               {canReturn && (
@@ -177,6 +182,7 @@ export default function Order() {
                       cancelReturn(order.number);
                       setConfirmReturn(false);
                       setReturnNote('Return cancelled. Nothing will be sent, and the bag stays yours.');
+                      focusSoon('#return-note');
                     }}
                   >
                     Cancel the return
@@ -188,17 +194,32 @@ export default function Order() {
             confirmReturn ? (
               <div className="order-return__confirm">
                 <p>Return {bagCount === 1 ? 'this bag' : `these ${bagCount} bags`} for a full refund? It needs to be unused and in its dust bag.</p>
-                <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => setConfirmReturn(false)}>
+                <button
+                  type="button"
+                  className="confirm__btn confirm__btn--primary"
+                  id="return-keep"
+                  onClick={() => {
+                    setConfirmReturn(false);
+                    focusSoon('#return-start');
+                  }}
+                >
                   Keep it
                 </button>
-                <button type="button" className="confirm__btn" onClick={() => startReturn(order.number)}>
+                <button
+                  type="button"
+                  className="confirm__btn"
+                  onClick={() => {
+                    startReturn(order.number);
+                    focusSoon('#return-status');
+                  }}
+                >
                   Yes, start the return
                 </button>
               </div>
             ) : (
               <p>
                 {returnNote && (
-                  <span className="order-return__note" role="status">
+                  <span className="order-return__note" role="status" id="return-note" tabIndex={-1}>
                     {returnNote}{' '}
                   </span>
                 )}
@@ -206,9 +227,11 @@ export default function Order() {
                 <button
                   type="button"
                   className="order-return__link"
+                  id="return-start"
                   onClick={() => {
                     setReturnNote('');
                     setConfirmReturn(true);
+                    focusSoon('#return-keep');
                   }}
                 >
                   Start a return
@@ -227,17 +250,40 @@ export default function Order() {
           {confirmCancel ? (
             <div className="order-return__confirm">
               <p>Cancel this order? Nothing will ship, and the full {formatPrice(order.total)} goes back to your card.</p>
-              <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => setConfirmCancel(false)}>
+              <button
+                type="button"
+                className="confirm__btn confirm__btn--primary"
+                id="cancel-keep"
+                onClick={() => {
+                  setConfirmCancel(false);
+                  focusSoon('#cancel-start');
+                }}
+              >
                 Keep the order
               </button>
-              <button type="button" className="confirm__btn" onClick={() => cancelOrder(order.number)}>
+              <button
+                type="button"
+                className="confirm__btn"
+                onClick={() => {
+                  cancelOrder(order.number);
+                  focusSoon('#order-state');
+                }}
+              >
                 Yes, cancel the order
               </button>
             </div>
           ) : (
             <p>
               You can cancel while the bag is still in the studio.{' '}
-              <button type="button" className="order-return__link" onClick={() => setConfirmCancel(true)}>
+              <button
+                type="button"
+                className="order-return__link"
+                id="cancel-start"
+                onClick={() => {
+                  setConfirmCancel(true);
+                  focusSoon('#cancel-keep');
+                }}
+              >
                 Cancel the order
               </button>
             </p>
