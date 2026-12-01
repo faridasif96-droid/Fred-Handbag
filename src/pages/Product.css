@@ -875,9 +875,7 @@
 .product--themed {
   background: var(--pt-tint);
 }
-.product--themed .product__add {
-  background: var(--pt-accent);
-}
+/* Add to Cart stays brand orange on every bag; the bag's own hue lives in the tint, tagline and story band */
 .product--themed .product__buy {
   background: transparent;
   color: var(--pt-deep);
@@ -948,9 +946,6 @@
   }
   .product--themed .product__price {
     color: var(--pt-price);
-  }
-  .product--themed .product__add {
-    background: var(--pt-accent);
   }
   .product--themed .product__buy {
     background: transparent;
@@ -1050,9 +1045,6 @@
   height: 48px;
   border-radius: 24px;
   font-size: 16px;
-}
-.product--themed .add-bar__btn {
-  background: var(--pt-accent);
 }
 @media (max-width: 768px) {
   .add-bar {

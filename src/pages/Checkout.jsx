@@ -310,7 +310,7 @@ export default function Checkout() {
             <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
               <p>
                 <strong>Your bank declined {cardLabel(declined)}.</strong> Nothing was charged, and your order is still here.
-                {card.id !== declined.id && <> We’ve switched to your {cardLabel(card)}. Tap Pay to use it.</>}
+                {card.id !== declined.id && <> We’ve switched to your {cardLabel(card)}. Pay again to use it.</>}
               </p>
               {usable.filter((c) => !c.declines && c.id !== card.id).length > 0 && (
                 <div className="pay-card__declined-actions">

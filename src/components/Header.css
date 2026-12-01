@@ -135,3 +135,7 @@
     box-shadow: none;
   }
 }
+/* Saved-bags heart sits just before the cart */
+.site-nav__saved {
+  margin-right: -12px;
+}

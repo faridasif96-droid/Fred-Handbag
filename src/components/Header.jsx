@@ -3,13 +3,14 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import { CartIcon } from './Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { useSaved } from '../utils/orders.js';
 import './Header.css';
 
 const DESKTOP_LINKS = [
-  { to: '/', label: 'Home', end: true },
   { to: '/collection', label: 'Shop' },
   { to: '/promise', label: 'Our Promise' },
   { to: '/about', label: 'About' },
+  { to: '/help', label: 'Help' },
   { to: '/account', label: 'Account' },
 ];
 
@@ -17,6 +18,7 @@ const DESKTOP_LINKS = [
 
 export default function Header() {
   const { count } = useCart();
+  const [saved] = useSaved();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false); // phones: tucked away while scrolling down to read
   const { pathname } = useLocation();
@@ -61,6 +63,12 @@ export default function Header() {
             {l.label}
           </NavLink>
         ))}
+        <Link to="/account?tab=saved" className="site-nav__cart site-nav__saved" aria-label={`Saved bags, ${saved.length}`} title="Saved bags">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" />
+          </svg>
+          {saved.length > 0 && <span className="site-nav__badge">{saved.length}</span>}
+        </Link>
         <NavLink to="/cart" className="site-nav__cart" aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}>
           <CartIcon />
           {badge}

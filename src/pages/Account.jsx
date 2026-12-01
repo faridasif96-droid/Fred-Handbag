@@ -17,6 +17,7 @@ import {
   useSaved,
   useWallet,
 } from '../utils/orders.js';
+import { COUNTRIES } from '../utils/countries.js';
 import './Account.css';
 
 // The account is the member's atelier: orders first, then the bags they own and their care.
@@ -61,41 +62,6 @@ function Appearance() {
         ))}
       </div>
     </section>
-  );
-}
-
-function PasswordCard() {
-  const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
-  const [msg, setMsg] = useState(null);
-  const set = (key) => (e) => {
-    setPw((p) => ({ ...p, [key]: e.target.value }));
-    setMsg(null);
-  };
-  const save = (e) => {
-    e.preventDefault();
-    if (pw.next.length < 8) return setMsg({ type: 'error', text: 'New password must be at least 8 characters.' });
-    if (pw.next !== pw.confirm) return setMsg({ type: 'error', text: 'New passwords do not match.' });
-    if (!pw.current) return setMsg({ type: 'error', text: 'Enter your current password to change it.' });
-    setPw({ current: '', next: '', confirm: '' });
-    setMsg({ type: 'ok', text: 'Your password has been changed.' });
-  };
-  return (
-    <form className="profile-card" onSubmit={save} data-reveal style={delay(160)}>
-      <h2>Password</h2>
-      <div className="profile-grid">
-        <Field label="Current password" id="pw-current" type="password" wide autoComplete="current-password" value={pw.current} onChange={set('current')} />
-        <Field label="New password" id="pw-new" type="password" placeholder="At least 8 characters" autoComplete="new-password" value={pw.next} onChange={set('next')} />
-        <Field label="Confirm new password" id="pw-confirm" type="password" autoComplete="new-password" value={pw.confirm} onChange={set('confirm')} />
-      </div>
-      {msg && (
-        <p className={`profile-msg profile-msg--${msg.type}`} role="status">
-          {msg.text}
-        </p>
-      )}
-      <button type="submit" className="profile-save">
-        Change password
-      </button>
-    </form>
   );
 }
 
@@ -297,34 +263,59 @@ const ADDRESS_FIELDS = [
   ['country', 'Country', 'country-name'],
 ];
 
+const REQUIRED = { address: 'street address', city: 'city', postcode: 'ZIP / postcode', country: 'country' };
+
 function AddressEditor({ address, onSave, onCancel }) {
   const [draft, setDraft] = useState(address);
-  const missing = ['address', 'city', 'postcode', 'country'].filter((k) => !String(draft[k] || '').trim());
+  const missing = Object.keys(REQUIRED).filter((k) => !String(draft[k] || '').trim());
   const [tried, setTried] = useState(false);
   const save = (e) => {
     e.preventDefault();
-    if (missing.length) return setTried(true);
+    if (missing.length) {
+      setTried(true);
+      document.getElementById(`${address.id}-${missing[0]}`)?.focus();
+      return;
+    }
     onSave(draft);
   };
+  const named = missing.map((k) => REQUIRED[k]);
   return (
     <form className="list-card__form" onSubmit={save} noValidate>
       <div className="profile-grid">
-        {ADDRESS_FIELDS.map(([key, label, ac]) => (
-          <Field
-            key={key}
-            label={label}
-            id={`${address.id}-${key}`}
-            wide={key === 'address'}
-            autoComplete={ac}
-            value={draft[key] || ''}
-            aria-invalid={tried && missing.includes(key) ? true : undefined}
-            onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
-          />
-        ))}
+        {ADDRESS_FIELDS.map(([key, label, ac], i) =>
+          key === 'country' ? (
+            <div key={key} className="pfield">
+              <label htmlFor={`${address.id}-country`}>{label}</label>
+              <select
+                id={`${address.id}-country`}
+                autoComplete={ac}
+                value={draft.country || ''}
+                onChange={(e) => setDraft((d) => ({ ...d, country: e.target.value }))}
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            <Field
+              key={key}
+              label={label}
+              id={`${address.id}-${key}`}
+              wide={key === 'address'}
+              autoComplete={ac}
+              autoFocus={i === 0}
+              value={draft[key] || ''}
+              aria-invalid={tried && missing.includes(key) ? true : undefined}
+              aria-describedby={tried && missing.includes(key) ? `${address.id}-error` : undefined}
+              onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
+            />
+          ),
+        )}
       </div>
       {tried && missing.length > 0 && (
-        <p className="profile-msg profile-msg--error" role="alert">
-          Fill in the street, city, ZIP / postcode and country to save this address.
+        <p className="profile-msg profile-msg--error" role="alert" id={`${address.id}-error`}>
+          Add the {named.length > 1 ? `${named.slice(0, -1).join(', ')} and ${named[named.length - 1]}` : named[0]} to save this address.
         </p>
       )}
       <div className="list-card__actions">
@@ -339,13 +330,24 @@ function AddressEditor({ address, onSave, onCancel }) {
   );
 }
 
+/** After a save: say so, and put focus back on the item's first action. */
+function useSavedNote() {
+  const [note, setNote] = useState(null); // { id, text }
+  const show = (id, text) => {
+    setNote({ id, text });
+    setTimeout(() => document.querySelector(`[data-item="${id}"] .list-card__link`)?.focus(), 30);
+  };
+  return [note, show];
+}
+
 function Addresses({ profile }) {
   const [wallet, act] = useWallet();
   const [editing, setEditing] = useState(null);
+  const [note, showNote] = useSavedNote();
   return (
     <ul className="list-cards" data-reveal style={delay(100)}>
       {wallet.addresses.map((a, i) => (
-        <li key={a.id} className="list-card">
+        <li key={a.id} className="list-card" data-item={a.id}>
           <h2>
             {a.label} {i === 0 && <span className="list-card__tag">Default</span>}
           </h2>
@@ -356,6 +358,7 @@ function Addresses({ profile }) {
               onSave={(fields) => {
                 act.updateAddress(a.id, fields);
                 setEditing(null);
+                showNote(a.id, 'Address saved.');
               }}
             />
           ) : (
@@ -381,6 +384,11 @@ function Addresses({ profile }) {
                   </button>
                 )}
               </div>
+              {note?.id === a.id && (
+                <p className="list-card__saved" role="status">
+                  {note.text}
+                </p>
+              )}
             </>
           )}
         </li>
@@ -412,6 +420,7 @@ function ExpiryEditor({ card, onSave, onCancel }) {
         <label htmlFor={`${card.id}-exp`}>New expiry date</label>
         <input
           id={`${card.id}-exp`}
+          autoFocus
           inputMode="numeric"
           autoComplete="cc-exp"
           placeholder="MM/YY"
@@ -444,6 +453,7 @@ function ExpiryEditor({ card, onSave, onCancel }) {
 function Cards() {
   const [wallet, act] = useWallet();
   const [editing, setEditing] = useState(null);
+  const [note, showNote] = useSavedNote();
   const working = wallet.cards.filter((c) => !isExpired(c.expiry));
   return (
     <ul className="list-cards" data-reveal style={delay(100)}>
@@ -452,7 +462,7 @@ function Cards() {
         // Keep at least one working card, so checkout always has one to use
         const canRemove = expired || working.length > 1;
         return (
-          <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`}>
+          <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`} data-item={c.id}>
             <h2>
               {cardLabel(c)} {i === 0 && !expired && <span className="list-card__tag">Default</span>}
             </h2>
@@ -463,6 +473,7 @@ function Cards() {
                 onSave={(expiry) => {
                   act.updateExpiry(c.id, expiry);
                   setEditing(null);
+                  showNote(c.id, `Card updated. It now expires ${expiry} and can be used at checkout.`);
                 }}
               />
             ) : (
@@ -486,6 +497,11 @@ function Cards() {
                     </button>
                   )}
                 </div>
+                {note?.id === c.id && (
+                  <p className="list-card__saved" role="status">
+                    {note.text}
+                  </p>
+                )}
               </>
             )}
           </li>
@@ -542,7 +558,6 @@ export default function Account() {
         {active === 'settings' && (
           <>
             <Appearance />
-            <PasswordCard />
           </>
         )}
       </div>

@@ -306,7 +306,7 @@ input {
 /* Each page fades in when you navigate to it. Opacity only, so fixed
    elements inside pages keep positioning against the viewport. */
 .page-fade {
-  animation: page-in 0.45s var(--ease-out) both;
+  animation: page-in 0.2s var(--ease-out) both;
 }
 @keyframes page-in {
   from {

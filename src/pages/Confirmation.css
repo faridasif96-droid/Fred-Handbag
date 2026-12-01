@@ -437,3 +437,50 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 16px 24px;
 }
+
+/* Order page: returns and help */
+.order-return {
+  width: 100%;
+  max-width: 880px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.order-return h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+}
+.order-return p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink-soft);
+}
+.order-return__link,
+.order-help a {
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.order-return__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.order-return__confirm p {
+  flex-basis: 100%;
+}
+.order-help {
+  margin: 0;
+  max-width: 880px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink-soft);
+}

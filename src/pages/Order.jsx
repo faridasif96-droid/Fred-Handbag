@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import BackPill from '../components/BackPill.jsx';
-import OrderTracker from '../components/OrderTracker.jsx';
+import OrderTracker, { addBusinessDays } from '../components/OrderTracker.jsx';
 import { formatPrice, shippingLabel } from '../data/products.js';
-import { addressLines, cardLabel, findOrder, orderDate } from '../utils/orders.js';
+import { addressLines, cardLabel, findOrder, orderDate, useReturns } from '../utils/orders.js';
 import './Confirmation.css';
 
 /** One order: where it is, what's in it, where it's going and how it was paid. */
@@ -13,6 +13,8 @@ export default function Order() {
   const order = findOrder(number);
   const { add } = useCart();
   const navigate = useNavigate();
+  const [returns, startReturn] = useReturns();
+  const [confirmReturn, setConfirmReturn] = useState(false);
 
   useEffect(() => {
     document.title = `Order ${number} — FRED HANDBAG`;
@@ -36,6 +38,12 @@ export default function Order() {
 
   const ship = order.shipTo;
   const delivered = order.status === 'Delivered';
+  // Returns are free within 30 days of delivery (delivery taken as 4 working days after the order)
+  const returnBy = new Date(addBusinessDays(new Date(order.placedAt), 4).getTime() + 30 * 86400000);
+  const canReturn = delivered && Date.now() < returnBy.getTime();
+  const returnStarted = returns.find((r) => r.number === order.number);
+  const longDate = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  const bagCount = order.lines.reduce((n, l) => n + l.qty, 0);
 
   return (
     <div className="confirm order-page">
@@ -124,7 +132,9 @@ export default function Order() {
           className="confirm__btn"
           onClick={() => {
             order.lines.forEach((l) => add(l.id.split('__')[0], l.color, l.qty));
-            navigate('/cart');
+            navigate('/cart', {
+              state: { notice: `Added ${bagCount === 1 ? 'the bag' : `${bagCount} bags`} from order ${order.number} to your cart.` },
+            });
           }}
         >
           Buy again
@@ -133,6 +143,42 @@ export default function Order() {
           All orders
         </Link>
       </div>
+
+      {delivered && (
+        <section className="order-return" aria-labelledby="return-title" data-reveal>
+          <h2 id="return-title">Returns</h2>
+          {returnStarted ? (
+            <p role="status">
+              Return started. We’ll email a prepaid label to {order.email} within one business day; your refund goes to the {order.card ? cardLabel(order.card) : 'card you paid with'} once the bag reaches the studio.
+            </p>
+          ) : canReturn ? (
+            confirmReturn ? (
+              <div className="order-return__confirm">
+                <p>Return {bagCount === 1 ? 'this bag' : `these ${bagCount} bags`} for a full refund? It needs to be unused and in its dust bag.</p>
+                <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => startReturn(order.number)}>
+                  Yes, start the return
+                </button>
+                <button type="button" className="confirm__btn" onClick={() => setConfirmReturn(false)}>
+                  Keep it
+                </button>
+              </div>
+            ) : (
+              <p>
+                Free returns until {longDate(returnBy)}.{' '}
+                <button type="button" className="order-return__link" onClick={() => setConfirmReturn(true)}>
+                  Start a return
+                </button>
+              </p>
+            )
+          ) : (
+            <p>The 30-day return window closed on {longDate(returnBy)}. Stitching and hardware are still covered: request a repair any time.</p>
+          )}
+        </section>
+      )}
+
+      <p className="order-help">
+        Still need help? Reply to your order email and the studio will get back to you, or see <Link to="/help">Help &amp; FAQ</Link>.
+      </p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { formatPrice } from '../data/products.js';
 import OrderTracker, { Check } from '../components/OrderTracker.jsx';
-import { loadLastOrder } from '../utils/orders.js';
+import { cardLabel, loadLastOrder } from '../utils/orders.js';
 import './Confirmation.css';
 
 export default function Confirmation() {
@@ -9,6 +9,7 @@ export default function Confirmation() {
   const order = state?.order || loadLastOrder();
   const ship = order?.shipTo;
   const shipLine = ship?.address ? [ship.address, ship.city].filter(Boolean).join(', ') : '';
+  const bags = order?.lines?.reduce((n, l) => n + l.qty, 0) || 1;
 
   return (
     <div className="confirm">
@@ -21,7 +22,7 @@ export default function Confirmation() {
           Thank you. <i>Your order is confirmed.</i>
         </h1>
         <p>
-          We’re preparing your bag in our Florence studio.{' '}
+          We’re preparing {bags > 1 ? `your ${bags} bags` : 'your bag'} in our Florence studio.{' '}
           {order?.email ? (
             <>
               We’ve sent your receipt to <strong>{order.email}</strong> and will email you as soon as it ships.
@@ -59,6 +60,12 @@ export default function Confirmation() {
                 <div>
                   <small>Shipping to</small>
                   <span>{shipLine}</span>
+                </div>
+              )}
+              {order.card && (
+                <div>
+                  <small>Paid with</small>
+                  <span>{cardLabel(order.card)}</span>
                 </div>
               )}
               <div className="confirm__total">

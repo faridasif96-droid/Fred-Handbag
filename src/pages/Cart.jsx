@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import { BackArrow, BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
@@ -86,12 +86,18 @@ export default function Cart() {
   const { lines, count, subtotal, shipping, total, setQty, remove, restore, add, unavailable } = useCart();
   const navigate = useNavigate();
   const [removed, setRemoved] = useState(null); // last removed line, for Undo
+  const { state } = useLocation();
+  const [notice, setNotice] = useState(state?.notice || null); // e.g. "Added 2 bags from order …" after Buy again
+  const [paused, setPaused] = useState(false); // the bar stays while the pointer or focus is on it
 
   useEffect(() => {
-    if (!removed) return undefined;
-    const t = setTimeout(() => setRemoved(null), 8000);
+    if ((!removed && !notice) || paused) return undefined;
+    const t = setTimeout(() => {
+      setRemoved(null);
+      setNotice(null);
+    }, 8000);
     return () => clearTimeout(t);
-  }, [removed]);
+  }, [removed, notice, paused]);
 
   const removeLine = (l, index) => {
     setRemoved({
@@ -100,11 +106,16 @@ export default function Cart() {
       name: fullName(l.product),
       color: l.color,
     });
+    setNotice(null);
     remove(l.id);
   };
   const undoRemove = () => {
+    const id = removed.item.id;
     restore(removed.item, removed.index);
     setRemoved(null);
+    setPaused(false);
+    // Put focus back on the bag that came back
+    setTimeout(() => document.querySelector(`[data-line="${id}"] h2 a`)?.focus(), 50);
   };
 
   const recs = lines.length ? recommendationsFor(lines) : [];
@@ -149,7 +160,7 @@ export default function Cart() {
         <div className="cart__layout">
           <ul className="cart__items">
             {lines.map((l, i) => (
-              <li key={l.id} className={`cart-line${l.available ? '' : ' cart-line--unavailable'}`} data-reveal style={delay(i * 90)}>
+              <li key={l.id} data-line={l.id} className={`cart-line${l.available ? '' : ' cart-line--unavailable'}`} data-reveal style={delay(i * 90)}>
                 <div className="cart-line__main">
                   <Link
                     to={`/product/${l.slug}`}
@@ -260,8 +271,15 @@ export default function Cart() {
         </div>
       )}
       <MobileSignoff />
-      <div className="cart-undo" role="status">
-        {removed && (
+      <div
+        className="cart-undo"
+        role="status"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        {removed ? (
           <>
             <span>
               Removed {removed.name} ({removed.color}).
@@ -270,6 +288,8 @@ export default function Cart() {
               Undo
             </button>
           </>
+        ) : (
+          notice && <span>{notice}</span>
         )}
       </div>
     </div>

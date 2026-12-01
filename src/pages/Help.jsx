@@ -53,8 +53,9 @@ const SECTIONS = [
     title: 'Returns and exchanges',
     body: (
       <p>
-        {POLICY.returns} of delivery, as long as the bag is unused and in its dust bag. Reply to your order email to start a return and
-        we’ll send a prepaid label. Refunds go back to the card you paid with once the bag reaches the studio.
+        {POLICY.returns} of delivery, as long as the bag is unused and in its dust bag. Open the order in{' '}
+        <Link to="/account">My Orders</Link> and choose Start a return; we email a prepaid label within one business day. Refunds go back
+        to the card you paid with once the bag reaches the studio.
       </p>
     ),
   },
@@ -130,6 +131,10 @@ export default function Help() {
           </details>
         ))}
       </div>
+      <p className="help__more">
+        Still need help? Reply to any order email and the studio will get back to you. Orders, returns and repairs are also in{' '}
+        <Link to="/account">your account</Link>.
+      </p>
     </div>
   );
 }

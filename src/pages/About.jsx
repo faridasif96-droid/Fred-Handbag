@@ -1,26 +1,15 @@
 import { Link } from 'react-router-dom';
-import { AwardIcon, PinIcon, ShieldIcon } from '../components/Icons.jsx';
 import { images } from '../data/images.js';
 import { formatPrice, fullName, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './About.css';
 
+// How a bag is made, in the order it happens in the studio
 const CRAFT = [
-  {
-    icon: ShieldIcon,
-    title: 'Premium Leather',
-    text: 'Full-grain hides from eco-certified Tuscan tanneries, chosen to develop a unique patina over decades of use.',
-  },
-  {
-    icon: PinIcon,
-    title: 'Italian Craftsmanship',
-    text: 'Hand-finished in our Florence studio, every stitch placed by hand, the way Florentine leatherworkers always have.',
-  },
-  {
-    icon: AwardIcon,
-    title: 'Built to Be Kept',
-    text: 'Every Fred piece carries a two-year warranty on materials and hardware, and free stitch repairs for as long as you own it.',
-  },
+  { title: 'Cut', text: 'Each bag starts as a single full-grain hide from an eco-certified Tuscan tannery, cut by hand around its marks.' },
+  { title: 'Stitch', text: 'Seams are saddle-stitched by hand with waxed linen thread, two needles through each hole, so one broken stitch never unravels the rest.' },
+  { title: 'Edge', text: 'Every raw edge is sanded, painted and burnished in layers, so it stays smooth for years of carrying.' },
+  { title: 'Check', text: 'The finished bag is checked before it is wrapped. If a stitch ever loosens later, we mend it free, for as long as you own it.' },
 ];
 
 /**
@@ -49,8 +38,8 @@ export default function About() {
           <div className="about-hero__intro" data-reveal style={delay(150)}>
             <span className="about-rule" aria-hidden="true" />
             <p>
-              Founded on the principle that everyday objects should be as enduring as they are beautiful. We blend
-              heritage craftsmanship with modern functionality, one bag at a time.
+              Fred began in 2024 as one studio on Via de’ Tornabuoni in Florence. We cut full-grain Tuscan leather and stitch
+              each bag by hand, one at a time, to be carried for years.
             </p>
           </div>
         </div>
@@ -78,15 +67,15 @@ export default function About() {
           />
           <div className="about-craft__text">
             <h3 className="about-craft__headline" data-reveal>
-              Constructed to last
+              How a Fred bag
               <br />
-              <i>for generations.</i>
+              <i>is made.</i>
             </h3>
-            <ul className="about-pillars">
-              {CRAFT.map(({ icon: Icon, title, text }, i) => (
+            <ol className="about-pillars about-steps">
+              {CRAFT.map(({ title, text }, i) => (
                 <li key={title} className="about-pillar" data-reveal style={delay(100 + i * 110)}>
-                  <span className="about-pillar__icon">
-                    <Icon />
+                  <span className="about-step__no" aria-hidden="true">
+                    {i + 1}
                   </span>
                   <div>
                     <h4>{title}</h4>
@@ -94,7 +83,7 @@ export default function About() {
                   </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
@@ -103,11 +92,10 @@ export default function About() {
       <section className="about-quote">
         <span className="about-quote__rule" data-reveal="zoom" />
         <blockquote data-reveal style={delay(100)}>
-          “We make bags to be carried for decades, not seasons. We design for those who carry their stories in
-          the details.”
+          “We make bags to be carried for decades, not seasons.”
         </blockquote>
         <cite data-reveal style={delay(250)}>
-          — The Fred Philosophy
+          — The studio, Via de’ Tornabuoni, Florence
         </cite>
       </section>
 
@@ -115,7 +103,7 @@ export default function About() {
       <section className="about-icons">
         <div className="about-icons__head">
           <ChapterBlock data-reveal="left">
-            Meet <i>the Icons</i>
+            Meet <i>the bags</i>
           </ChapterBlock>
           <Link to="/collection" className="about-icons__more" data-reveal="fade">
             See the collection <span aria-hidden="true">→</span>
@@ -142,11 +130,11 @@ export default function About() {
       {/* ---------- CTA ---------- */}
       <section className="about-cta">
         <div data-reveal>
-          <h2>Shop the Full Collection</h2>
+          <h2>Find the bag you’ll keep</h2>
           <p>Six handbags, each cut and stitched by hand in our Florence studio.</p>
         </div>
         <Link to="/collection" className="about-cta__btn" data-reveal="zoom" style={delay(150)}>
-          Explore All Pieces
+          Shop the collection
         </Link>
       </section>
     </div>

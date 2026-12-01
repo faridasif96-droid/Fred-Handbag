@@ -9,6 +9,7 @@ const PROFILE_KEY = 'fred-profile';
 const SAVED_KEY = 'fred-saved';
 const REPAIRS_KEY = 'fred-repairs';
 const WALLET_KEY = 'fred-wallet'; // saved addresses and cards (editable in Account)
+const RETURNS_KEY = 'fred-returns';
 
 const read = (store, key, fallback) => {
   try {
@@ -86,7 +87,7 @@ const SAMPLE_ORDERS = [
   },
   {
     number: 'FD-2026-9182',
-    placedAt: Date.now() - 64 * DAY,
+    placedAt: Date.now() - 12 * DAY,
     status: 'Delivered',
     lines: [line('artisan-carryall', 'Espresso')],
   },
@@ -145,6 +146,16 @@ export function useSaved() {
   const saved = useSyncExternalStore(savedStore.subscribe, savedStore.get);
   const toggle = (slug) => savedStore.set(saved.includes(slug) ? saved.filter((s) => s !== slug) : [slug, ...saved]);
   return [saved, toggle];
+}
+
+const returnStore = makeStore(RETURNS_KEY);
+/** Return requests by order number: [{ number, at }]. */
+export function useReturns() {
+  const returns = useSyncExternalStore(returnStore.subscribe, returnStore.get);
+  const start = (number) => {
+    if (!returns.some((r) => r.number === number)) returnStore.set([{ number, at: Date.now() }, ...returns]);
+  };
+  return [returns, start];
 }
 
 const repairStore = makeStore(REPAIRS_KEY);
