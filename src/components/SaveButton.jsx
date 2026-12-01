@@ -11,7 +11,7 @@ export default function SaveButton({ product, className = '' }) {
       type="button"
       className={`save-btn${on ? ' is-on' : ''} ${className}`}
       aria-pressed={on}
-      aria-label={on ? `Saved: ${fullName(product)}. Remove from saved items` : `Save ${fullName(product)}`}
+      aria-label={`Save ${fullName(product)}`} // aria-pressed says whether it's saved
       title={on ? 'Saved' : 'Save for later'}
       onClick={(e) => {
         e.preventDefault(); // sits inside card links

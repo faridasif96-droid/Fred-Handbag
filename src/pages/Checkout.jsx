@@ -242,6 +242,8 @@ export default function Checkout() {
                             <>
                               Expired {c.expiry}. <Link to="/account?tab=cards">Update the date</Link> to use it.
                             </>
+                          ) : declined?.id === c.id ? (
+                            <span className="saved__declined">Declined just now · Expires {c.expiry}</span>
                           ) : (
                             `Expires ${c.expiry}`
                           )}

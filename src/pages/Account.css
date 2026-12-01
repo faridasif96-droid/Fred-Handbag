@@ -1001,3 +1001,29 @@
     scroll-snap-align: start;
   }
 }
+
+/* Saved bags: add them all at once */
+.saved-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+.saved-all p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.saved-all .saved-card__add:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.saved-all__cart {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -173,7 +173,10 @@ export default function Help() {
       <div className="help__list">
         {shown.map((s, i) => (
           <details key={s.id} id={s.id} className="help__item" open={query ? true : i === 0} data-reveal>
-            <summary>{highlight(s.title, query)}</summary>
+            <summary>
+              {/* One wrapper so a highlighted word stays inside the question, not spread across the row */}
+              <span className="help__q">{highlight(s.title, query)}</span>
+            </summary>
             <div className="help__body">{s.body}</div>
           </details>
         ))}

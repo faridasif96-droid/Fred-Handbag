@@ -327,15 +327,15 @@ export default function Product() {
           <strong>{formatPrice(product.price)}</strong>
           <small>{color}</small>
         </span>
-        {added ? (
-          <Link to="/cart" className="btn btn--rust add-bar__btn" tabIndex={showBar ? 0 : -1}>
-            Added · View cart
-          </Link>
-        ) : (
-          <button type="button" className="btn btn--rust add-bar__btn" onClick={addToCart} tabIndex={showBar ? 0 : -1}>
-            Add to cart
-          </button>
-        )}
+        {/* One button throughout, so focus stays put: it adds, then takes you to the cart */}
+        <button
+          type="button"
+          className="btn btn--rust add-bar__btn"
+          onClick={added ? () => navigate('/cart') : addToCart}
+          tabIndex={showBar ? 0 : -1}
+        >
+          {added ? 'Added · View cart' : 'Add to cart'}
+        </button>
       </div>
     </div>
   );

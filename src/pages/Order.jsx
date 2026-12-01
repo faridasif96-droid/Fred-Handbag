@@ -54,6 +54,7 @@ export default function Order() {
   const isCancelled = cancelled.find((c) => c.number === order.number);
   // Only orders still in the studio can be cancelled
   const canCancel = order.status === 'Preparing' && !isCancelled;
+  const promptOpen = confirmReturn || confirmCancel;
 
   return (
     <div className="confirm order-page">
@@ -69,7 +70,7 @@ export default function Order() {
           {isCancelled
             ? `Cancelled ${shortDate(new Date(isCancelled.at))}. Nothing will ship, and the ${formatPrice(order.total)} goes back to the ${order.card ? cardLabel(order.card) : 'card you paid with'}.`
             : returnStarted
-            ? `Return started ${shortDate(new Date(returnStarted.at))}. Your prepaid label is on its way by email; the refund follows once the bag reaches the studio.`
+            ? `Return started ${shortDate(new Date(returnStarted.at))}. What happens next is in Returns, below.`
             : delivered
             ? 'Delivered. If anything ever needs attention, our studio repairs stitching free for as long as you own the bag.'
             : order.status === 'Shipped'
@@ -133,18 +134,17 @@ export default function Order() {
         </div>
       </section>
 
-      {/* The main action follows the order's state */}
+      {/* The main action follows the order's state; while a confirm prompt is open, its buttons are the only filled ones */}
       <div className="confirm__actions" data-reveal style={{ '--reveal-delay': '200ms' }}>
         {delivered && !returnStarted && (
-          // While a confirm prompt is open, its own buttons are the focus: only one filled button per view
-          <Link to="/account?tab=care" className={`confirm__btn${confirmReturn || confirmCancel ? '' : ' confirm__btn--primary'}`}>
+          <Link to="/account?tab=care" className={`confirm__btn${!canReturn && !promptOpen ? ' confirm__btn--primary' : ''}`}>
             Request a repair
           </Link>
         )}
-        {delivered && !returnStarted && (
+        {((delivered && !returnStarted) || isCancelled) && (
           <button
             type="button"
-            className="confirm__btn"
+            className={`confirm__btn${(canReturn || isCancelled) && !promptOpen ? ' confirm__btn--primary' : ''}`}
             onClick={() => {
               order.lines.forEach((l) => add(l.id.split('__')[0], l.color, l.qty));
               navigate('/cart', {
@@ -152,10 +152,10 @@ export default function Order() {
               });
             }}
           >
-            Buy again
+            {isCancelled ? (bagCount === 1 ? 'Add it back to cart' : 'Add these back to cart') : 'Buy again'}
           </button>
         )}
-        {!delivered && (
+        {!delivered && !isCancelled && (
           <Link to="/collection" className="confirm__btn">
             Continue shopping
           </Link>

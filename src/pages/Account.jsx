@@ -226,7 +226,32 @@ function Saved() {
       </div>
     );
   }
+  const allAdded = bags.every((p) => added.includes(p.slug));
   return (
+    <>
+    {bags.length > 1 && (
+      <div className="saved-all">
+        <p>
+          {bags.length} saved bags · {formatPrice(bags.reduce((n, p) => n + p.price, 0))}
+        </p>
+        <button
+          type="button"
+          className="saved-card__add"
+          disabled={allAdded}
+          onClick={() => {
+            bags.filter((p) => !added.includes(p.slug)).forEach((p) => add(p.slug, p.colors[0].name));
+            setAdded(bags.map((p) => p.slug));
+          }}
+        >
+          {allAdded ? 'All in your cart' : 'Add all to cart'}
+        </button>
+        {allAdded && (
+          <Link to="/cart" className="saved-all__cart">
+            View cart
+          </Link>
+        )}
+      </div>
+    )}
     <ul className="saved-grid" data-reveal style={delay(100)}>
       {bags.map((p) => (
         <li key={p.slug} className="saved-card">
@@ -258,6 +283,7 @@ function Saved() {
         </li>
       ))}
     </ul>
+    </>
   );
 }
 
@@ -272,7 +298,15 @@ const ADDRESS_FIELDS = [
 ];
 
 // US states (and DC), offered as a list so the state can't be mistyped
-const US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const US_STATES = Object.entries({
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
+  DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
+  KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota',
+  MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey',
+  NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon',
+  PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah',
+  VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+}).sort((a, b) => a[1].localeCompare(b[1]));
 
 const REQUIRED = { name: 'recipient name', address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode', country: 'country' };
 /** Countries whose addresses need a state or province */
@@ -319,8 +353,10 @@ function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
                 onChange={(e) => setDraft((d) => ({ ...d, region: e.target.value }))}
               >
                 <option value="">Choose a state</option>
-                {US_STATES.map((st) => (
-                  <option key={st}>{st}</option>
+                {US_STATES.map(([code, nameOf]) => (
+                  <option key={code} value={code}>
+                    {nameOf}
+                  </option>
                 ))}
               </select>
               {tried && missing.includes('region') && (
@@ -771,7 +807,15 @@ export default function Account() {
   const [orders] = useState(loadOrders);
   const [saved] = useSaved();
 
-  const open = (id) => setParams(id === 'orders' ? {} : { tab: id }, { replace: true });
+  const open = (id) => {
+    setParams(id === 'orders' ? {} : { tab: id }, { replace: true });
+    // If the new section's heading is above the screen (or under the header), bring it into view
+    setTimeout(() => {
+      const h1 = document.querySelector('.account__head h1');
+      const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      if (h1 && h1.getBoundingClientRect().top < header) h1.scrollIntoView({ block: 'start' });
+    }, 30);
+  };
 
   // Phone: keep the current tab in view inside the swipeable row
   useEffect(() => {

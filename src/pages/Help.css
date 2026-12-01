@@ -226,3 +226,7 @@
   line-height: 25px;
   color: var(--ink-soft);
 }
+.help__q {
+  flex: 1;
+  min-width: 0;
+}

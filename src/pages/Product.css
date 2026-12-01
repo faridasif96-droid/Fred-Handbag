@@ -135,7 +135,8 @@
   height: 40px;
   border-radius: 50%;
   background: var(--swatch);
-  box-shadow: inset 0 0 0 1px #0000001a;
+  /* Edge in the text colour, so dark swatches (Black) stay visible on a dark page too */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .swatch:hover {
@@ -416,7 +417,7 @@
   .swatch {
     width: 44px;
     height: 44px;
-    background: radial-gradient(circle, var(--swatch) 0 14px, transparent 14.5px);
+    background: radial-gradient(circle, var(--swatch) 0 13.5px, color-mix(in srgb, var(--ink) 30%, transparent) 13.5px 14.5px, transparent 15px); /* thin edge keeps dark dots visible in dark mode */
     box-shadow: none;
   }
   .swatch.is-active {

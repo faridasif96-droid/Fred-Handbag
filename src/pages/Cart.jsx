@@ -28,18 +28,6 @@ const PERKS = [
   { icon: GiftIcon, title: 'Complimentary gift wrapping', text: 'Signature box and dust bag included' },
 ];
 
-/** The next three bags in the collection after the first one in the cart, skipping anything already in it. */
-function recommendationsFor(lines) {
-  const inCart = new Set(lines.map((l) => l.slug));
-  const start = products.findIndex((p) => p.slug === lines[0]?.slug);
-  const picks = [];
-  for (let n = 1; n < products.length && picks.length < 3; n++) {
-    const p = products[(start + n) % products.length];
-    if (!inCart.has(p.slug)) picks.push(p);
-  }
-  return picks;
-}
-
 // Shown when the cart is empty: the bestsellers
 const EMPTY_RECS = ['artisan-carryall', 'soho-tote', 'riviera-clutch'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
@@ -50,7 +38,7 @@ const BagIcon = () => (
   </svg>
 );
 
-/** "You may also like" row: used under a full cart and on the empty cart. */
+/** "Recommended for you" row on the empty cart. */
 function CartRecs({ recs, title, add, className = '' }) {
   return (
     <section className={`cart-recs ${className}`} aria-labelledby="cart-recs-title" data-reveal style={delay(180)}>
@@ -120,7 +108,6 @@ export default function Cart() {
     setTimeout(() => document.querySelector(`[data-line="${id}"] h2 a`)?.focus(), 50);
   };
 
-  const recs = lines.length ? recommendationsFor(lines) : [];
 
   return (
     <div className={`cart${lines.length === 0 ? ' cart--empty' : ''}`}>
@@ -273,7 +260,7 @@ export default function Cart() {
             </ul>
           </aside>
 
-          {recs.length > 0 && <CartRecs recs={recs} title="You may also like" add={add} />}
+          {/* A full cart stays focused on checking out; suggestions appear only when it's empty */}
         </div>
       )}
       <MobileSignoff />
