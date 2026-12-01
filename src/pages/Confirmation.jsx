@@ -25,10 +25,10 @@ export default function Confirmation() {
           We’re preparing {bags > 1 ? `your ${bags} bags` : 'your bag'} in our Florence studio.{' '}
           {order?.email ? (
             <>
-              We’ve sent your receipt to <strong>{order.email}</strong> and will email you as soon as it ships.
+              We’ve sent your receipt to <strong>{order.email}</strong> and will email you as soon as {bags > 1 ? 'they ship' : 'it ships'}.
             </>
           ) : (
-            'We’ll email you as soon as it ships.'
+            `We’ll email you as soon as ${bags > 1 ? 'they ship' : 'it ships'}.`
           )}
         </p>
       </div>

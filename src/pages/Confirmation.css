@@ -493,3 +493,19 @@
   background: color-mix(in srgb, var(--ink) 8%, var(--surface));
   color: var(--ink);
 }
+.order-return__note {
+  color: var(--ink);
+  font-weight: 600;
+}
+.order-return + .order-return {
+  margin-top: -12px;
+}
+/* Stacked layout: every detail column reads left to right, like the others */
+.confirm__body .confirm__meta > div:first-child:not(.confirm__total) {
+  align-items: flex-start;
+  text-align: left;
+}
+.confirm__body .confirm__total {
+  padding-left: 0;
+  border-left: 0;
+}

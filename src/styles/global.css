@@ -2,35 +2,31 @@
   /* Brand palette — taken from the Paper file */
   --orange: #b34700; /* darkened from #d65600 so text and white-on-orange pass 4.5:1 */
   --rust: #c4622d;
-  --navy: #004370;
-  --blue: #0062a4;
-  --blue-bright: #0d7bc4;
   --espresso: #2d1409;
   --chestnut: #512100;
   --cocoa: #3d1f0d;
-  --ink: #111827;
-  --ink-soft: #374151;
-  --grey: #5f6168;
-  --grey-cool: #5f6168;
-  --line: #e5e7eb;
+  /* Warm neutrals (espresso-tinted, not cool grey) so text sits naturally on the cream */
+  --ink: #1d1714;
+  --ink-soft: #3d3430;
+  --grey: #6a5e56; /* 5.6:1 on cream */
+  --grey-cool: #6a5e56;
+  --line: #e6ddd2;
   --cream: #f7f3ee;
   --cream-2: #f5f0eb;
   --cream-mobile: #fdfbf9;
-  --mint: #4afdd3;
-  --mint-dot: #00d6a4;
   --white: #ffffff;
 
   /* Theme colours: these are the ones dark mode swaps (see theme block below) */
   --surface: #ffffff; /* cards, panels, inputs */
   --surface-2: #f5f2ef;
   --border: #eae3da;
-  --field-border: #d1d5db;
-  --placeholder: #6b7280; /* 4.8:1 on white */
+  --field-border: #d4c8bb;
+  --placeholder: #786b62; /* 5:1 on white */
   --danger: #b42318;
   --ok: #2e6b46; /* in stock, all good: calm green, 6.4:1 on white */
   --ink-strong: #000000;
   --accent-text: var(--orange); /* orange used as text */
-  --night: #111827; /* always-dark grounds (footers) */
+  --night: #1a1411; /* always-dark grounds (footers) */
   --hero-a: #f7f3ee;
   --hero-b: #ebe4dc;
   --hero-c: #b8b4b0;

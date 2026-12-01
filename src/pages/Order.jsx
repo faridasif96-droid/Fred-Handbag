@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext.jsx';
 import BackPill from '../components/BackPill.jsx';
 import OrderTracker, { addBusinessDays } from '../components/OrderTracker.jsx';
 import { formatPrice, shippingLabel } from '../data/products.js';
-import { addressLines, cardLabel, findOrder, orderDate, useReturns } from '../utils/orders.js';
+import { addressLines, cardLabel, findOrder, orderDate, useCancellations, useReturns } from '../utils/orders.js';
 import { shortDate } from '../components/OrderTracker.jsx';
 import './Confirmation.css';
 
@@ -16,6 +16,9 @@ export default function Order() {
   const navigate = useNavigate();
   const [returns, startReturn, cancelReturn] = useReturns();
   const [confirmReturn, setConfirmReturn] = useState(false);
+  const [cancelled, cancelOrder] = useCancellations();
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [returnNote, setReturnNote] = useState(''); // e.g. "Return cancelled" after undoing a return
 
   useEffect(() => {
     document.title = `Order ${number} — FRED HANDBAG`;
@@ -45,6 +48,9 @@ export default function Order() {
   const returnStarted = returns.find((r) => r.number === order.number);
   const longDate = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
   const bagCount = order.lines.reduce((n, l) => n + l.qty, 0);
+  const isCancelled = cancelled.find((c) => c.number === order.number);
+  // Only orders still in the studio can be cancelled
+  const canCancel = order.status === 'Preparing' && !isCancelled;
 
   return (
     <div className="confirm order-page">
@@ -55,8 +61,11 @@ export default function Order() {
         <span className="confirm__number">Placed {orderDate(order)}</span>
         <h1>Order {order.number}</h1>
         {returnStarted && <span className="status status--return-started order-page__status">Return started</span>}
+        {isCancelled && <span className="status status--return-started order-page__status">Cancelled</span>}
         <p>
-          {returnStarted
+          {isCancelled
+            ? `Cancelled ${shortDate(new Date(isCancelled.at))}. Nothing will ship, and the ${formatPrice(order.total)} goes back to the ${order.card ? cardLabel(order.card) : 'card you paid with'}.`
+            : returnStarted
             ? `Return started ${shortDate(new Date(returnStarted.at))}. Your prepaid label is on its way by email; the refund follows once the bag reaches the studio.`
             : delivered
             ? 'Delivered. If anything ever needs attention, our studio repairs stitching free for as long as you own the bag.'
@@ -67,7 +76,7 @@ export default function Order() {
       </div>
 
       <section className="confirm__panel" aria-label="Order details" data-reveal style={{ '--reveal-delay': '120ms' }}>
-        <OrderTracker order={order} title={delivered ? 'Delivery' : 'Where your order is'} />
+        {!isCancelled && <OrderTracker order={order} title={delivered ? 'Delivery' : 'Where your order is'} />}
 
         <div className="confirm__body">
           <ul className="confirm__lines">
@@ -161,7 +170,15 @@ export default function Order() {
               {canReturn && (
                 <p>
                   Changed your mind?{' '}
-                  <button type="button" className="order-return__link" onClick={() => cancelReturn(order.number)}>
+                  <button
+                    type="button"
+                    className="order-return__link"
+                    onClick={() => {
+                      cancelReturn(order.number);
+                      setConfirmReturn(false);
+                      setReturnNote('Return cancelled. Nothing will be sent, and the bag stays yours.');
+                    }}
+                  >
                     Cancel the return
                   </button>
                 </p>
@@ -180,14 +197,50 @@ export default function Order() {
               </div>
             ) : (
               <p>
+                {returnNote && (
+                  <span className="order-return__note" role="status">
+                    {returnNote}{' '}
+                  </span>
+                )}
                 Free returns until {longDate(returnBy)}.{' '}
-                <button type="button" className="order-return__link" onClick={() => setConfirmReturn(true)}>
+                <button
+                  type="button"
+                  className="order-return__link"
+                  onClick={() => {
+                    setReturnNote('');
+                    setConfirmReturn(true);
+                  }}
+                >
                   Start a return
                 </button>
               </p>
             )
           ) : (
             <p>The 30-day return window closed on {longDate(returnBy)}. Stitching and hardware are still covered: request a repair any time.</p>
+          )}
+        </section>
+      )}
+
+      {canCancel && (
+        <section className="order-return" aria-labelledby="cancel-title" data-reveal>
+          <h2 id="cancel-title">Changed your mind?</h2>
+          {confirmCancel ? (
+            <div className="order-return__confirm">
+              <p>Cancel this order? Nothing will ship, and the full {formatPrice(order.total)} goes back to your card.</p>
+              <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => cancelOrder(order.number)}>
+                Yes, cancel the order
+              </button>
+              <button type="button" className="confirm__btn" onClick={() => setConfirmCancel(false)}>
+                Keep the order
+              </button>
+            </div>
+          ) : (
+            <p>
+              You can cancel while the bag is still in the studio.{' '}
+              <button type="button" className="order-return__link" onClick={() => setConfirmCancel(true)}>
+                Cancel the order
+              </button>
+            </p>
           )}
         </section>
       )}

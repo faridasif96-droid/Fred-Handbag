@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { delay } from '../hooks/useReveal.js';
 import { useCart } from '../context/CartContext.jsx';
@@ -14,6 +14,7 @@ import {
   orderTotal,
   saveProfile,
   displayStatus,
+  useCancellations,
   useRepairs,
   useReturns,
   useSaved,
@@ -26,7 +27,7 @@ import './Account.css';
 const TABS = [
   { id: 'orders', label: 'My Orders' },
   { id: 'care', label: 'Care & Repairs' },
-  { id: 'saved', label: 'Saved Items' },
+  { id: 'saved', label: 'Saved bags' },
   { id: 'addresses', label: 'Addresses' },
   { id: 'cards', label: 'Payment Methods' },
   { id: 'profile', label: 'Profile' },
@@ -104,6 +105,7 @@ function ProfileCard({ profile, setProfile }) {
 
 function Orders({ orders }) {
   const [returns] = useReturns();
+  const [cancelled] = useCancellations();
   return (
     <section className="orders" data-reveal style={delay(100)} aria-label="Your orders">
       <div className="orders__table" role="table" aria-label="Your orders">
@@ -121,7 +123,7 @@ function Orders({ orders }) {
         {orders.map((o) => {
           const first = o.lines[0];
           const more = o.lines.length - 1;
-          const status = displayStatus(o, returns);
+          const status = displayStatus(o, returns, cancelled);
           const done = status !== 'Preparing' && status !== 'Shipped';
           return (
             <div className="orders__row" role="row" key={o.number}>
@@ -351,16 +353,47 @@ function useSavedNote() {
     setNote({ id, text });
     setTimeout(() => document.querySelector(`[data-item="${id}"] .list-card__link`)?.focus(), 30);
   };
-  return [note, show];
+  return [note, show, () => setNote(null)];
+}
+
+/** "Removed X. Undo" bar, like the cart's: stays while hovered or focused, else fades after 8s. */
+function UndoToast({ removed, onUndo, onDone }) {
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (!removed || paused) return undefined;
+    const t = setTimeout(onDone, 8000);
+    return () => clearTimeout(t);
+  }, [removed, paused]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div
+      className="undo-toast"
+      role="status"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {removed && (
+        <>
+          <span>Removed {removed.label}.</span>
+          <button type="button" onClick={onUndo}>
+            Undo
+          </button>
+        </>
+      )}
+    </div>
+  );
 }
 
 function Addresses({ profile }) {
   const [wallet, act] = useWallet();
   const [editing, setEditing] = useState(null);
-  const [note, showNote] = useSavedNote();
+  const [note, showNote, clearNote] = useSavedNote();
+  const [removed, setRemoved] = useState(null); // { item, index, label } for Undo
   const [adding, setAdding] = useState(false);
   const blank = { id: `addr-${Date.now().toString(36)}`, label: '', address: '', address2: '', city: '', region: '', postcode: '', country: 'United States' };
   return (
+    <>
     <ul className="list-cards" data-reveal style={delay(100)}>
       {wallet.addresses.map((a, i) => (
         <li key={a.id} className="list-card" data-item={a.id}>
@@ -395,7 +428,16 @@ function Addresses({ profile }) {
                   </button>
                 )}
                 {wallet.addresses.length > 1 && (
-                  <button type="button" className="list-card__link list-card__link--quiet" onClick={() => act.removeAddress(a.id)} aria-label={`Remove ${a.label} address`}>
+                  <button
+                    type="button"
+                    className="list-card__link list-card__link--quiet"
+                    onClick={() => {
+                      clearNote();
+                      setRemoved({ item: a, index: i, label: `the ${a.label} address` });
+                      act.removeAddress(a.id);
+                    }}
+                    aria-label={`Remove ${a.label} address`}
+                  >
                     Remove
                   </button>
                 )}
@@ -432,6 +474,16 @@ function Addresses({ profile }) {
         )}
       </li>
     </ul>
+    <UndoToast
+      removed={removed}
+      onDone={() => setRemoved(null)}
+      onUndo={() => {
+        act.restoreAddress(removed.item, removed.index);
+        setRemoved(null);
+        setTimeout(() => document.querySelector(`[data-item="${removed.item.id}"] .list-card__link`)?.focus(), 30);
+      }}
+    />
+    </>
   );
 }
 
@@ -535,7 +587,16 @@ function CardAdder({ onAdd, onCancel }) {
           autoComplete="cc-number"
           value={num}
           error={errors.num}
-          onChange={(e) => setNum(e.target.value.replace(/[^\d ]/g, '').slice(0, 23))}
+          placeholder="1234 5678 9012 3456"
+          onChange={(e) =>
+            // Group as typed: 4-6-5 for Amex, otherwise fours
+            setNum(
+              (() => {
+                const d = e.target.value.replace(/\D/g, '').slice(0, 19);
+                return /^3[47]/.test(d) ? [d.slice(0, 4), d.slice(4, 10), d.slice(10, 15)].filter(Boolean).join(' ') : d.replace(/(.{4})/g, '$1 ').trim();
+              })(),
+            )
+          }
         />
         <Field
           label="Expiry date"
@@ -563,10 +624,12 @@ function CardAdder({ onAdd, onCancel }) {
 function Cards() {
   const [wallet, act] = useWallet();
   const [editing, setEditing] = useState(null);
-  const [note, showNote] = useSavedNote();
+  const [note, showNote, clearNote] = useSavedNote();
+  const [removed, setRemoved] = useState(null); // { item, index, label } for Undo
   const [adding, setAdding] = useState(false);
   const working = wallet.cards.filter((c) => !isExpired(c.expiry));
   return (
+    <>
     <ul className="list-cards" data-reveal style={delay(100)}>
       {wallet.cards.map((c, i) => {
         const expired = isExpired(c.expiry);
@@ -603,7 +666,16 @@ function Cards() {
                     )
                   )}
                   {canRemove && (
-                    <button type="button" className="list-card__link list-card__link--quiet" onClick={() => act.removeCard(c.id)} aria-label={`Remove ${cardLabel(c)}`}>
+                    <button
+                      type="button"
+                      className="list-card__link list-card__link--quiet"
+                      onClick={() => {
+                        clearNote();
+                        setRemoved({ item: c, index: i, label: cardLabel(c) });
+                        act.removeCard(c.id);
+                      }}
+                      aria-label={`Remove ${cardLabel(c)}`}
+                    >
                       Remove
                     </button>
                   )}
@@ -638,6 +710,16 @@ function Cards() {
         )}
       </li>
     </ul>
+    <UndoToast
+      removed={removed}
+      onDone={() => setRemoved(null)}
+      onUndo={() => {
+        act.restoreCard(removed.item, removed.index);
+        setRemoved(null);
+        setTimeout(() => document.querySelector(`[data-item="${removed.item.id}"] .list-card__link`)?.focus(), 30);
+      }}
+    />
+    </>
   );
 }
 

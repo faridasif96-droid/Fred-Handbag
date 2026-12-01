@@ -10,6 +10,7 @@ const SAVED_KEY = 'fred-saved';
 const REPAIRS_KEY = 'fred-repairs';
 const WALLET_KEY = 'fred-wallet'; // saved addresses and cards (editable in Account)
 const RETURNS_KEY = 'fred-returns';
+const CANCELLED_KEY = 'fred-cancelled';
 
 const read = (store, key, fallback) => {
   try {
@@ -159,8 +160,23 @@ export function useReturns() {
   return [returns, start, cancel];
 }
 
-/** The status a member sees: a started return takes over from "Delivered". */
-export const displayStatus = (order, returns) => (returns.some((r) => r.number === order.number) ? 'Return started' : order.status);
+const cancelStore = makeStore(CANCELLED_KEY);
+/** Orders the member cancelled while they were still being prepared: [{ number, at }]. */
+export function useCancellations() {
+  const cancelled = useSyncExternalStore(cancelStore.subscribe, cancelStore.get);
+  const cancel = (number) => {
+    if (!cancelled.some((c) => c.number === number)) cancelStore.set([{ number, at: Date.now() }, ...cancelled]);
+  };
+  return [cancelled, cancel];
+}
+
+/** The status a member sees: a cancellation or a started return takes over from the shipping status. */
+export const displayStatus = (order, returns, cancelled = []) =>
+  cancelled.some((c) => c.number === order.number)
+    ? 'Cancelled'
+    : returns.some((r) => r.number === order.number)
+      ? 'Return started'
+      : order.status;
 
 const repairStore = makeStore(REPAIRS_KEY);
 /** Repair requests: [{ id (order line id), at }]. */
@@ -192,6 +208,10 @@ export function useWallet() {
       updateAddress: (id, fields) => set({ addresses: wallet.addresses.map((a) => (a.id === id ? { ...a, ...fields } : a)) }),
       addAddress: (address) => set({ addresses: [...wallet.addresses, address] }),
       addCard: (card) => set({ cards: [...wallet.cards, card] }),
+      /** Undo a removal: put the item back where it was */
+      restoreCard: (card, index) => set({ cards: [...wallet.cards.slice(0, index), card, ...wallet.cards.slice(index)] }),
+      restoreAddress: (address, index) =>
+        set({ addresses: [...wallet.addresses.slice(0, index), address, ...wallet.addresses.slice(index)] }),
     },
   ];
 }

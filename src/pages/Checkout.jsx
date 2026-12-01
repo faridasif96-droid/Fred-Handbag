@@ -99,7 +99,11 @@ export default function Checkout() {
         // Switch straight to a card that works, so Pay is ready to try again
         const fallback = usable.find((c) => !c.declines && c.id !== card.id);
         if (fallback) setCardId(fallback.id);
-        setTimeout(() => errorRef.current?.focus(), 0);
+        // Announce the message, and keep both it and the Pay button on screen
+        setTimeout(() => {
+          errorRef.current?.focus({ preventScroll: true });
+          payRef.current?.scrollIntoView({ block: 'center' });
+        }, 0);
         return;
       }
       const saved = saveOrder(order);
