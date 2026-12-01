@@ -232,7 +232,7 @@
   font-weight: 700;
   font-size: 18px;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: none;
   transition: filter 0.2s ease, transform 0.2s var(--ease-out);
 }
 .pay-card__btn:hover:not(:disabled) {
@@ -560,4 +560,30 @@
 }
 .saved__option.is-disabled a {
   pointer-events: auto;
+}
+.saved__manage {
+  align-self: flex-start;
+  margin-top: 2px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pay-card__declined-help {
+  margin-top: 10px !important;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.pay-card__declined-help a {
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pay-card__demo {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--grey-cool);
 }

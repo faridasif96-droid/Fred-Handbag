@@ -144,7 +144,11 @@ export default function Cart() {
               <BagIcon />
             </span>
             <h2 id="cart-empty-title">Your cart is empty</h2>
-            <p>Looks like you haven’t added a bag yet. Explore the collection: six bags, each cut and stitched by hand in Florence.</p>
+            <p>
+              {removed
+                ? 'You’ve removed the last bag. Changed your mind? Undo is just below.'
+                : 'Nothing here yet. Explore the collection: six bags, each cut and stitched by hand in Florence.'}
+            </p>
             <div className="cart-empty__actions">
               <Link to="/collection" className="pill pill--orange">
                 Browse the collection
@@ -243,7 +247,7 @@ export default function Cart() {
                 onClick={() => navigate('/checkout')}
                 disabled={unavailable > 0}
               >
-                Proceed to Checkout
+                Proceed to checkout
               </button>
               <ul className="summary__trust mobile-only">
                 {ASSURANCES.map(({ icon: Icon, short }) => (

@@ -5,6 +5,7 @@ import BackPill from '../components/BackPill.jsx';
 import OrderTracker, { addBusinessDays } from '../components/OrderTracker.jsx';
 import { formatPrice, shippingLabel } from '../data/products.js';
 import { addressLines, cardLabel, findOrder, orderDate, useReturns } from '../utils/orders.js';
+import { shortDate } from '../components/OrderTracker.jsx';
 import './Confirmation.css';
 
 /** One order: where it is, what's in it, where it's going and how it was paid. */
@@ -13,7 +14,7 @@ export default function Order() {
   const order = findOrder(number);
   const { add } = useCart();
   const navigate = useNavigate();
-  const [returns, startReturn] = useReturns();
+  const [returns, startReturn, cancelReturn] = useReturns();
   const [confirmReturn, setConfirmReturn] = useState(false);
 
   useEffect(() => {
@@ -53,8 +54,11 @@ export default function Order() {
       <div className="confirm__message order-page__head" data-reveal>
         <span className="confirm__number">Placed {orderDate(order)}</span>
         <h1>Order {order.number}</h1>
+        {returnStarted && <span className="status status--return-started order-page__status">Return started</span>}
         <p>
-          {delivered
+          {returnStarted
+            ? `Return started ${shortDate(new Date(returnStarted.at))}. Your prepaid label is on its way by email; the refund follows once the bag reaches the studio.`
+            : delivered
             ? 'Delivered. If anything ever needs attention, our studio repairs stitching free for as long as you own the bag.'
             : order.status === 'Shipped'
               ? 'On its way with our express courier. Tracking details are in your order email.'
@@ -127,6 +131,7 @@ export default function Order() {
             Continue shopping
           </Link>
         )}
+        {!returnStarted && (
         <button
           type="button"
           className="confirm__btn"
@@ -139,6 +144,7 @@ export default function Order() {
         >
           Buy again
         </button>
+        )}
         <Link to="/account" className="confirm__btn">
           All orders
         </Link>
@@ -148,9 +154,19 @@ export default function Order() {
         <section className="order-return" aria-labelledby="return-title" data-reveal>
           <h2 id="return-title">Returns</h2>
           {returnStarted ? (
-            <p role="status">
-              Return started. We’ll email a prepaid label to {order.email} within one business day; your refund goes to the {order.card ? cardLabel(order.card) : 'card you paid with'} once the bag reaches the studio.
-            </p>
+            <>
+              <p role="status">
+                Return started. We’ll email a prepaid label to {order.email} within one business day; your refund goes to the {order.card ? cardLabel(order.card) : 'card you paid with'} once the bag reaches the studio.
+              </p>
+              {canReturn && (
+                <p>
+                  Changed your mind?{' '}
+                  <button type="button" className="order-return__link" onClick={() => cancelReturn(order.number)}>
+                    Cancel the return
+                  </button>
+                </p>
+              )}
+            </>
           ) : canReturn ? (
             confirmReturn ? (
               <div className="order-return__confirm">

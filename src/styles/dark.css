@@ -15,6 +15,7 @@ html[data-theme='dark'] {
   --field-border: #6e6157;
   --placeholder: #a2978c;
   --danger: #f97066;
+  --ok: #7fd4a0;
 
   --ink: #f2ece5; /* 16:1 on the page */
   --ink-strong: #fbf6f0;

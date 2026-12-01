@@ -1,0 +1,44 @@
+.demo-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px 8px 20px;
+  background: var(--espresso);
+  color: #fbf6f0;
+}
+.demo-notice p {
+  margin: 0;
+  max-width: 900px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+.demo-notice strong {
+  color: #f0c9a6;
+}
+.demo-notice button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fbf6f0;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.demo-notice button:hover {
+  opacity: 1;
+  background: #fbf6f01a;
+}
+.demo-notice button:focus-visible {
+  outline-color: #fbf6f0;
+}
+@media (max-width: 768px) {
+  .demo-notice p {
+    font-size: 13px;
+    line-height: 18px;
+    text-align: left;
+  }
+}

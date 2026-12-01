@@ -186,13 +186,13 @@ export default function Product() {
               <div className="product__buyrow">
                 <QuantityControl value={qty} onChange={setQty} className="product__qty" />
                 <button className="btn btn--lg btn--rust product__add" onClick={addToCart} ref={addRef}>
-                  Add to Cart
+                  Add to cart
                 </button>
               </div>
             </div>
 
             <button className="btn btn--lg btn--outline btn--block product__buy" onClick={buyNow}>
-              Buy Now
+              Buy now
             </button>
 
             {added && (
@@ -328,7 +328,7 @@ export default function Product() {
           <small>{color}</small>
         </span>
         <button type="button" className="btn btn--rust add-bar__btn" onClick={addToCart} tabIndex={showBar ? 0 : -1}>
-          {added ? `Added in ${added}` : 'Add to Cart'}
+          {added ? `Added in ${added}` : 'Add to cart'}
         </button>
       </div>
     </div>

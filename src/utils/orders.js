@@ -155,8 +155,12 @@ export function useReturns() {
   const start = (number) => {
     if (!returns.some((r) => r.number === number)) returnStore.set([{ number, at: Date.now() }, ...returns]);
   };
-  return [returns, start];
+  const cancel = (number) => returnStore.set(returns.filter((r) => r.number !== number));
+  return [returns, start, cancel];
 }
+
+/** The status a member sees: a started return takes over from "Delivered". */
+export const displayStatus = (order, returns) => (returns.some((r) => r.number === order.number) ? 'Return started' : order.status);
 
 const repairStore = makeStore(REPAIRS_KEY);
 /** Repair requests: [{ id (order line id), at }]. */
@@ -186,6 +190,8 @@ export function useWallet() {
       makeDefaultAddress: (id) => set({ addresses: toFront(wallet.addresses, id) }),
       removeAddress: (id) => set({ addresses: wallet.addresses.filter((a) => a.id !== id) }),
       updateAddress: (id, fields) => set({ addresses: wallet.addresses.map((a) => (a.id === id ? { ...a, ...fields } : a)) }),
+      addAddress: (address) => set({ addresses: [...wallet.addresses, address] }),
+      addCard: (card) => set({ cards: [...wallet.cards, card] }),
     },
   ];
 }

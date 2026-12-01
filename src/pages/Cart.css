@@ -113,10 +113,10 @@
 .cart-line__stock {
   font-size: 16px;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--ok);
 }
 .cart-line__stock--gone {
-  color: #b42318;
+  color: var(--danger);
 }
 .summary__blocked {
   margin: 0 0 12px;

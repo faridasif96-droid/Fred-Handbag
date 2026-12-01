@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
+import DemoNotice from './components/DemoNotice.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import NewsletterModal from './components/NewsletterModal.jsx';
 import { BrandFooter, CopyrightFooter } from './components/Footer.jsx';
@@ -73,6 +74,7 @@ export default function App() {
         Skip to content
       </a>
       <RouteEffects />
+      <DemoNotice />
       <Header />
       <main id="main">
         <div key={location.pathname} className="page-fade">

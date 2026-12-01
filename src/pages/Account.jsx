@@ -13,7 +13,9 @@ import {
   orderDate,
   orderTotal,
   saveProfile,
+  displayStatus,
   useRepairs,
+  useReturns,
   useSaved,
   useWallet,
 } from '../utils/orders.js';
@@ -101,6 +103,7 @@ function ProfileCard({ profile, setProfile }) {
 }
 
 function Orders({ orders }) {
+  const [returns] = useReturns();
   return (
     <section className="orders" data-reveal style={delay(100)} aria-label="Your orders">
       <div className="orders__table" role="table" aria-label="Your orders">
@@ -118,6 +121,8 @@ function Orders({ orders }) {
         {orders.map((o) => {
           const first = o.lines[0];
           const more = o.lines.length - 1;
+          const status = displayStatus(o, returns);
+          const done = status !== 'Preparing' && status !== 'Shipped';
           return (
             <div className="orders__row" role="row" key={o.number}>
               <span role="cell" className="orders__id">
@@ -135,15 +140,15 @@ function Orders({ orders }) {
                 {orderTotal(o)}
               </span>
               <span role="cell" className="orders__status-col">
-                <span className={`status status--${o.status.toLowerCase()}`}>{o.status}</span>
+                <span className={`status status--${status.toLowerCase().replace(' ', '-')}`}>{status}</span>
               </span>
               <span role="cell">
                 <Link
                   to={`/account/orders/${o.number}`}
                   className="orders__link"
-                  aria-label={`${o.status === 'Delivered' ? 'View' : 'Track'} order ${o.number}`}
+                  aria-label={`${done ? 'View' : 'Track'} order ${o.number}`}
                 >
-                  {o.status === 'Delivered' ? 'View order' : 'Track order'}
+                  {done ? 'View order' : 'Track order'}
                 </Link>
               </span>
             </div>
@@ -265,7 +270,7 @@ const ADDRESS_FIELDS = [
 
 const REQUIRED = { address: 'street address', city: 'city', postcode: 'ZIP / postcode', country: 'country' };
 
-function AddressEditor({ address, onSave, onCancel }) {
+function AddressEditor({ address, onSave, onCancel, isNew }) {
   const [draft, setDraft] = useState(address);
   const missing = Object.keys(REQUIRED).filter((k) => !String(draft[k] || '').trim());
   const [tried, setTried] = useState(false);
@@ -282,6 +287,16 @@ function AddressEditor({ address, onSave, onCancel }) {
   return (
     <form className="list-card__form" onSubmit={save} noValidate>
       <div className="profile-grid">
+        {isNew && (
+          <Field
+            label="Name this address"
+            id={`${address.id}-label`}
+            placeholder="Home, Work, Studio…"
+            autoFocus
+            value={draft.label || ''}
+            onChange={(e) => setDraft((d) => ({ ...d, label: e.target.value }))}
+          />
+        )}
         {ADDRESS_FIELDS.map(([key, label, ac], i) =>
           key === 'country' ? (
             <div key={key} className="pfield">
@@ -304,17 +319,16 @@ function AddressEditor({ address, onSave, onCancel }) {
               id={`${address.id}-${key}`}
               wide={key === 'address'}
               autoComplete={ac}
-              autoFocus={i === 0}
+              autoFocus={!isNew && i === 0}
               value={draft[key] || ''}
-              aria-invalid={tried && missing.includes(key) ? true : undefined}
-              aria-describedby={tried && missing.includes(key) ? `${address.id}-error` : undefined}
+              error={tried && missing.includes(key) ? `Add the ${REQUIRED[key]}.` : null}
               onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
             />
           ),
         )}
       </div>
       {tried && missing.length > 0 && (
-        <p className="profile-msg profile-msg--error" role="alert" id={`${address.id}-error`}>
+        <p className="profile-msg profile-msg--error" role="alert">
           Add the {named.length > 1 ? `${named.slice(0, -1).join(', ')} and ${named[named.length - 1]}` : named[0]} to save this address.
         </p>
       )}
@@ -344,6 +358,8 @@ function Addresses({ profile }) {
   const [wallet, act] = useWallet();
   const [editing, setEditing] = useState(null);
   const [note, showNote] = useSavedNote();
+  const [adding, setAdding] = useState(false);
+  const blank = { id: `addr-${Date.now().toString(36)}`, label: '', address: '', address2: '', city: '', region: '', postcode: '', country: 'United States' };
   return (
     <ul className="list-cards" data-reveal style={delay(100)}>
       {wallet.addresses.map((a, i) => (
@@ -393,6 +409,28 @@ function Addresses({ profile }) {
           )}
         </li>
       ))}
+      <li className="list-card list-card--add">
+        {adding ? (
+          <>
+            <h2>New address</h2>
+            <AddressEditor
+              isNew
+              address={blank}
+              onCancel={() => setAdding(false)}
+              onSave={(fields) => {
+                const added = { ...fields, label: fields.label.trim() || 'Other' };
+                act.addAddress(added);
+                setAdding(false);
+                showNote(added.id, 'Address added. You can choose it at checkout.');
+              }}
+            />
+          </>
+        ) : (
+          <button type="button" className="list-card__add" onClick={() => setAdding(true)}>
+            + Add an address
+          </button>
+        )}
+      </li>
     </ul>
   );
 }
@@ -450,10 +488,83 @@ function ExpiryEditor({ card, onSave, onCancel }) {
   );
 }
 
+const cardBrand = (num) => (/^3[47]/.test(num) ? 'American Express' : /^5[1-5]|^2[2-7]/.test(num) ? 'Mastercard' : /^4/.test(num) ? 'Visa' : null);
+const luhnOk = (num) => {
+  let sum = 0;
+  for (let i = 0; i < num.length; i++) {
+    let d = Number(num[num.length - 1 - i]);
+    if (i % 2) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+  }
+  return sum % 10 === 0;
+};
+
+/** Add a card to the account. Only the brand, last four digits and expiry are kept (demo: nothing is sent). */
+function CardAdder({ onAdd, onCancel }) {
+  const [num, setNum] = useState('');
+  const [exp, setExp] = useState('');
+  const [errors, setErrors] = useState({});
+  const digitsOnly = num.replace(/\D/g, '');
+  const save = (e) => {
+    e.preventDefault();
+    const next = {};
+    const brand = cardBrand(digitsOnly);
+    if (digitsOnly.length < 13 || !luhnOk(digitsOnly) || !brand) next.num = 'Check the card number: we accept Visa, Mastercard and American Express.';
+    const d = expiryDigits(exp);
+    if (d.length < 4 || Number(d.slice(0, 2)) < 1 || Number(d.slice(0, 2)) > 12) next.exp = 'Enter the expiry date as MM/YY.';
+    else if (isExpired(formatExpiryInput(d))) next.exp = 'That date has passed. Check the date on the card.';
+    setErrors(next);
+    if (Object.keys(next).length) {
+      document.getElementById(next.num ? 'new-card-num' : 'new-card-exp')?.focus();
+      return;
+    }
+    onAdd({ id: `card-${Date.now().toString(36)}`, brand, last4: digitsOnly.slice(-4), expiry: formatExpiryInput(d) });
+  };
+  return (
+    <form className="list-card__form" onSubmit={save} noValidate>
+      <div className="profile-grid">
+        <Field
+          label="Card number"
+          id="new-card-num"
+          wide
+          autoFocus
+          inputMode="numeric"
+          autoComplete="cc-number"
+          value={num}
+          error={errors.num}
+          onChange={(e) => setNum(e.target.value.replace(/[^\d ]/g, '').slice(0, 23))}
+        />
+        <Field
+          label="Expiry date"
+          id="new-card-exp"
+          inputMode="numeric"
+          autoComplete="cc-exp"
+          placeholder="MM/YY"
+          value={exp}
+          error={errors.exp}
+          onChange={(e) => setExp(formatExpiryInput(e.target.value))}
+        />
+      </div>
+      <div className="list-card__actions">
+        <button type="submit" className="profile-save">
+          Add card
+        </button>
+        <button type="button" className="list-card__link" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function Cards() {
   const [wallet, act] = useWallet();
   const [editing, setEditing] = useState(null);
   const [note, showNote] = useSavedNote();
+  const [adding, setAdding] = useState(false);
   const working = wallet.cards.filter((c) => !isExpired(c.expiry));
   return (
     <ul className="list-cards" data-reveal style={delay(100)}>
@@ -507,6 +618,25 @@ function Cards() {
           </li>
         );
       })}
+      <li className="list-card list-card--add">
+        {adding ? (
+          <>
+            <h2>New card</h2>
+            <CardAdder
+              onCancel={() => setAdding(false)}
+              onAdd={(card) => {
+                act.addCard(card);
+                setAdding(false);
+                showNote(card.id, 'Card added. You can choose it at checkout.');
+              }}
+            />
+          </>
+        ) : (
+          <button type="button" className="list-card__add" onClick={() => setAdding(true)}>
+            + Add a card
+          </button>
+        )}
+      </li>
     </ul>
   );
 }
@@ -565,11 +695,16 @@ export default function Account() {
   );
 }
 
-function Field({ label, id, wide, ...input }) {
+function Field({ label, id, wide, error, ...input }) {
   return (
     <div className={`pfield ${wide ? 'pfield--wide' : ''}`}>
       <label htmlFor={id}>{label}</label>
-      <input id={id} {...input} />
+      <input id={id} {...input} {...(error ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {})} />
+      {error && (
+        <p className="pfield__error" id={`${id}-error`}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }

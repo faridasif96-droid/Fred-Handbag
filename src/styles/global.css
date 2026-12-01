@@ -27,6 +27,7 @@
   --field-border: #d1d5db;
   --placeholder: #6b7280; /* 4.8:1 on white */
   --danger: #b42318;
+  --ok: #2e6b46; /* in stock, all good: calm green, 6.4:1 on white */
   --ink-strong: #000000;
   --accent-text: var(--orange); /* orange used as text */
   --night: #111827; /* always-dark grounds (footers) */
@@ -162,8 +163,8 @@ input {
   gap: 10px;
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none; /* sentence case for every button, site-wide */
   color: var(--white);
   border-radius: 13px;
   transition: transform 0.25s var(--ease-out), filter 0.2s ease, box-shadow 0.25s var(--ease-out);

@@ -48,6 +48,8 @@ export function CopyrightFooter({ mobile = true }) {
         </nav>
         <Social className="copyright-footer__social" />
         <p className="copyright-footer__legal">
+          <span>Demo site: nothing is sold</span>
+          <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Copyright</span>
@@ -82,7 +84,7 @@ export function BrandFooter() {
         </nav>
       </div>
       <div className="brand-footer__row desktop-only">
-        <span className="brand-footer__legal">© 2026 Farid Asif. All rights reserved.</span>
+        <span className="brand-footer__legal">© 2026 Farid Asif. All rights reserved. Demo site: nothing is sold.</span>
         <Social className="brand-footer__social" />
         <span className="brand-footer__est">Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
       </div>
@@ -123,6 +125,7 @@ export function MobileFooter() {
       <div className="mobile-footer__meta">
         <span>EST. 2024 · VIA DE&apos; TORNABUONI, FIRENZE</span>
         <small>© 2026 Farid Asif. All rights reserved.</small>
+        <small>Demo site: nothing is sold or charged.</small>
       </div>
       {canShowDesktop && (
         <div className="mobile-footer__view">

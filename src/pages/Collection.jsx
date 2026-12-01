@@ -65,7 +65,7 @@ export default function Collection() {
               </Link>
               <div className="c-card__actions">
                 <Link to={`/product/${p.slug}`} className="c-card__cta" tabIndex={-1} aria-hidden="true">
-                  Explore piece
+                  View bag
                 </Link>
                 <AddToCart product={p} />
               </div>

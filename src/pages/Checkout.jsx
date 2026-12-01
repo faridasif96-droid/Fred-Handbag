@@ -186,6 +186,9 @@ export default function Checkout() {
                       </span>
                     </label>
                   ))}
+                  <Link to="/account?tab=addresses" className="saved__manage">
+                    Add or edit addresses in your account
+                  </Link>
                 </fieldset>
               ) : (
                 <address>
@@ -239,6 +242,9 @@ export default function Checkout() {
                       </label>
                     );
                   })}
+                  <Link to="/account?tab=cards" className="saved__manage">
+                    Add or edit cards in your account
+                  </Link>
                 </fieldset>
               ) : (
                 <p>
@@ -331,10 +337,14 @@ export default function Checkout() {
                     ))}
                 </div>
               )}
+              <p className="pay-card__declined-help">
+                Not sure why? <Link to="/help#payment">Payment help</Link>
+              </p>
             </div>
           )}
           <p className="pay-card__charge">
             Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
+            <span className="pay-card__demo">Demo site: no card is really charged.</span>
           </p>
           <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting} ref={payRef}>
             <LockIcon />

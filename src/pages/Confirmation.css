@@ -202,7 +202,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  background: #fff; /* cut-outs are shot on white; no blend, so colour photos stay true in dark mode too */
 }
 .confirm__item {
   flex: 1;
@@ -400,7 +400,7 @@
 /* ---------- Order page (reuses the confirmation layout) ---------- */
 .order-page__back {
   align-self: stretch;
-  max-width: 880px;
+  max-width: 680px;
   width: 100%;
   margin: 0 auto;
 }
@@ -422,16 +422,16 @@
 .confirm__item a:hover {
   text-decoration-color: currentColor;
 }
-/* Order page: bags on top, the four details in a row beneath */
-.order-page .confirm__body {
+/* Confirmation and order pages: bags on top, the details in a row beneath */
+.confirm__body {
   flex-direction: column;
   align-items: stretch;
   gap: 0;
 }
-.order-page .confirm__body .confirm__lines {
+.confirm__body .confirm__lines {
   padding-inline: 0;
 }
-.order-page .confirm__meta {
+.confirm__body .confirm__meta {
   padding-inline: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -440,8 +440,7 @@
 
 /* Order page: returns and help */
 .order-return {
-  width: 100%;
-  max-width: 880px;
+  width: min(680px, 100%); /* same width as the order card above */
   padding: 20px 24px;
   border-radius: 16px;
   background: var(--surface);
@@ -478,9 +477,19 @@
 }
 .order-help {
   margin: 0;
-  max-width: 880px;
+  max-width: 680px;
   text-align: center;
   font-size: 15px;
   line-height: 23px;
   color: var(--ink-soft);
+}
+.order-page__status {
+  align-self: center;
+  width: auto;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  color: var(--ink);
 }
