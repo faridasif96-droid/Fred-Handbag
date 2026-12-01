@@ -603,3 +603,12 @@
   filter: none;
   background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
+/* Total and Pay first; the bags follow underneath */
+.pay-card__items--after {
+  padding: 18px 0 0;
+  border-top: 1px solid var(--border);
+}
+.pay-card--summary .pay-card__totals {
+  padding-top: 4px;
+  border-top: 0;
+}

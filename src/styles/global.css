@@ -54,6 +54,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  /* Anything scrolled to or focused lands below the sticky header, not under it */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+/* Headings that receive focus after a page change or an update don't need a ring */
+h1[tabindex='-1']:focus,
+h2[tabindex='-1']:focus,
+p[tabindex='-1']:focus {
+  outline: none;
 }
 
 /* Browser surfaces from the palette: selection, caret, form accents, scrollbar */

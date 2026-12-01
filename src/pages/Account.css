@@ -952,3 +952,52 @@
 .profile-card .pfield__error {
   color: var(--danger);
 }
+
+/* Phone and tablet: compact identity row and one swipeable row of tabs, so orders start near the top */
+@media (max-width: 860px) {
+  .account__side {
+    gap: 16px;
+  }
+  .account__user {
+    display: grid;
+    grid-template-columns: 44px auto;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: center;
+    justify-content: start;
+  }
+  .account__avatar {
+    grid-row: 1 / 3;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    font-size: 18px;
+  }
+  .account__user h2 {
+    font-size: 19px;
+    line-height: 24px;
+  }
+  .account__tier {
+    justify-self: start;
+    font-size: 11px;
+  }
+  .account__nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 24px; /* snap to the gutter, not the screen edge */
+    scrollbar-width: none;
+    margin-inline: -24px;
+    padding: 2px 24px 4px;
+    /* Fade at the right edge says "more to swipe" */
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .account__nav::-webkit-scrollbar {
+    display: none;
+  }
+  .account__nav button {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}

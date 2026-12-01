@@ -75,7 +75,7 @@ export default function NewsletterModal() {
   function submit(e) {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid email address.');
+      setError('Enter an email like name@example.com.');
       return;
     }
     setError('');

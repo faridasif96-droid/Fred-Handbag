@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import BackPill from '../components/BackPill.jsx';
 import { BackArrow } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
@@ -58,7 +57,7 @@ export default function Checkout() {
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId);
   const card = profile.cards.find((c) => c.id === cardId);
-  const shipTo = { fullName: name, ...addr, phone: profile.phone };
+  const shipTo = { fullName: addr.name || name, ...addr, phone: profile.phone };
   const retrying = declined && declined.id === card.id; // the declined card is still the one selected
 
   const pickCard = (id) => {
@@ -143,9 +142,7 @@ export default function Checkout() {
       <button className="checkout__back mobile-only" onClick={() => goBack(navigate, '/cart')} aria-label="Go back">
         <BackArrow />
       </button>
-      <div className="checkout__backrow desktop-only">
-        <BackPill fallback="/cart" />
-      </div>
+      {/* Desktop: the header's "Back to cart" is the one way back */}
       <header className="checkout__head" data-reveal>
         <h1>Checkout</h1>
         <p className="checkout__sub">Review your order. We’ll use the details saved on your account.</p>
@@ -193,7 +190,7 @@ export default function Checkout() {
                 </fieldset>
               ) : (
                 <address>
-                  {name}
+                  {addr.name || name}
                   {addressLines(addr).map((ln) => (
                     <span key={ln} className="saved__line">
                       {ln}
@@ -280,26 +277,6 @@ export default function Checkout() {
           <h2 id="summary-title" className="pay-card__summary-title">
             Your order
           </h2>
-          <ul className="pay-card__items">
-            {lines.map((l) => {
-              const thumb = colorThumb(l.product, l.color);
-              return (
-                <li key={l.id} className={`pay-item${l.available ? '' : ' pay-item--unavailable'}`}>
-                  <span className={`pay-item__thumb${thumb.photo ? ' pay-item__thumb--photo' : ''}`}>
-                    <img src={thumb.src} alt="" />
-                  </span>
-                  <span className="pay-item__info">
-                    <strong>{fullName(l.product)}</strong>
-                    <span>
-                      Color: {l.color} · Qty {l.qty}
-                    </span>
-                    {!l.available && <span className="pay-item__warn">This color is no longer available</span>}
-                  </span>
-                  <span className="pay-item__price">{formatPrice(l.product.price * l.qty)}</span>
-                </li>
-              );
-            })}
-          </ul>
 
           <dl className="pay-card__totals">
             <div>
@@ -371,6 +348,27 @@ export default function Checkout() {
           <p className="pay-card__assure">
             Secure encrypted payment · {POLICY.returns} · <Link to="/help">Help &amp; FAQ</Link>
           </p>
+          {/* Bags listed after Pay, so the total and Pay stay above the fold */}
+          <ul className="pay-card__items pay-card__items--after" aria-label="Bags in this order">
+            {lines.map((l) => {
+              const thumb = colorThumb(l.product, l.color);
+              return (
+                <li key={l.id} className={`pay-item${l.available ? '' : ' pay-item--unavailable'}`}>
+                  <span className={`pay-item__thumb${thumb.photo ? ' pay-item__thumb--photo' : ''}`}>
+                    <img src={thumb.src} alt="" />
+                  </span>
+                  <span className="pay-item__info">
+                    <strong>{fullName(l.product)}</strong>
+                    <span>
+                      Color: {l.color} · Qty {l.qty}
+                    </span>
+                    {!l.available && <span className="pay-item__warn">This color is no longer available</span>}
+                  </span>
+                  <span className="pay-item__price">{formatPrice(l.product.price * l.qty)}</span>
+                </li>
+              );
+            })}
+          </ul>
         </aside>
       </div>
 

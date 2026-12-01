@@ -136,7 +136,8 @@ export default function Order() {
       {/* The main action follows the order's state */}
       <div className="confirm__actions" data-reveal style={{ '--reveal-delay': '200ms' }}>
         {delivered && !returnStarted && (
-          <Link to="/account?tab=care" className="confirm__btn confirm__btn--primary">
+          // While a confirm prompt is open, its own buttons are the focus: only one filled button per view
+          <Link to="/account?tab=care" className={`confirm__btn${confirmReturn || confirmCancel ? '' : ' confirm__btn--primary'}`}>
             Request a repair
           </Link>
         )}

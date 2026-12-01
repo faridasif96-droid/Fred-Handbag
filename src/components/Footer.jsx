@@ -56,7 +56,7 @@ export function CopyrightFooter({ mobile = true }) {
           <CopyrightIcon />
           <span>2026 Farid Asif</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
-          <span>All Rights Reserved</span>
+          <span>All rights reserved</span>
         </p>
       </div>
       {mobile && <MobileFooter />}

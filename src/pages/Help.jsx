@@ -54,7 +54,7 @@ const SECTIONS = [
     body: (
       <p>
         {POLICY.returns} of delivery, as long as the bag is unused and in its dust bag. Open the order in{' '}
-        <Link to="/account">My Orders</Link> and choose Start a return; we email a prepaid label within one business day. Refunds go back
+        <Link to="/account">My orders</Link> and choose Start a return; we email a prepaid label within one business day. Refunds go back
         to the card you paid with once the bag reaches the studio.
       </p>
     ),
@@ -89,13 +89,25 @@ const SECTIONS = [
   },
   {
     id: 'payment',
-    title: 'Payment',
+    title: 'Payment and declined cards',
     body: (
-      <p>
-        We accept Visa, Mastercard and American Express. At checkout we use the address and card saved on your account; you can choose
-        another saved one, or edit them in <Link to="/account?tab=cards">Payment Methods</Link> and{' '}
-        <Link to="/account?tab=addresses">Addresses</Link>. If your bank declines a card, nothing is charged.
-      </p>
+      <>
+        <p>
+          We accept Visa, Mastercard and American Express. At checkout we use the address and card saved on your account; you can
+          choose another saved one, or edit them in <Link to="/account?tab=cards">Payment methods</Link> and{' '}
+          <Link to="/account?tab=addresses">Addresses</Link>.
+        </p>
+        <p>
+          <strong>If a card is declined:</strong> nothing is charged and your order stays in checkout. You can:
+        </p>
+        <ul className="help__steps">
+          <li>Pay with another saved card in one tap, right in the message.</li>
+          <li>
+            Check the card’s expiry date in <Link to="/account?tab=cards">Payment methods</Link>, or add a new card there.
+          </li>
+          <li>Ask your bank: they sometimes hold a large first purchase, and their app or a quick call usually clears it.</li>
+        </ul>
+      </>
     ),
   },
 ];

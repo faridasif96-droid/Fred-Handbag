@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import DemoNotice from './components/DemoNotice.jsx';
@@ -25,10 +25,10 @@ import DevDataToggle from './dev/DevDataToggle.jsx';
 const TITLES = {
   '/': 'FRED HANDBAG — Handcrafted Italian Leather',
   '/collection': 'The Collection — FRED HANDBAG',
-  '/cart': 'My Cart — FRED HANDBAG',
+  '/cart': 'My cart — FRED HANDBAG',
   '/checkout': 'Checkout — FRED HANDBAG',
   '/confirmation': 'Order Confirmed — FRED HANDBAG',
-  '/account': 'My Account — FRED HANDBAG',
+  '/account': 'My account — FRED HANDBAG',
   '/promise': 'Our Promise — FRED HANDBAG',
   '/about': 'The Art of the Handbag — FRED HANDBAG',
   '/help': 'Help & FAQ — FRED HANDBAG',
@@ -36,10 +36,24 @@ const TITLES = {
 
 function RouteEffects() {
   const { pathname } = useLocation();
+  const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
     // Product pages set their own title.
     if (!pathname.startsWith('/product/')) document.title = TITLES[pathname] || 'FRED HANDBAG';
+    // On every page change after the first load, move focus to the new page's heading,
+    // so screen readers announce where you are (and keyboard users start at the top).
+    if (first.current) {
+      first.current = false;
+      return undefined;
+    }
+    const t = setTimeout(() => {
+      const h1 = document.querySelector('#main h1');
+      if (!h1) return;
+      if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+      h1.focus({ preventScroll: true });
+    }, 80);
+    return () => clearTimeout(t);
   }, [pathname]);
   return null;
 }

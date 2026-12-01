@@ -131,7 +131,7 @@ export default function Cart() {
         <BackPill fallback="/collection" />
       </div>
       <h1 className="cart__title" data-reveal>
-        My Cart
+        My cart
       </h1>
       {lines.length > 0 && (
         <p className="cart__count mobile-only">
@@ -186,7 +186,7 @@ export default function Cart() {
                         {' · '}
                       </span>
                       {l.available ? (
-                        <span className="cart-line__stock">In Stock</span>
+                        <span className="cart-line__stock">In stock</span>
                       ) : (
                         <span className="cart-line__stock cart-line__stock--gone">No longer available</span>
                       )}
@@ -224,7 +224,7 @@ export default function Cart() {
 
           <aside className="cart__side" data-reveal style={delay(150)}>
             <div className="summary">
-              <h2>Order Summary</h2>
+              <h2>Order summary</h2>
               <dl>
                 <div>
                   <dt>Subtotal</dt>

@@ -2,7 +2,7 @@ import { fullName } from '../data/products.js';
 import { useSaved } from '../utils/orders.js';
 import './SaveButton.css';
 
-/** Heart that keeps a bag in Account › Saved Items. */
+/** Heart that keeps a bag in Account › Saved bags. */
 export default function SaveButton({ product, className = '' }) {
   const [saved, toggle] = useSaved();
   const on = saved.includes(product.slug);

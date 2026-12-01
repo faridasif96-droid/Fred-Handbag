@@ -216,3 +216,13 @@
   border-radius: 3px;
   padding: 0 2px;
 }
+.help__steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--ink-soft);
+}

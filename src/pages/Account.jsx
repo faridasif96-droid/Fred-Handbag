@@ -25,11 +25,11 @@ import './Account.css';
 
 // The account is the member's atelier: orders first, then the bags they own and their care.
 const TABS = [
-  { id: 'orders', label: 'My Orders' },
-  { id: 'care', label: 'Care & Repairs' },
+  { id: 'orders', label: 'My orders' },
+  { id: 'care', label: 'Care & repairs' },
   { id: 'saved', label: 'Saved bags' },
   { id: 'addresses', label: 'Addresses' },
-  { id: 'cards', label: 'Payment Methods' },
+  { id: 'cards', label: 'Payment methods' },
   { id: 'profile', label: 'Profile' },
   { id: 'settings', label: 'Settings' },
 ];
@@ -262,6 +262,7 @@ function Saved() {
 }
 
 const ADDRESS_FIELDS = [
+  ['name', 'Recipient name', 'name'],
   ['address', 'Street address', 'address-line1'],
   ['address2', 'Apt / suite (optional)', 'address-line2'],
   ['city', 'City', 'address-level2'],
@@ -270,12 +271,16 @@ const ADDRESS_FIELDS = [
   ['country', 'Country', 'country-name'],
 ];
 
-const REQUIRED = { address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode', country: 'country' };
+// US states (and DC), offered as a list so the state can't be mistyped
+const US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+
+const REQUIRED = { name: 'recipient name', address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode', country: 'country' };
 /** Countries whose addresses need a state or province */
 const NEEDS_REGION = { 'United States': 'state', Canada: 'province', Australia: 'state or territory' };
 
-function AddressEditor({ address, onSave, onCancel, isNew }) {
-  const [draft, setDraft] = useState(address);
+function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
+  // Recipient defaults to the member; change it to send to someone else
+  const [draft, setDraft] = useState({ ...address, name: address.name || defaultName });
   const missing = Object.keys(REQUIRED).filter((k) => (k !== 'region' || NEEDS_REGION[draft.country]) && !String(draft[k] || '').trim());
   const [tried, setTried] = useState(false);
   const save = (e) => {
@@ -302,7 +307,29 @@ function AddressEditor({ address, onSave, onCancel, isNew }) {
           />
         )}
         {ADDRESS_FIELDS.map(([key, label, ac], i) =>
-          key === 'country' ? (
+          key === 'region' && draft.country === 'United States' ? (
+            <div key={key} className="pfield">
+              <label htmlFor={`${address.id}-region`}>State</label>
+              <select
+                id={`${address.id}-region`}
+                autoComplete={ac}
+                value={draft.region || ''}
+                aria-invalid={tried && missing.includes('region') ? true : undefined}
+                aria-describedby={tried && missing.includes('region') ? `${address.id}-region-error` : undefined}
+                onChange={(e) => setDraft((d) => ({ ...d, region: e.target.value }))}
+              >
+                <option value="">Choose a state</option>
+                {US_STATES.map((st) => (
+                  <option key={st}>{st}</option>
+                ))}
+              </select>
+              {tried && missing.includes('region') && (
+                <p className="pfield__error" id={`${address.id}-region-error`}>
+                  Choose the state.
+                </p>
+              )}
+            </div>
+          ) : key === 'country' ? (
             <div key={key} className="pfield">
               <label htmlFor={`${address.id}-country`}>{label}</label>
               <select
@@ -406,6 +433,7 @@ function Addresses({ profile }) {
           </h2>
           {editing === a.id ? (
             <AddressEditor
+              defaultName={`${profile.firstName} ${profile.lastName}`.trim()}
               address={a}
               onCancel={() => setEditing(null)}
               onSave={(fields) => {
@@ -417,7 +445,7 @@ function Addresses({ profile }) {
           ) : (
             <>
               <p>
-                {profile.firstName} {profile.lastName}
+                {a.name || `${profile.firstName} ${profile.lastName}`}
                 {addressLines(a).map((ln) => (
                   <span key={ln}>{ln}</span>
                 ))}
@@ -461,6 +489,7 @@ function Addresses({ profile }) {
           <>
             <h2>New address</h2>
             <AddressEditor
+              defaultName={`${profile.firstName} ${profile.lastName}`.trim()}
               isNew
               address={blank}
               onCancel={() => setAdding(false)}
@@ -743,6 +772,15 @@ export default function Account() {
   const [saved] = useSaved();
 
   const open = (id) => setParams(id === 'orders' ? {} : { tab: id }, { replace: true });
+
+  // Phone: keep the current tab in view inside the swipeable row
+  useEffect(() => {
+    const nav = document.querySelector('.account__nav');
+    const pill = nav?.querySelector('.is-active');
+    if (!nav || !pill || nav.scrollWidth <= nav.clientWidth) return;
+    // Scroll the row (not the page) so the current pill sits just inside the 24px gutter
+    nav.scrollTo({ left: Math.max(0, pill.offsetLeft - nav.offsetLeft - 24) });
+  }, [active]);
   const initials = `${profile.firstName[0] || ''}${profile.lastName[0] || ''}`.toUpperCase() || '—';
   const tab = TABS.find((t) => t.id === active);
 
