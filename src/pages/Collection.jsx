@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartIcon } from '../components/Icons.jsx';
-import { useCart } from '../context/CartContext.jsx';
+import useQuickAdd from '../hooks/useQuickAdd.js';
 import { formatPrice, fullName, products } from '../data/products.js';
 import SaveButton from '../components/SaveButton.jsx';
 import { delay } from '../hooks/useReveal.js';
@@ -9,21 +8,11 @@ import './Collection.css';
 
 /** Adds the bag in its first colour and shows "Added" for a moment. */
 function AddToCart({ product }) {
-  const { add } = useCart();
-  const [added, setAdded] = useState(false);
-  const timer = useRef();
-  const color = product.colors[0].name; // quick add uses the bag's signature colour, and says so
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const onClick = () => {
-    const { capped } = add(product.slug, color);
-    setAdded(capped ? 'max' : 'added');
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setAdded(false), 1800);
-  };
+  // quick add uses the bag's signature colour, and says so
+  const { color, state: added, quickAdd } = useQuickAdd(product);
 
   return (
-    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={onClick} aria-label={`Add ${fullName(product)} in ${color} to cart`}>
+    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={quickAdd} aria-label={`Add ${fullName(product)} in ${color} to cart`}>
       <CartIcon aria-hidden="true" />
       <span aria-live="polite">{added === 'max' ? 'Max 10 in cart' : added ? `Added in ${color}` : `Add in ${color}`}</span>
     </button>

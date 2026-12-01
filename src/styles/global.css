@@ -441,6 +441,27 @@ input {
   outline-offset: 4px;
   border-radius: 6px;
 }
+/* Phone: small text controls get a 44px touch area without changing how they look */
+@media (max-width: 768px) {
+  .cart-line__qty button,
+  .orders__link,
+  .order-return__link,
+  .demo-notice button {
+    position: relative;
+  }
+  .cart-line__qty button::before,
+  .orders__link::before,
+  .order-return__link::before,
+  .demo-notice button::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
 /* Pages that keep Back on a phone too (order detail): a smaller arrow and word */
 @media (max-width: 768px) {
   .back-pill--phone {

@@ -340,7 +340,7 @@ export default function Checkout() {
             </div>
           )}
           <p className="pay-card__charge">
-            Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
+            {retrying ? 'Trying again charges' : 'Pay charges'} <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
             <span className="pay-card__demo">Demo site: no card is really charged.</span>
           </p>
           {/* After a decline the recovery above is the main action; this one only retries the same card */}
@@ -381,7 +381,7 @@ export default function Checkout() {
         </aside>
       </div>
 
-      {/* Phone: total and Pay stay in reach above the tab bar */}
+      {/* Phone: total and Pay stay in reach at the bottom (the tab bar is hidden on checkout) */}
       <div className="pay-sticky mobile-only">
         <span>
           <small>Total</small>
@@ -399,7 +399,7 @@ export default function Checkout() {
             disabled={unavailable > 0 || submitting}
           >
             <LockIcon />
-            {submitting ? 'Processing…' : `Pay with ${alternatives[0].brand} ·${alternatives[0].last4}`}
+            {submitting ? 'Processing…' : `Pay ${formatPrice(total)} · ${alternatives[0].brand} ${alternatives[0].last4}`}
           </button>
         ) : (
           <button

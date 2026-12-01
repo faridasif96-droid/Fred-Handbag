@@ -214,6 +214,9 @@
 .profile-msg--error {
   color: #b42318;
 }
+.profile-msg--pending {
+  color: var(--grey);
+}
 
 .profile-save {
   height: 60px;
@@ -693,7 +696,7 @@
 }
 .saved-card__remove {
   align-self: flex-start;
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 600;
   font-size: 14px;
   color: var(--grey-cool);
@@ -766,7 +769,7 @@
   gap: 4px 18px;
 }
 .list-card__link {
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 700;
   font-size: 14px;
   color: var(--accent-text);
@@ -803,7 +806,7 @@
   gap: 8px;
 }
 .saved-card__add {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: 10px;
   background: var(--orange);
@@ -874,7 +877,7 @@
 /* Phone and tablet: tabs as small pills so a wrapped second row reads as one set */
 @media (max-width: 860px) {
   .account__nav button {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 14px;
     border-bottom: 0;
     border-radius: 999px;
@@ -928,7 +931,7 @@
 }
 .undo-toast button {
   flex: none;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: 10px;
   background: #fbf6f01f;
@@ -1016,11 +1019,15 @@
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
-.saved-all .saved-card__add:disabled {
-  opacity: 0.6;
-  cursor: default;
+.saved-all__done {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ok);
 }
 .saved-all__cart {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 700;
   font-size: 14px;
   color: var(--accent-text);

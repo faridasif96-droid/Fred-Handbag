@@ -33,7 +33,10 @@
   gap: 8px;
 }
 .help__toc a {
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--border);
   background: var(--surface);

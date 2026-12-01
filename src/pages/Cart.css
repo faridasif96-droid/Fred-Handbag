@@ -776,9 +776,6 @@
   .cart-line__color {
     color: var(--grey);
   }
-  .cart-line__stock {
-    color: var(--accent-text);
-  }
   .cart-line__qty {
     grid-area: qty;
     justify-self: start;

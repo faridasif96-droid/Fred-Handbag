@@ -50,6 +50,7 @@ export default function Product() {
     setColor(product.colors[0].name);
     setQty(1);
     setAdded(false);
+    setCapped(false);
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -339,7 +340,7 @@ export default function Product() {
           onClick={barAdded ? () => navigate('/cart') : addToCart}
           tabIndex={showBar ? 0 : -1}
         >
-          {barAdded ? 'Added · View cart' : 'Add to cart'}
+          {barAdded ? (capped ? 'Max 10 in cart · View cart' : 'Added · View cart') : 'Add to cart'}
         </button>
       </div>
     </div>

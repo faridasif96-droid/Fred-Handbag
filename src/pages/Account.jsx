@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { delay } from '../hooks/useReveal.js';
+import useQuickAdd from '../hooks/useQuickAdd.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useTheme } from '../utils/theme.js';
 import { colorThumb, formatPrice, fullName, getProduct, POLICY } from '../data/products.js';
@@ -69,13 +70,16 @@ function Appearance() {
 }
 
 function ProfileCard({ profile, setProfile }) {
+  // Edits go into a draft; the sidebar name and checkout only change once Save succeeds
+  const [draft, setDraft] = useState(profile);
+  const dirty = Object.keys(draft).some((k) => draft[k] !== profile[k]);
   const [msg, setMsg] = useState(null);
   const [errors, setErrors] = useState({});
   const field = (key) => ({
-    value: profile[key],
+    value: draft[key] ?? '',
     error: errors[key],
     onChange: (e) => {
-      setProfile((p) => ({ ...p, [key]: e.target.value }));
+      setDraft((p) => ({ ...p, [key]: e.target.value }));
       setMsg(null);
       if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
     },
@@ -84,16 +88,17 @@ function ProfileCard({ profile, setProfile }) {
     e.preventDefault();
     // Name and email go on the receipt, so they can't be saved empty
     const next = {};
-    if (!profile.firstName?.trim()) next.firstName = 'Enter your first name.';
-    if (!profile.email?.trim()) next.email = 'Enter your email address. Receipts are sent here.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email.trim())) next.email = 'Enter an email like name@example.com.';
+    if (!draft.firstName?.trim()) next.firstName = 'Enter your first name.';
+    if (!draft.email?.trim()) next.email = 'Enter your email address. Receipts are sent here.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) next.email = 'Enter an email like name@example.com.';
     setErrors(next);
     if (Object.keys(next).length) {
       setMsg(null);
       setTimeout(() => document.getElementById(Object.keys(next)[0])?.focus(), 0);
       return;
     }
-    saveProfile(profile);
+    saveProfile(draft);
+    setProfile(draft);
     setMsg({ type: 'ok', text: 'Your details have been saved.' });
   };
   return (
@@ -110,6 +115,7 @@ function ProfileCard({ profile, setProfile }) {
           {msg.text}
         </p>
       )}
+      {dirty && !msg && <p className="profile-msg profile-msg--pending">You have unsaved changes.</p>}
       <button type="submit" className="profile-save">
         Save changes
       </button>
@@ -226,10 +232,38 @@ function Care({ orders, email }) {
   );
 }
 
+/** One saved bag. Its button uses the same quick add as the Shop page, so every tap says what happened. */
+function SavedCard({ p, inCart, remove }) {
+  const { color, state, quickAdd } = useQuickAdd(p);
+  const label = state === 'max' ? 'Max 10 in cart' : state ? `Added in ${color}` : inCart ? `In your cart · Add another` : `Add to cart · ${color}`;
+  return (
+    <li className="saved-card">
+      <Link to={`/product/${p.slug}`} className="saved-card__img">
+        <img src={colorThumb(p, color).src} alt="" />
+      </Link>
+      <div className="saved-card__body">
+        <Link to={`/product/${p.slug}`} className="saved-card__name">
+          {fullName(p)}
+        </Link>
+        <span>
+          {formatPrice(p.price)} · {color}
+        </span>
+      </div>
+      <div className="saved-card__actions">
+        <button type="button" className="saved-card__add" onClick={quickAdd} aria-label={`Add ${fullName(p)} in ${color} to cart`}>
+          <span aria-live="polite">{label}</span>
+        </button>
+        <button type="button" className="saved-card__remove" onClick={remove} aria-label={`Remove ${fullName(p)} from saved items`}>
+          Remove
+        </button>
+      </div>
+    </li>
+  );
+}
+
 function Saved() {
   const [saved, toggle] = useSaved();
-  const { add } = useCart();
-  const [added, setAdded] = useState([]);
+  const { add, lines } = useCart();
   const bags = saved.map(getProduct).filter(Boolean);
   if (!bags.length) {
     return (
@@ -240,7 +274,9 @@ function Saved() {
       </div>
     );
   }
-  const allAdded = bags.every((p) => added.includes(p.slug));
+  // Read from the cart itself, so this stays right after bags are removed from the cart
+  const inCart = (p) => lines.some((l) => l.slug === p.slug && l.color === p.colors[0].name);
+  const missing = bags.filter((p) => !inCart(p));
   return (
     <>
     {bags.length > 1 && (
@@ -248,53 +284,23 @@ function Saved() {
         <p>
           {bags.length} saved bags · {formatPrice(bags.reduce((n, p) => n + p.price, 0))}
         </p>
-        <button
-          type="button"
-          className="saved-card__add"
-          disabled={allAdded}
-          onClick={() => {
-            bags.filter((p) => !added.includes(p.slug)).forEach((p) => add(p.slug, p.colors[0].name));
-            setAdded(bags.map((p) => p.slug));
-          }}
-        >
-          {allAdded ? 'All in your cart' : 'Add all to cart in the colours shown'}
-        </button>
-        {allAdded && (
-          <Link to="/cart" className="saved-all__cart">
-            View cart
-          </Link>
+        {missing.length ? (
+          <button type="button" className="saved-card__add" onClick={() => missing.forEach((p) => add(p.slug, p.colors[0].name))}>
+            {missing.length === bags.length ? 'Add all to cart' : missing.length === 1 ? 'Add the other bag to cart' : `Add the other ${missing.length} to cart`}
+          </button>
+        ) : (
+          <>
+            <span className="saved-all__done">All in your cart</span>
+            <Link to="/cart" className="saved-all__cart">
+              View cart
+            </Link>
+          </>
         )}
       </div>
     )}
     <ul className="saved-grid" data-reveal style={delay(100)}>
       {bags.map((p) => (
-        <li key={p.slug} className="saved-card">
-          <Link to={`/product/${p.slug}`} className="saved-card__img">
-            <img src={colorThumb(p, p.colors[0].name).src} alt="" />
-          </Link>
-          <div className="saved-card__body">
-            <Link to={`/product/${p.slug}`} className="saved-card__name">
-              {fullName(p)}
-            </Link>
-            <span>{formatPrice(p.price)}</span>
-          </div>
-          <div className="saved-card__actions">
-            <button
-              type="button"
-              className="saved-card__add"
-              onClick={() => {
-                add(p.slug, p.colors[0].name);
-                setAdded((a) => [...a, p.slug]);
-              }}
-              aria-label={`Add ${fullName(p)} in ${p.colors[0].name} to cart`}
-            >
-              {added.includes(p.slug) ? `Added in ${p.colors[0].name}` : `Add to cart · ${p.colors[0].name}`}
-            </button>
-            <button type="button" className="saved-card__remove" onClick={() => toggle(p.slug)} aria-label={`Remove ${fullName(p)} from saved items`}>
-              Remove
-            </button>
-          </div>
-        </li>
+        <SavedCard key={p.slug} p={p} inCart={inCart(p)} remove={() => toggle(p.slug)} />
       ))}
     </ul>
     </>
