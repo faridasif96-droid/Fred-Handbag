@@ -25,9 +25,6 @@
   max-width: 1200px;
   width: 100%;
 }
-.pay-card--form .pay-card__section {
-  max-width: 640px;
-}
 .pay-card--summary {
   position: sticky;
   top: calc(var(--header-h) + 24px);
@@ -174,123 +171,6 @@
   border: 1px solid var(--border);
   background: var(--surface);
 }
-.pay-card__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-}
-.field {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.field label {
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.field input,
-.field select {
-  width: 100%;
-  min-width: 0;
-  height: 48px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid var(--field-border);
-  background: var(--surface);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  color: var(--ink);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.field input::placeholder {
-  color: var(--placeholder);
-}
-.field select {
-  appearance: none;
-  padding-right: 40px;
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7176' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
-  cursor: pointer;
-}
-.field__optional {
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--grey-cool);
-}
-.pay-card__section {
-  margin: 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-.pay-card__section h2 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 26px;
-  color: var(--ink);
-}
-.field input:focus,
-.field select:focus {
-  outline: none;
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px #b3470026;
-}
-
-/* ---------- Errors (after the first Pay attempt) ---------- */
-.field input[aria-invalid='true'] {
-  border-color: var(--danger);
-}
-.field input[aria-invalid='true']:focus {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
-}
-.field__error {
-  margin: -2px 0 0;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--danger);
-}
-.field__hint {
-  margin: -2px 0 0;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--grey-cool);
-}
-.pay-card__errors {
-  margin: 0 0 4px;
-  padding: 16px 18px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
-  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 22px;
-}
-.pay-card__errors p {
-  margin: 0 0 6px;
-  font-weight: 600;
-}
-.pay-card__errors ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-.pay-card__errors a {
-  color: var(--danger);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .pay-card__assure {
   margin: -6px 0 0;
   text-align: center;
@@ -419,11 +299,6 @@
   }
 }
 
-.pay-card__section:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
 /* Phone: one column (after the base rules above) */
 @media (max-width: 768px) {
   /* Back arrow under the header, like the cart page */
@@ -460,15 +335,67 @@
   }
 }
 
-/* Phone: street and apartment each get the full width */
-@media (max-width: 600px) {
-  .pay-card__row--address {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* Pay while the payment is processing */
 .checkout__body[aria-busy='true'] .pay-card__btn {
   opacity: 0.75;
   cursor: progress;
+}
+
+/* ---------- Saved details (nothing to type) ---------- */
+.checkout__sub {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-soft);
+}
+.pay-card--details {
+  gap: 0;
+  padding-block: 8px;
+}
+.saved {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+.saved:first-child {
+  border-top: 0;
+}
+.saved__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--orange) 10%, var(--surface));
+  color: var(--accent-text);
+}
+.saved__body h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 24px;
+  color: var(--ink);
+}
+.saved__body p,
+.saved__body address {
+  margin: 0;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+.saved__body .saved__note {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+}
+.saved__muted {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-cool);
 }

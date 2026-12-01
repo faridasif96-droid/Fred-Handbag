@@ -52,6 +52,9 @@ export const DEFAULT_PROFILE = {
   email: 'alexandra.mendes@example.com',
   phone: '+1 (555) 012-3456',
   dob: 'May 14, 1992',
+  // Saved on the account, so checkout needs no typing (demo data)
+  address: { address: '18 Wooster Street', address2: 'Apt 4B', city: 'New York', region: 'NY', postcode: '10013', country: 'United States' },
+  card: { brand: 'Visa', last4: '4242', expiry: '12/30' },
 };
 
 export const loadProfile = () => ({ ...DEFAULT_PROFILE, ...read(localStorage, PROFILE_KEY, {}) });
