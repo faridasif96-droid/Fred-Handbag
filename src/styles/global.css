@@ -441,3 +441,17 @@ input {
   outline-offset: 4px;
   border-radius: 6px;
 }
+/* Pages that keep Back on a phone too (order detail): a smaller arrow and word */
+@media (max-width: 768px) {
+  .back-pill--phone {
+    height: 44px;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--ink-strong);
+  }
+  .back-pill--phone svg {
+    width: 22px;
+    height: 22px;
+  }
+}

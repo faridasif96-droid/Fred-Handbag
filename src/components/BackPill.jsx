@@ -9,10 +9,10 @@ const Arrow = () => (
 );
 
 /** Desktop "Back" link (arrow + word) shown top-left on the product, cart and checkout pages (phones use the bare arrow). */
-export default function BackPill({ fallback = '/' }) {
+export default function BackPill({ fallback = '/', phone = false }) {
   const navigate = useNavigate();
   return (
-    <button type="button" className="back-pill desktop-only" onClick={() => goBack(navigate, fallback)}>
+    <button type="button" className={`back-pill${phone ? ' back-pill--phone' : ' desktop-only'}`} onClick={() => goBack(navigate, fallback)}>
       <Arrow />
       Back
     </button>

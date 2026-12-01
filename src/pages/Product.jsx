@@ -33,7 +33,7 @@ export default function Product() {
   const { slug } = useParams();
   const product = getProduct(slug);
   const navigate = useNavigate();
-  const { add } = useCart();
+  const { add, count: cartCount } = useCart();
 
   const [color, setColor] = useState(product?.colors[0].name);
   const [qty, setQty] = useState(1);
@@ -41,6 +41,9 @@ export default function Product() {
   const [showBar, setShowBar] = useState(false); // phone: Add to Cart stays in reach after scrolling past it
   const [added, setAdded] = useState(false); // false, or the colour that was added
   const [capped, setCapped] = useState(false); // hit the 10-per-bag limit
+  const [addedQty, setAddedQty] = useState(0); // the quantity that was added with `added`
+  // The phone bar only says "Added" for the exact colour and quantity on screen; change either and it adds again
+  const barAdded = added === color && addedQty === qty;
 
   useEffect(() => {
     if (!product) return;
@@ -93,6 +96,7 @@ export default function Product() {
     const { capped } = add(product.slug, color, qty);
     setAdded(false);
     setCapped(capped);
+    setAddedQty(qty);
     // Re-show the confirmation on every click so the animation replays.
     requestAnimationFrame(() => setAdded(color));
   };
@@ -192,7 +196,8 @@ export default function Product() {
             </div>
 
             <button className="btn btn--lg btn--outline btn--block product__buy" onClick={buyNow}>
-              Buy now
+              {/* Buy now checks out the whole cart, so say so when the cart already has bags */}
+              {cartCount > 0 ? `Add and check out (${cartCount} in cart)` : 'Buy now'}
             </button>
 
             {added && (
@@ -331,10 +336,10 @@ export default function Product() {
         <button
           type="button"
           className="btn btn--rust add-bar__btn"
-          onClick={added ? () => navigate('/cart') : addToCart}
+          onClick={barAdded ? () => navigate('/cart') : addToCart}
           tabIndex={showBar ? 0 : -1}
         >
-          {added ? 'Added · View cart' : 'Add to cart'}
+          {barAdded ? 'Added · View cart' : 'Add to cart'}
         </button>
       </div>
     </div>

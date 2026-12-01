@@ -155,4 +155,9 @@
     font-size: 14px;
     color: #fbf6f0;
   }
+  /* On the Help page itself the pill reads as the current page */
+  .site-header__help.active {
+    background: #fbf6f0;
+    color: var(--chestnut);
+  }
 }

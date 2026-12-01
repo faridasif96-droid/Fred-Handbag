@@ -58,14 +58,14 @@ export default function Order() {
 
   return (
     <div className="confirm order-page">
-      <div className="order-page__back desktop-only">
-        <BackPill fallback="/account" />
+      <div className="order-page__back">
+        <BackPill fallback="/account" phone />
       </div>
       <div className="confirm__message order-page__head" data-reveal>
         <span className="confirm__number">Placed {orderDate(order)}</span>
         <h1>Order {order.number}</h1>
         {returnStarted && <span className="status status--return-started order-page__status">Return started</span>}
-        {isCancelled && <span className="status status--return-started order-page__status">Cancelled</span>}
+        {isCancelled && <span className="status status--cancelled order-page__status">Cancelled</span>}
         <p id="order-state" tabIndex={-1} aria-live="polite">
           {isCancelled
             ? `Cancelled ${shortDate(new Date(isCancelled.at))}. Nothing will ship, and the ${formatPrice(order.total)} goes back to the ${order.card ? cardLabel(order.card) : 'card you paid with'}.`

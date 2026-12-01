@@ -156,13 +156,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px; /* a full-size tap target */
+  padding: 0 4px;
   font-size: 16px;
-  color: var(--ink);
-  opacity: 0.45;
-  transition: opacity 0.15s ease;
+  color: var(--grey); /* muted but readable: 5.6:1, no opacity fade */
+  transition: color 0.15s ease;
 }
 .cart-line__remove:hover {
-  opacity: 0.85;
+  color: var(--ink);
 }
 .cart-line__remove svg {
   transition: transform 0.25s var(--ease-out);
@@ -800,8 +801,8 @@
     grid-area: remove;
     justify-self: end;
     gap: 5px;
-    font-size: 13px;
-    opacity: 0.5;
+    min-height: 44px;
+    font-size: 14px;
   }
   .cart-line__remove svg {
     width: 13px;

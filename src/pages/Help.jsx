@@ -154,7 +154,8 @@ export default function Help() {
         <h1>Help &amp; FAQ</h1>
         <p>Sizing, delivery, returns and repairs, in one place.</p>
         <nav className="help__toc" aria-label="On this page">
-          {SECTIONS.map((s) => (
+          {/* While searching, list only the topics that match, so no link points at a hidden answer */}
+          {shown.map((s) => (
             <a key={s.id} href={`#${s.id}`}>
               {s.title.split(':')[0]}
             </a>

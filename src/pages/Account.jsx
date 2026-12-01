@@ -70,26 +70,40 @@ function Appearance() {
 
 function ProfileCard({ profile, setProfile }) {
   const [msg, setMsg] = useState(null);
+  const [errors, setErrors] = useState({});
   const field = (key) => ({
     value: profile[key],
+    error: errors[key],
     onChange: (e) => {
       setProfile((p) => ({ ...p, [key]: e.target.value }));
       setMsg(null);
+      if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
     },
   });
   const save = (e) => {
     e.preventDefault();
+    // Name and email go on the receipt, so they can't be saved empty
+    const next = {};
+    if (!profile.firstName?.trim()) next.firstName = 'Enter your first name.';
+    if (!profile.email?.trim()) next.email = 'Enter your email address. Receipts are sent here.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email.trim())) next.email = 'Enter an email like name@example.com.';
+    setErrors(next);
+    if (Object.keys(next).length) {
+      setMsg(null);
+      setTimeout(() => document.getElementById(Object.keys(next)[0])?.focus(), 0);
+      return;
+    }
     saveProfile(profile);
     setMsg({ type: 'ok', text: 'Your details have been saved.' });
   };
   return (
-    <form className="profile-card" onSubmit={save} data-reveal style={delay(100)}>
+    <form className="profile-card" onSubmit={save} noValidate data-reveal style={delay(100)}>
       <div className="profile-grid">
         <Field label="First name" id="firstName" autoComplete="given-name" {...field('firstName')} />
         <Field label="Last name" id="lastName" autoComplete="family-name" {...field('lastName')} />
         <Field label="Email address" id="email" type="email" wide autoComplete="email" {...field('email')} />
         <Field label="Phone number" id="phone" type="tel" autoComplete="tel" {...field('phone')} />
-        <Field label="Date of birth" id="dob" {...field('dob')} />
+        <Field label="Date of birth" id="dob" placeholder="For example, May 14, 1992" autoComplete="bday" {...field('dob')} />
       </div>
       {msg && (
         <p className={`profile-msg profile-msg--${msg.type}`} role="status">
@@ -243,7 +257,7 @@ function Saved() {
             setAdded(bags.map((p) => p.slug));
           }}
         >
-          {allAdded ? 'All in your cart' : 'Add all to cart'}
+          {allAdded ? 'All in your cart' : 'Add all to cart in the colours shown'}
         </button>
         {allAdded && (
           <Link to="/cart" className="saved-all__cart">
@@ -703,14 +717,15 @@ function Cards() {
   const [note, showNote, clearNote] = useSavedNote();
   const [removed, setRemoved] = useState(null); // { item, index, label } for Undo
   const [adding, setAdding] = useState(false);
-  const working = wallet.cards.filter((c) => !isExpired(c.expiry));
+  // A card that always declines (the demo Visa 0002) doesn't count as working
+  const working = wallet.cards.filter((c) => !isExpired(c.expiry) && !c.declines);
   return (
     <>
     <ul className="list-cards" data-reveal style={delay(100)}>
       {wallet.cards.map((c, i) => {
         const expired = isExpired(c.expiry);
         // Keep at least one working card, so checkout always has one to use
-        const canRemove = expired || working.length > 1;
+        const canRemove = expired || c.declines || working.length > 1;
         return (
           <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`} data-item={c.id}>
             <h2 tabIndex={-1}>

@@ -113,7 +113,7 @@ export default function NewsletterModal() {
               aria-describedby={error ? 'nl-error' : undefined}
             />
             {error && (
-              <span id="nl-error" className="nl-error">
+              <span id="nl-error" className="nl-error" role="alert">
                 {error}
               </span>
             )}

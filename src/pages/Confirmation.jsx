@@ -17,7 +17,7 @@ export default function Confirmation() {
         <span className="confirm__badge" aria-hidden="true">
           <Check size={28} width={2.6} />
         </span>
-        {order && <span className="confirm__number">Order #{order.number}</span>}
+        {order && <span className="confirm__number">Order {order.number}</span>}
         <h1>
           Thank you. <i>Your order is confirmed.</i>
         </h1>

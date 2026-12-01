@@ -59,6 +59,8 @@ export default function Checkout() {
   const card = profile.cards.find((c) => c.id === cardId);
   const shipTo = { fullName: addr.name || name, ...addr, phone: profile.phone };
   const retrying = declined && declined.id === card.id; // the declined card is still the one selected
+  // Saved cards that can take over after a decline (never the always-declining demo card)
+  const alternatives = declined ? usable.filter((c) => !c.declines && c.id !== declined.id) : [];
 
   const pickCard = (id) => {
     setCardId(id);
@@ -305,12 +307,17 @@ export default function Checkout() {
             <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
               <p>
                 <strong>Your bank declined {cardLabel(declined)}.</strong> Nothing was charged, and your order is still here.
-                {' '}Pay with another saved card:
+                {alternatives.length > 0 ? (
+                  ' Pay with another saved card:'
+                ) : (
+                  <>
+                    {' '}You have no other saved card. <Link to="/account?tab=cards">Add a card in Payment methods</Link>, then come back here.
+                  </>
+                )}
               </p>
-              {usable.filter((c) => !c.declines && c.id !== declined.id).length > 0 && (
+              {alternatives.length > 0 && (
                 <div className="pay-card__declined-actions">
-                  {usable
-                    .filter((c) => !c.declines && c.id !== declined.id)
+                  {alternatives
                     .slice(0, 2)
                     .map((c, i) => (
                       <button
@@ -380,15 +387,31 @@ export default function Checkout() {
           <small>Total</small>
           <strong>{formatPrice(total)}</strong>
         </span>
-        <button
-          type="button"
-          className={`pay-card__btn${retrying ? ' pay-card__btn--retry' : ''}`}
-          onClick={() => pay()}
-          disabled={unavailable > 0 || submitting}
-        >
-          <LockIcon />
-          {submitting ? 'Processing…' : retrying ? 'Try again' : 'Pay'}
-        </button>
+        {/* After a decline, the thumb-reach button pays with the next working card instead of retrying */}
+        {retrying && alternatives[0] ? (
+          <button
+            type="button"
+            className="pay-card__btn"
+            onClick={() => {
+              pickCard(alternatives[0].id);
+              pay(alternatives[0]);
+            }}
+            disabled={unavailable > 0 || submitting}
+          >
+            <LockIcon />
+            {submitting ? 'Processing…' : `Pay with ${alternatives[0].brand} ·${alternatives[0].last4}`}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className={`pay-card__btn${retrying ? ' pay-card__btn--retry' : ''}`}
+            onClick={() => pay()}
+            disabled={unavailable > 0 || submitting}
+          >
+            <LockIcon />
+            {submitting ? 'Processing…' : retrying ? 'Try again' : 'Pay'}
+          </button>
+        )}
       </div>
     </div>
   );
