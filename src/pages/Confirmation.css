@@ -396,3 +396,44 @@
     border-left: 0;
   }
 }
+
+/* ---------- Order page (reuses the confirmation layout) ---------- */
+.order-page__back {
+  align-self: stretch;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+}
+.order-page .confirm__meta {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.order-page__line {
+  display: block;
+  color: var(--ink-soft);
+}
+.confirm__item a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+.confirm__item a:hover {
+  text-decoration-color: currentColor;
+}
+/* Order page: bags on top, the four details in a row beneath */
+.order-page .confirm__body {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.order-page .confirm__body .confirm__lines {
+  padding-inline: 0;
+}
+.order-page .confirm__meta {
+  padding-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 24px;
+}

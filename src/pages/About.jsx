@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { AwardIcon, PinIcon, ShieldIcon } from '../components/Icons.jsx';
 import { images } from '../data/images.js';
-import { formatPrice, products } from '../data/products.js';
+import { formatPrice, fullName, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './About.css';
 
@@ -129,7 +129,7 @@ export default function About() {
               ) : (
                 <div className="about-icon__img bg-cover" style={{ backgroundImage: `url(${p.cardImage})` }} />
               )}
-              <h3>{p.shortName}</h3>
+              <h3>{fullName(p)}</h3>
               <span className="about-icon__price">{formatPrice(p.price)}</span>
               <span className="about-icon__cta">
                 Shop now <span aria-hidden="true">→</span>

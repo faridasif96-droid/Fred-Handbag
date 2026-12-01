@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckCircleIcon, DocIcon, ShieldIcon } from '../components/Icons.jsx';
 import { images } from '../data/images.js';
-import { formatPrice, products } from '../data/products.js';
+import { formatPrice, fullName, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './Home.css';
 
@@ -92,7 +92,7 @@ export default function Home() {
                 {p.badge && <span className="pick-card__badge">{p.badge}</span>}
               </div>
               <div className="pick-card__body">
-                <h3>{p.shortName}</h3>
+                <h3>{fullName(p)}</h3>
                 <span className="pick-card__price">{formatPrice(p.price)}</span>
               </div>
               <span className="pick-card__cta">

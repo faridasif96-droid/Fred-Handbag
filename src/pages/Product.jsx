@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import Spin360 from '../components/Spin360.jsx';
+import SaveButton from '../components/SaveButton.jsx';
 import { BackArrow, TruckIcon } from '../components/Icons.jsx';
 import { MobileSignoff } from '../components/Footer.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -134,6 +135,7 @@ export default function Product() {
             <div className="product__pricerow">
               <span className="product__price">{formatPrice(product.price)}</span>
               {product.badge && <span className="product__badge">{product.badge}</span>}
+              <SaveButton product={product} className="product__save" />
             </div>
           </div>
 
@@ -213,7 +215,13 @@ export default function Product() {
           <div className="pd-card pd-size" data-reveal style={delay(80)}>
             <h3>Bag size</h3>
             {product.spin ? (
-              <Spin360 key={product.slug} frames={product.spin} alt={product.name} zoom={Math.min(product.cutoutZoom ?? 1.22, 1.06)} />
+              <Spin360
+                key={product.slug}
+                frames={product.spin}
+                alt={fullName(product)}
+                zoom={Math.min(product.cutoutZoom ?? 1.22, 1.06)}
+                note={color !== product.colors[0].name ? `The 360° view shows ${product.colors[0].name}.` : null}
+              />
             ) : (
               <div className="pd-size__img" style={{ '--zoom': product.cutoutZoom ?? 1.22 }}>
                 <img src={product.cutout} alt={`${product.name}, front view`} loading="lazy" />
@@ -282,7 +290,7 @@ export default function Product() {
                 <img src={p.cardImage} alt="" loading="lazy" />
               </div>
               <div className="rec-card__body">
-                <h3>{p.shortName}</h3>
+                <h3>{fullName(p)}</h3>
                 <span>{formatPrice(p.price)}</span>
               </div>
               <span className="rec-card__cta">

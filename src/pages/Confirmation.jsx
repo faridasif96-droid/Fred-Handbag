@@ -1,47 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
 import { formatPrice } from '../data/products.js';
+import OrderTracker, { Check } from '../components/OrderTracker.jsx';
 import { loadLastOrder } from '../utils/orders.js';
 import './Confirmation.css';
-
-/** Adds working days (skips Saturday and Sunday). */
-function addBusinessDays(date, days) {
-  const d = new Date(date);
-  while (days > 0) {
-    d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && d.getDay() !== 6) days -= 1;
-  }
-  return d;
-}
-const shortDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
-const Check = ({ size = 14, width = 3 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={width}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
-
-const STEPS = [
-  { label: 'Order placed', note: 'Today', state: 'done' },
-  { label: 'Preparing', note: 'In progress', state: 'current' },
-  { label: 'Shipped', note: 'Express', state: 'next' },
-  { label: 'Delivered', note: '2–4 days', state: 'next' },
-];
 
 export default function Confirmation() {
   const { state } = useLocation();
   const order = state?.order || loadLastOrder();
-  const placed = new Date(order?.placedAt || Date.now());
-  const eta = `${shortDate(addBusinessDays(placed, 2))} – ${shortDate(addBusinessDays(placed, 4))}`;
   const ship = order?.shipTo;
   const shipLine = ship?.address ? [ship.address, ship.city].filter(Boolean).join(', ') : '';
 
@@ -69,23 +34,7 @@ export default function Confirmation() {
 
       {order?.lines?.length > 0 && (
         <section className="confirm__panel" aria-label="Your order" data-reveal style={{ '--reveal-delay': '120ms' }}>
-          <div className="track">
-            <div className="track__head">
-              <h2>Track your order</h2>
-              <span>
-                Estimated delivery <strong>{eta}</strong>
-              </span>
-            </div>
-            <ol className="track__steps">
-              {STEPS.map((s) => (
-                <li key={s.label} className={`track__step track__step--${s.state}`} aria-current={s.state === 'current' ? 'step' : undefined}>
-                  <span className="track__dot">{s.state === 'done' && <Check />}</span>
-                  <strong>{s.label}</strong>
-                  <small>{s.note}</small>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <OrderTracker order={order} />
 
           <div className="confirm__body">
             <ul className="confirm__lines">
@@ -125,8 +74,8 @@ export default function Confirmation() {
         <Link to="/collection" className="confirm__btn confirm__btn--primary">
           Continue shopping
         </Link>
-        <Link to="/account" className="confirm__btn">
-          View my orders
+        <Link to={order ? `/account/orders/${order.number}` : '/account'} className="confirm__btn">
+          {order ? 'Track this order' : 'View my orders'}
         </Link>
       </div>
     </div>

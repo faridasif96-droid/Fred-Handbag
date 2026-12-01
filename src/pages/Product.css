@@ -996,3 +996,11 @@
     height: 37px;
   }
 }
+
+/* Save heart at the end of the price row */
+.product__pricerow .product__save {
+  margin-left: auto;
+}
+.product__pricerow {
+  align-self: stretch;
+}

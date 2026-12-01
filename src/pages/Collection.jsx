@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartIcon } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { formatPrice, products } from '../data/products.js';
+import { formatPrice, fullName, products } from '../data/products.js';
+import SaveButton from '../components/SaveButton.jsx';
 import { delay } from '../hooks/useReveal.js';
 import './Collection.css';
 
@@ -22,7 +23,7 @@ function AddToCart({ product }) {
   };
 
   return (
-    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={onClick} aria-label={`Add ${product.shortName || product.name} in ${color} to cart`}>
+    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={onClick} aria-label={`Add ${fullName(product)} in ${color} to cart`}>
       <CartIcon aria-hidden="true" />
       <span aria-live="polite">{added === 'max' ? 'Max 10 in cart' : added ? `Added in ${color}` : `Add in ${color}`}</span>
     </button>
@@ -36,15 +37,16 @@ export default function Collection() {
         <h1>The Collection</h1>
         <span className="collection__rule" />
         <p>
-          A seasonal curation of handcrafted excellence, blending timeless Italian silhouettes with contemporary utility.
+          Six bags, each cut from full-grain Tuscan leather and stitched by hand in our Florence studio.
         </p>
       </header>
 
       <div className="collection__grid">
         {products.map((p, i) => {
-          const name = p.shortName || p.name; // cards use the short name, as on the home page
+          const name = fullName(p); // one name per bag, everywhere
           return (
             <article key={p.slug} className="c-card" data-reveal style={delay((i % 3) * 120)}>
+              <SaveButton product={p} className="c-card__save" />
               <Link to={`/product/${p.slug}`} className="c-card__link" aria-label={`${name}, ${formatPrice(p.price)}`}>
                 <div className="c-card__frame">
                   {p.pickImage ? (

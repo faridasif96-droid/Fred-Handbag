@@ -8,6 +8,7 @@ import './Header.css';
 const DESKTOP_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/collection', label: 'Shop' },
+  { to: '/promise', label: 'Our Promise' },
   { to: '/about', label: 'About' },
   { to: '/account', label: 'Account' },
 ];

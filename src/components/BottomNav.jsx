@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import './BottomNav.css';
 
@@ -44,16 +44,15 @@ export default function BottomNav() {
 
   return (
     <nav className="bottom-nav mobile-only" aria-label="Shortcuts">
-      {items.map(({ to, label, Icon, end, match }) => (
-        <NavLink
+      {items.map(({ to, label, Icon, end, match }) => {
+        // Product pages count as Shop, checkout as Cart; screen readers hear which tab is current
+        const on = (end ? pathname === to : pathname.startsWith(to)) || (match && match.some((m) => pathname.startsWith(m)));
+        return (
+        <Link
           key={to}
           to={to}
-          end={end}
-          className={({ isActive }) => {
-            // Product pages count as Shop, checkout as Cart
-            const on = isActive || (match && match.some((m) => pathname.startsWith(m)));
-            return `bottom-nav__item${on ? ' is-active' : ''}`;
-          }}
+          className={`bottom-nav__item${on ? ' is-active' : ''}`}
+          aria-current={on ? 'page' : undefined}
           aria-label={to === '/cart' && count ? `Cart, ${count} item${count === 1 ? '' : 's'}` : undefined}
         >
           <span className="bottom-nav__icon">
@@ -65,8 +64,9 @@ export default function BottomNav() {
             )}
           </span>
           <span className="bottom-nav__label">{label}</span>
-        </NavLink>
-      ))}
+        </Link>
+        );
+      })}
     </nav>
   );
 }

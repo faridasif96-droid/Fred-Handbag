@@ -1,0 +1,107 @@
+.notfound {
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 72px 24px 88px;
+  background: var(--cream);
+}
+.notfound__head {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.notfound__head h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 52px;
+  color: var(--ink);
+}
+.notfound__head h1 i {
+  font-weight: 400;
+}
+.notfound__head p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 27px;
+  color: var(--ink-soft);
+}
+.notfound__actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.notfound__home {
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notfound__picks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.notfound__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink);
+}
+.notfound__img {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  transition: transform 0.6s var(--ease-out);
+}
+.notfound__card:hover .notfound__img {
+  transform: translateY(-3px);
+}
+.notfound__name {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 19px;
+}
+.notfound__price {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .notfound {
+    padding: 40px 24px 56px;
+    gap: 32px;
+  }
+  .notfound__head h1 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+  .notfound__head p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .notfound__picks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .notfound__name {
+    font-size: 14px;
+  }
+  .notfound__price {
+    font-size: 13px;
+  }
+}

@@ -219,3 +219,25 @@
   align-items: center;
   gap: 6px;
 }
+
+/* Same social links on desktop as on phones */
+.copyright-footer__social,
+.brand-footer__social {
+  display: flex;
+  gap: 4px;
+}
+.copyright-footer__social a,
+.brand-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.copyright-footer__social a:hover,
+.brand-footer__social a:hover {
+  opacity: 1;
+  background: #ffffff14;
+}

@@ -5,7 +5,7 @@ import { BackArrow } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
 import { goBack } from '../utils/navigation.js';
-import { loadProfile, saveOrder } from '../utils/orders.js';
+import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
 import './Checkout.css';
 
 // Review and pay: the member's saved address and card are used, so there is nothing to type.
@@ -47,17 +47,31 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const paying = useRef(false); // set at once on Pay, so a fast second click can't place a second order
 
+  const usable = profile.cards.filter((c) => !isExpired(c.expiry));
+  const [addrId, setAddrId] = useState(profile.addresses[0].id);
+  const [cardId, setCardId] = useState(usable[0]?.id);
+  const [changing, setChanging] = useState(null); // 'address' | 'card' | null
+  const [declined, setDeclined] = useState(null); // the card the bank turned down
+  const errorRef = useRef(null);
+
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
-  const addr = profile.address;
-  const card = profile.card;
+  const addr = profile.addresses.find((a) => a.id === addrId);
+  const card = profile.cards.find((c) => c.id === cardId);
   const shipTo = { fullName: name, ...addr, phone: profile.phone };
+
+  const pickCard = (id) => {
+    setCardId(id);
+    setDeclined(null);
+    setChanging(null);
+  };
 
   const pay = () => {
     if (!lines.length || unavailable || paying.current) return;
     paying.current = true;
     setSubmitting(true);
+    setDeclined(null);
     const order = {
-      number: `FD-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`,
+      number: newOrderNumber(),
       lines: lines.map((l) => ({
         id: l.id,
         name: fullName(l.product),
@@ -71,10 +85,19 @@ export default function Checkout() {
       shipping,
       total,
       shipTo,
+      card: { brand: card.brand, last4: card.last4 },
       email: profile.email,
     };
     // Stand-in for the payment provider's round trip
     setTimeout(() => {
+      if (card.declines) {
+        // The bank said no: nothing is charged and the order stays as it is
+        paying.current = false;
+        setSubmitting(false);
+        setDeclined(card);
+        setTimeout(() => errorRef.current?.focus(), 0);
+        return;
+      }
       const saved = saveOrder(order);
       clear();
       navigate('/confirmation', { state: { order: saved } });
@@ -127,17 +150,48 @@ export default function Checkout() {
               <PinIcon />
             </span>
             <div className="saved__body">
-              <h2 id="ship-title">Shipping to</h2>
-              <address>
-                {name}
-                <br />
-                {addr.address}
-                {addr.address2 ? `, ${addr.address2}` : ''}
-                <br />
-                {addr.city}, {addr.region} {addr.postcode}
-                <br />
-                {addr.country}
-              </address>
+              <div className="saved__title">
+                <h2 id="ship-title">Shipping to</h2>
+                <button
+                  type="button"
+                  className="saved__change"
+                  aria-expanded={changing === 'address'}
+                  onClick={() => setChanging(changing === 'address' ? null : 'address')}
+                >
+                  {changing === 'address' ? 'Done' : 'Change'}
+                </button>
+              </div>
+              {changing === 'address' ? (
+                <fieldset className="saved__options">
+                  <legend className="visually-hidden">Choose a saved address</legend>
+                  {profile.addresses.map((a) => (
+                    <label key={a.id} className={`saved__option${a.id === addrId ? ' is-active' : ''}`}>
+                      <input
+                        type="radio"
+                        name="address"
+                        checked={a.id === addrId}
+                        onChange={() => {
+                          setAddrId(a.id);
+                          setChanging(null);
+                        }}
+                      />
+                      <span>
+                        <strong>{a.label}</strong>
+                        {addressLines(a).join(', ')}
+                      </span>
+                    </label>
+                  ))}
+                </fieldset>
+              ) : (
+                <address>
+                  {name}
+                  {addressLines(addr).map((ln) => (
+                    <span key={ln} className="saved__line">
+                      {ln}
+                    </span>
+                  ))}
+                </address>
+              )}
               <p className="saved__note">Express courier, usually 2–4 business days. Gift-wrapped in our signature box and dust bag.</p>
             </div>
           </section>
@@ -147,11 +201,39 @@ export default function Checkout() {
               <CardIcon />
             </span>
             <div className="saved__body">
-              <h2 id="pay-title">Paying with</h2>
-              <p>
-                {card.brand} ending in {card.last4}
-                <span className="saved__muted">Expires {card.expiry}</span>
-              </p>
+              <div className="saved__title">
+                <h2 id="pay-title">Paying with</h2>
+                <button
+                  type="button"
+                  className="saved__change"
+                  aria-expanded={changing === 'card'}
+                  onClick={() => setChanging(changing === 'card' ? null : 'card')}
+                >
+                  {changing === 'card' ? 'Done' : 'Change'}
+                </button>
+              </div>
+              {changing === 'card' ? (
+                <fieldset className="saved__options">
+                  <legend className="visually-hidden">Choose a saved card</legend>
+                  {profile.cards.map((c) => {
+                    const expired = isExpired(c.expiry);
+                    return (
+                      <label key={c.id} className={`saved__option${c.id === cardId ? ' is-active' : ''}${expired ? ' is-disabled' : ''}`}>
+                        <input type="radio" name="card" checked={c.id === cardId} disabled={expired} onChange={() => pickCard(c.id)} />
+                        <span>
+                          <strong>{cardLabel(c)}</strong>
+                          {expired ? `Expired ${c.expiry}. Update it in your account to use it.` : `Expires ${c.expiry}`}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : (
+                <p>
+                  {cardLabel(card)}
+                  <span className="saved__muted">Expires {card.expiry}</span>
+                </p>
+              )}
             </div>
           </section>
 
@@ -212,6 +294,26 @@ export default function Checkout() {
               <Link to="/cart">Update your cart</Link> to continue.
             </p>
           )}
+          {declined && (
+            <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
+              <p>
+                <strong>Your bank declined {cardLabel(declined)}.</strong> Nothing was charged, and your order is still here.
+              </p>
+              <div className="pay-card__declined-actions">
+                {usable
+                  .filter((c) => !c.declines)
+                  .slice(0, 2)
+                  .map((c) => (
+                    <button key={c.id} type="button" onClick={() => pickCard(c.id)}>
+                      Use {cardLabel(c)}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          )}
+          <p className="pay-card__charge">
+            Tapping Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
+          </p>
           <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting}>
             <LockIcon />
             {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
@@ -220,6 +322,18 @@ export default function Checkout() {
             Secure encrypted payment · {POLICY.returns} · <Link to="/promise">Our promise</Link>
           </p>
         </aside>
+      </div>
+
+      {/* Phone: total and Pay stay in reach above the tab bar */}
+      <div className="pay-sticky mobile-only">
+        <span>
+          <small>Total</small>
+          <strong>{formatPrice(total)}</strong>
+        </span>
+        <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting}>
+          <LockIcon />
+          {submitting ? 'Processing…' : 'Pay'}
+        </button>
       </div>
     </div>
   );

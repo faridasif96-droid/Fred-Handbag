@@ -68,7 +68,7 @@ function CartRecs({ recs, title, add, className = '' }) {
           <li key={p.slug} className="cart-rec">
             <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={p.name} />
             <div className="cart-rec__meta">
-              <Link to={`/product/${p.slug}`}>{p.shortName || p.name}</Link>
+              <Link to={`/product/${p.slug}`}>{fullName(p)}</Link>
               <span>{formatPrice(p.price)}</span>
             </div>
             <button className="cart-rec__add" onClick={() => add(p.slug, p.colors[0].name)}>
@@ -133,7 +133,7 @@ export default function Cart() {
               <BagIcon />
             </span>
             <h2 id="cart-empty-title">Your cart is empty</h2>
-            <p>Looks like you haven’t added a bag yet. Explore the collection to find your next everyday piece.</p>
+            <p>Looks like you haven’t added a bag yet. Explore the collection: six bags, each cut and stitched by hand in Florence.</p>
             <div className="cart-empty__actions">
               <Link to="/collection" className="pill pill--orange">
                 Browse the collection

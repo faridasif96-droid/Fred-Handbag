@@ -7,7 +7,7 @@ const PX_PER_FRAME = 40; // how far you drag to turn to the next angle
  * A drag-to-rotate "360°" view built from photos taken around the bag.
  * Drag (mouse or finger), use the arrow buttons, or the arrow keys to turn it.
  */
-export default function Spin360({ frames, alt, zoom = 1 }) {
+export default function Spin360({ frames, alt, zoom = 1, note }) {
   const [index, setIndex] = useState(0);
   const [hinted, setHinted] = useState(false); // hide the hint once the user has turned the bag
   const drag = useRef(null);
@@ -92,6 +92,7 @@ export default function Spin360({ frames, alt, zoom = 1 }) {
           </svg>
         </button>
       </div>
+      {note && <p className="spin360__note">{note}</p>}
     </div>
   );
 }

@@ -1,9 +1,13 @@
-// Orders and the signed-in member's profile, kept in this browser (front-end demo: no server).
-import { formatPrice } from '../data/products.js';
+// The signed-in member's orders, profile, saved bags and repair requests, kept in this browser
+// (front-end demo: no server).
+import { useSyncExternalStore } from 'react';
+import { colorThumb, formatPrice, fullName, getProduct } from '../data/products.js';
 
 const LAST_KEY = 'fred-last-order'; // this tab: lets a refreshed confirmation page still show the order
 const ORDERS_KEY = 'fred-orders'; // every order placed in this browser, newest first
 const PROFILE_KEY = 'fred-profile';
+const SAVED_KEY = 'fred-saved';
+const REPAIRS_KEY = 'fred-repairs';
 
 const read = (store, key, fallback) => {
   try {
@@ -16,35 +20,11 @@ const write = (store, key, value) => {
   try {
     store.setItem(key, JSON.stringify(value));
   } catch {
-    /* storage unavailable: the order still reaches the confirmation through router state */
+    /* storage unavailable: the page still works for this visit */
   }
 };
 
-/** Saves a placed order as the tab's last order and adds it to the member's order history. */
-export function saveOrder(order) {
-  const saved = { placedAt: Date.now(), ...order };
-  write(sessionStorage, LAST_KEY, saved);
-  write(localStorage, ORDERS_KEY, [saved, ...read(localStorage, ORDERS_KEY, [])].slice(0, 20));
-  return saved;
-}
-
-export const loadLastOrder = () => read(sessionStorage, LAST_KEY, null);
-
-/** Orders placed in this browser, shaped like the rows of the Account orders table. */
-export function loadOrderRows() {
-  return read(localStorage, ORDERS_KEY, []).map((o) => {
-    const first = o.lines?.[0];
-    const more = (o.lines?.length || 1) - 1;
-    return {
-      id: `#${o.number}`,
-      name: first ? `${first.name} - ${first.color}${more > 0 ? ` + ${more} more` : ''}` : 'Order',
-      thumb: first?.thumb,
-      slug: first?.id?.split('__')[0],
-      total: formatPrice(o.total),
-      status: 'Processing',
-    };
-  });
-}
+/* ---------- Profile ---------- */
 
 export const DEFAULT_PROFILE = {
   firstName: 'Alexandra',
@@ -52,10 +32,126 @@ export const DEFAULT_PROFILE = {
   email: 'alexandra.mendes@example.com',
   phone: '+1 (555) 012-3456',
   dob: 'May 14, 1992',
-  // Saved on the account, so checkout needs no typing (demo data)
-  address: { address: '18 Wooster Street', address2: 'Apt 4B', city: 'New York', region: 'NY', postcode: '10013', country: 'United States' },
-  card: { brand: 'Visa', last4: '4242', expiry: '12/30' },
+  // Saved on the account, so checkout needs no typing (demo data). The first of each is the default.
+  addresses: [
+    { id: 'home', label: 'Home', address: '18 Wooster Street', address2: 'Apt 4B', city: 'New York', region: 'NY', postcode: '10013', country: 'United States' },
+    { id: 'work', label: 'Work', address: '120 Fifth Avenue', address2: 'Floor 9', city: 'New York', region: 'NY', postcode: '10011', country: 'United States' },
+  ],
+  cards: [
+    { id: 'visa-4242', brand: 'Visa', last4: '4242', expiry: '12/30' },
+    { id: 'amex-0005', brand: 'American Express', last4: '0005', expiry: '03/29' },
+    // Demo: this card is declined at Pay, to show what happens when a bank says no
+    { id: 'visa-0002', brand: 'Visa', last4: '0002', expiry: '11/28', declines: true },
+    { id: 'mc-4444', brand: 'Mastercard', last4: '4444', expiry: '09/25' },
+  ],
 };
 
 export const loadProfile = () => ({ ...DEFAULT_PROFILE, ...read(localStorage, PROFILE_KEY, {}) });
-export const saveProfile = (profile) => write(localStorage, PROFILE_KEY, profile);
+export const saveProfile = ({ addresses, cards, ...editable }) => write(localStorage, PROFILE_KEY, editable);
+
+/** "09/25" → true once that month has ended. */
+export function isExpired(expiry) {
+  const [mm, yy] = expiry.split('/').map(Number);
+  const now = new Date();
+  const cy = now.getFullYear() % 100;
+  return yy < cy || (yy === cy && mm < now.getMonth() + 1);
+}
+
+export const cardLabel = (c) => `${c.brand} ending in ${c.last4}`;
+export const addressLines = (a) => [
+  [a.address, a.address2].filter(Boolean).join(', '),
+  `${a.city}${a.region ? `, ${a.region}` : ''} ${a.postcode}`.trim(),
+  a.country,
+];
+
+/* ---------- Orders ---------- */
+
+/** Unique, readable order number: year + a base-36 time stamp (no collisions from random digits). */
+export const newOrderNumber = () => `FD-${new Date().getFullYear()}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+
+const line = (slug, color, qty = 1) => {
+  const p = getProduct(slug);
+  return { id: `${slug}__${color}`, name: fullName(p), color, qty, price: p.price * qty, thumb: colorThumb(p, color).src };
+};
+
+const DAY = 86400000;
+/** Sample history so the account isn't empty on a first visit. */
+const SAMPLE_ORDERS = [
+  {
+    number: 'FD-2026-8841',
+    placedAt: Date.now() - 3 * DAY,
+    status: 'Shipped',
+    lines: [line('monaco-hobo', 'Tan')],
+  },
+  {
+    number: 'FD-2026-9182',
+    placedAt: Date.now() - 64 * DAY,
+    status: 'Delivered',
+    lines: [line('artisan-carryall', 'Espresso')],
+  },
+].map((o) => {
+  const subtotal = o.lines.reduce((n, l) => n + l.price, 0);
+  return {
+    ...o,
+    subtotal,
+    shipping: 0,
+    total: subtotal,
+    shipTo: { fullName: 'Alexandra Mendes', ...DEFAULT_PROFILE.addresses[0] },
+    card: DEFAULT_PROFILE.cards[0],
+    email: DEFAULT_PROFILE.email,
+    sample: true,
+  };
+});
+
+/** Saves a placed order as the tab's last order and adds it to the member's order history. */
+export function saveOrder(order) {
+  const saved = { placedAt: Date.now(), status: 'Preparing', ...order };
+  write(sessionStorage, LAST_KEY, saved);
+  write(localStorage, ORDERS_KEY, [saved, ...read(localStorage, ORDERS_KEY, [])].slice(0, 20));
+  return saved;
+}
+
+export const loadLastOrder = () => read(sessionStorage, LAST_KEY, null);
+
+/** Orders placed in this browser (newest first), then the sample history. */
+export const loadOrders = () => [...read(localStorage, ORDERS_KEY, []).map((o) => ({ status: 'Preparing', ...o })), ...SAMPLE_ORDERS];
+
+export const findOrder = (number) => loadOrders().find((o) => o.number === number);
+
+export const orderTotal = (o) => formatPrice(o.total);
+export const orderDate = (o) => new Date(o.placedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+/* ---------- Small shared stores (saved bags, repair requests) ---------- */
+
+function makeStore(key) {
+  const listeners = new Set();
+  let cache = read(localStorage, key, []);
+  const set = (next) => {
+    cache = next;
+    write(localStorage, key, next);
+    listeners.forEach((l) => l());
+  };
+  const subscribe = (l) => {
+    listeners.add(l);
+    return () => listeners.delete(l);
+  };
+  return { get: () => cache, set, subscribe };
+}
+
+const savedStore = makeStore(SAVED_KEY);
+/** Bags the member has saved (by slug), plus a toggle. */
+export function useSaved() {
+  const saved = useSyncExternalStore(savedStore.subscribe, savedStore.get);
+  const toggle = (slug) => savedStore.set(saved.includes(slug) ? saved.filter((s) => s !== slug) : [slug, ...saved]);
+  return [saved, toggle];
+}
+
+const repairStore = makeStore(REPAIRS_KEY);
+/** Repair requests: [{ id (order line id), at }]. */
+export function useRepairs() {
+  const repairs = useSyncExternalStore(repairStore.subscribe, repairStore.get);
+  const request = (id) => {
+    if (!repairs.some((r) => r.id === id)) repairStore.set([{ id, at: Date.now() }, ...repairs]);
+  };
+  return [repairs, request];
+}

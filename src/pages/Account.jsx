@@ -1,38 +1,32 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { images } from '../data/images.js';
+import { Link, useSearchParams } from 'react-router-dom';
 import { delay } from '../hooks/useReveal.js';
 import { useTheme } from '../utils/theme.js';
-import { POLICY } from '../data/products.js';
-import { loadOrderRows, loadProfile, saveProfile } from '../utils/orders.js';
+import { colorThumb, formatPrice, fullName, getProduct, POLICY } from '../data/products.js';
+import {
+  addressLines,
+  cardLabel,
+  isExpired,
+  loadOrders,
+  loadProfile,
+  orderDate,
+  orderTotal,
+  saveProfile,
+  useRepairs,
+  useSaved,
+} from '../utils/orders.js';
 import './Account.css';
 
-const NAV = ['My Profile', 'My Orders', 'Saved Items', 'Payment Methods', 'Addresses', 'Settings'];
-
-const ORDERS = [
-  {
-    id: '#FD-2026-9182',
-    name: 'Artisan Carryall - Espresso',
-    thumb: images.orderThumbs.carryall,
-    slug: 'artisan-carryall',
-    total: '$1,250',
-    status: 'Delivered',
-  },
-  {
-    id: '#FD-2026-8841',
-    name: 'Monaco Hobo - Tan',
-    thumb: images.orderThumbs.hobo,
-    slug: 'monaco-hobo',
-    total: '$980',
-    status: 'Processing',
-  },
+// The account is the member's atelier: orders first, then the bags they own and their care.
+const TABS = [
+  { id: 'orders', label: 'My Orders' },
+  { id: 'care', label: 'Care & Repairs' },
+  { id: 'saved', label: 'Saved Items' },
+  { id: 'addresses', label: 'Addresses' },
+  { id: 'cards', label: 'Payment Methods' },
+  { id: 'profile', label: 'Profile' },
+  { id: 'settings', label: 'Settings' },
 ];
-
-const PLACEHOLDER = {
-  'Saved Items': 'Pieces you save while browsing will be kept here.',
-  'Payment Methods': 'Saved cards will appear here once you check out.',
-  Addresses: 'Your shipping and billing addresses will appear here.',
-};
 
 const APPEARANCE = [
   { id: 'light', label: 'Light', note: 'Warm cream pages' },
@@ -64,18 +58,47 @@ function Appearance() {
           </label>
         ))}
       </div>
-      <p className="appearance__more">Email preferences and privacy settings will appear here.</p>
     </section>
   );
 }
 
-export default function Account() {
-  const [active, setActive] = useState('My Profile');
-  const [profile, setProfile] = useState(loadProfile);
-  const [orders] = useState(() => [...loadOrderRows(), ...ORDERS]); // orders placed here, then the sample history
+function PasswordCard() {
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
   const [msg, setMsg] = useState(null);
+  const set = (key) => (e) => {
+    setPw((p) => ({ ...p, [key]: e.target.value }));
+    setMsg(null);
+  };
+  const save = (e) => {
+    e.preventDefault();
+    if (pw.next.length < 8) return setMsg({ type: 'error', text: 'New password must be at least 8 characters.' });
+    if (pw.next !== pw.confirm) return setMsg({ type: 'error', text: 'New passwords do not match.' });
+    if (!pw.current) return setMsg({ type: 'error', text: 'Enter your current password to change it.' });
+    setPw({ current: '', next: '', confirm: '' });
+    setMsg({ type: 'ok', text: 'Your password has been changed.' });
+  };
+  return (
+    <form className="profile-card" onSubmit={save} data-reveal style={delay(160)}>
+      <h2>Password</h2>
+      <div className="profile-grid">
+        <Field label="Current password" id="pw-current" type="password" wide autoComplete="current-password" value={pw.current} onChange={set('current')} />
+        <Field label="New password" id="pw-new" type="password" placeholder="At least 8 characters" autoComplete="new-password" value={pw.next} onChange={set('next')} />
+        <Field label="Confirm new password" id="pw-confirm" type="password" autoComplete="new-password" value={pw.confirm} onChange={set('confirm')} />
+      </div>
+      {msg && (
+        <p className={`profile-msg profile-msg--${msg.type}`} role="status">
+          {msg.text}
+        </p>
+      )}
+      <button type="submit" className="profile-save">
+        Change password
+      </button>
+    </form>
+  );
+}
 
+function ProfileCard({ profile, setProfile }) {
+  const [msg, setMsg] = useState(null);
   const field = (key) => ({
     value: profile[key],
     onChange: (e) => {
@@ -83,21 +106,215 @@ export default function Account() {
       setMsg(null);
     },
   });
-
   const save = (e) => {
     e.preventDefault();
-    if (pw.next || pw.confirm) {
-      if (pw.next.length < 8) return setMsg({ type: 'error', text: 'New password must be at least 8 characters.' });
-      if (pw.next !== pw.confirm) return setMsg({ type: 'error', text: 'New passwords do not match.' });
-      if (!pw.current) return setMsg({ type: 'error', text: 'Enter your current password to change it.' });
-    }
-    setPw({ current: '', next: '', confirm: '' });
     saveProfile(profile);
-    setMsg({ type: 'ok', text: 'Your changes have been saved.' });
+    setMsg({ type: 'ok', text: 'Your details have been saved.' });
   };
+  return (
+    <form className="profile-card" onSubmit={save} data-reveal style={delay(100)}>
+      <div className="profile-grid">
+        <Field label="First name" id="firstName" autoComplete="given-name" {...field('firstName')} />
+        <Field label="Last name" id="lastName" autoComplete="family-name" {...field('lastName')} />
+        <Field label="Email address" id="email" type="email" wide autoComplete="email" {...field('email')} />
+        <Field label="Phone number" id="phone" type="tel" autoComplete="tel" {...field('phone')} />
+        <Field label="Date of birth" id="dob" {...field('dob')} />
+      </div>
+      {msg && (
+        <p className={`profile-msg profile-msg--${msg.type}`} role="status">
+          {msg.text}
+        </p>
+      )}
+      <button type="submit" className="profile-save">
+        Save changes
+      </button>
+    </form>
+  );
+}
 
+function Orders({ orders }) {
+  return (
+    <section className="orders" data-reveal style={delay(100)} aria-label="Your orders">
+      <div className="orders__table" role="table" aria-label="Your orders">
+        <div className="orders__row orders__row--head" role="row">
+          <span role="columnheader">Order</span>
+          <span role="columnheader">Product</span>
+          <span role="columnheader">Total</span>
+          <span role="columnheader" className="orders__status-col">
+            Status
+          </span>
+          <span role="columnheader" className="visually-hidden">
+            Track
+          </span>
+        </div>
+        {orders.map((o) => {
+          const first = o.lines[0];
+          const more = o.lines.length - 1;
+          return (
+            <div className="orders__row" role="row" key={o.number}>
+              <span role="cell" className="orders__id">
+                {o.number}
+                <small>{orderDate(o)}</small>
+              </span>
+              <span role="cell" className="orders__product">
+                <span className="orders__thumb bg-cover" style={{ backgroundImage: `url(${first.thumb})` }} />
+                <span>
+                  {first.name} · {first.color}
+                  {more > 0 && <small> + {more} more</small>}
+                </span>
+              </span>
+              <span role="cell" className="orders__total">
+                {orderTotal(o)}
+              </span>
+              <span role="cell" className="orders__status-col">
+                <span className={`status status--${o.status.toLowerCase()}`}>{o.status}</span>
+              </span>
+              <span role="cell">
+                <Link to={`/account/orders/${o.number}`} className="orders__link" aria-label={`Track order ${o.number}`}>
+                  Track order
+                </Link>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** The bags the member owns (delivered orders), each with its care routine and a repair request. */
+function Care({ orders, email }) {
+  const [repairs, request] = useRepairs();
+  const owned = orders.filter((o) => o.status === 'Delivered').flatMap((o) => o.lines.map((l) => ({ ...l, order: o })));
+  return (
+    <div className="atelier" data-reveal style={delay(100)}>
+      <p className="atelier__intro">
+        {POLICY.repairs}, and a {POLICY.warranty.charAt(0).toLowerCase() + POLICY.warranty.slice(1)}. Request a repair here and we’ll send
+        a prepaid label; the bag comes back to our Florence studio and home again. <Link to="/promise">How repairs work</Link>
+      </p>
+      {owned.length === 0 ? (
+        <div className="profile-card profile-card--empty">
+          <p>Your bags will appear here once they’re delivered, with care notes for each.</p>
+        </div>
+      ) : (
+        <ul className="bag-cards">
+          {owned.map((l) => {
+            const product = getProduct(l.id.split('__')[0]);
+            const req = repairs.find((r) => r.id === `${l.order.number}:${l.id}`);
+            return (
+              <li key={`${l.order.number}:${l.id}`} className="bag-card">
+                <img className="bag-card__img" src={l.thumb} alt="" />
+                <div className="bag-card__body">
+                  <h2>
+                    {l.name} <span>· {l.color}</span>
+                  </h2>
+                  <p className="bag-card__meta">Delivered with order {l.order.number}</p>
+                  {product?.details?.care && (
+                    <p className="bag-card__care">
+                      <strong>Care:</strong> {product.details.care}
+                    </p>
+                  )}
+                  {req ? (
+                    <p className="bag-card__requested" role="status">
+                      Repair requested. We’ll email a prepaid label to {email} within one business day.
+                    </p>
+                  ) : (
+                    <button type="button" className="bag-card__btn" onClick={() => request(`${l.order.number}:${l.id}`)}>
+                      Request a repair
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Saved() {
+  const [saved, toggle] = useSaved();
+  const bags = saved.map(getProduct).filter(Boolean);
+  if (!bags.length) {
+    return (
+      <div className="profile-card profile-card--empty" data-reveal>
+        <p>
+          Tap the heart on any bag to keep it here. <Link to="/collection">Browse the collection</Link>
+        </p>
+      </div>
+    );
+  }
+  return (
+    <ul className="saved-grid" data-reveal style={delay(100)}>
+      {bags.map((p) => (
+        <li key={p.slug} className="saved-card">
+          <Link to={`/product/${p.slug}`} className="saved-card__img">
+            <img src={colorThumb(p, p.colors[0].name).src} alt="" />
+          </Link>
+          <div className="saved-card__body">
+            <Link to={`/product/${p.slug}`} className="saved-card__name">
+              {fullName(p)}
+            </Link>
+            <span>{formatPrice(p.price)}</span>
+          </div>
+          <button type="button" className="saved-card__remove" onClick={() => toggle(p.slug)} aria-label={`Remove ${fullName(p)} from saved items`}>
+            Remove
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Addresses({ profile }) {
+  return (
+    <ul className="list-cards" data-reveal style={delay(100)}>
+      {profile.addresses.map((a, i) => (
+        <li key={a.id} className="list-card">
+          <h2>
+            {a.label} {i === 0 && <span className="list-card__tag">Default</span>}
+          </h2>
+          <p>
+            {profile.firstName} {profile.lastName}
+            {addressLines(a).map((ln) => (
+              <span key={ln}>{ln}</span>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Cards({ profile }) {
+  return (
+    <ul className="list-cards" data-reveal style={delay(100)}>
+      {profile.cards.map((c, i) => {
+        const expired = isExpired(c.expiry);
+        return (
+          <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`}>
+            <h2>
+              {cardLabel(c)} {i === 0 && <span className="list-card__tag">Default</span>}
+            </h2>
+            <p>{expired ? `Expired ${c.expiry}. Checkout won’t offer it until it’s updated.` : `Expires ${c.expiry}`}</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export default function Account() {
+  const [params, setParams] = useSearchParams();
+  const active = TABS.find((t) => t.id === params.get('tab'))?.id || 'orders';
+  const [profile, setProfile] = useState(loadProfile);
+  const [orders] = useState(loadOrders);
+  const [saved] = useSaved();
+
+  const open = (id) => setParams(id === 'orders' ? {} : { tab: id }, { replace: true });
   const initials = `${profile.firstName[0] || ''}${profile.lastName[0] || ''}`.toUpperCase() || '—';
-  const showOrders = active === 'My Profile' || active === 'My Orders';
+  const tab = TABS.find((t) => t.id === active);
 
   return (
     <div className="account">
@@ -111,138 +328,32 @@ export default function Account() {
         </div>
 
         <nav className="account__nav" aria-label="Account">
-          {NAV.map((n) => (
-            <button
-              key={n}
-              className={n === active ? 'is-active' : ''}
-              onClick={() => {
-                setActive(n);
-                setMsg(null);
-              }}
-              aria-current={n === active ? 'page' : undefined}
-            >
-              {n}
+          {TABS.map((t) => (
+            <button key={t.id} className={t.id === active ? 'is-active' : ''} onClick={() => open(t.id)} aria-current={t.id === active ? 'page' : undefined}>
+              {t.label}
+              {t.id === 'saved' && saved.length > 0 && <span className="account__count">{saved.length}</span>}
             </button>
           ))}
         </nav>
-
-        <div className="account__care">
-          <h3>Care &amp; repairs</h3>
-          <p>
-            {POLICY.repairs}, and a {POLICY.warranty.charAt(0).toLowerCase() + POLICY.warranty.slice(1)}.
-          </p>
-          <Link to="/promise">How repairs work →</Link>
-        </div>
       </aside>
 
       <div className="account__main">
         <header className="account__head" key={active}>
-          <h1>{active}</h1>
+          <h1>{tab.label}</h1>
           <span />
         </header>
 
-        {active === 'My Profile' ? (
-          <form className="profile-card" onSubmit={save} data-reveal style={delay(100)}>
-            <div className="profile-grid">
-              <Field label="First Name" id="firstName" {...field('firstName')} />
-              <Field label="Last Name" id="lastName" {...field('lastName')} />
-              <Field label="Email Address" id="email" type="email" wide {...field('email')} />
-              <Field label="Phone Number" id="phone" type="tel" {...field('phone')} />
-              <Field label="Date of Birth" id="dob" {...field('dob')} />
-            </div>
-            <hr />
-            <h2>Change Password</h2>
-            <div className="profile-grid">
-              <Field
-                label="Current Password"
-                id="pw-current"
-                type="password"
-                wide
-                placeholder="••••••••••••"
-                autoComplete="current-password"
-                value={pw.current}
-                onChange={(e) => setPw((p) => ({ ...p, current: e.target.value }))}
-              />
-              <Field
-                label="New Password"
-                id="pw-new"
-                type="password"
-                placeholder="At least 8 characters"
-                autoComplete="new-password"
-                value={pw.next}
-                onChange={(e) => setPw((p) => ({ ...p, next: e.target.value }))}
-              />
-              <Field
-                label="Confirm Password"
-                id="pw-confirm"
-                type="password"
-                placeholder="Must match new password"
-                autoComplete="new-password"
-                value={pw.confirm}
-                onChange={(e) => setPw((p) => ({ ...p, confirm: e.target.value }))}
-              />
-            </div>
-            {msg && (
-              <p className={`profile-msg profile-msg--${msg.type}`} role="status">
-                {msg.text}
-              </p>
-            )}
-            <button type="submit" className="profile-save">
-              Save Changes
-            </button>
-          </form>
-        ) : active === 'Settings' ? (
-          <Appearance />
-        ) : active === 'My Orders' ? null : (
-          <div className="profile-card profile-card--empty" data-reveal>
-            <p>{PLACEHOLDER[active]}</p>
-          </div>
-        )}
-
-        {showOrders && (
-        <section className="orders" data-reveal style={delay(150)}>
-          <header>
-            <h2>{active === 'My Orders' ? 'All Orders' : 'Recent Orders'}</h2>
-            {active !== 'My Orders' && (
-              <button type="button" onClick={() => setActive('My Orders')}>
-                View All Orders →
-              </button>
-            )}
-          </header>
-          <div className="orders__table" role="table" aria-label="Recent orders">
-            <div className="orders__row orders__row--head" role="row">
-              <span role="columnheader">Order #</span>
-              <span role="columnheader">Product</span>
-              <span role="columnheader">Total</span>
-              <span role="columnheader" className="orders__status-col">
-                Status
-              </span>
-              <span role="columnheader" aria-hidden="true" />
-            </div>
-            {orders.map((o) => (
-              <div className="orders__row" role="row" key={o.id}>
-                <span role="cell" className="orders__id">
-                  {o.id}
-                </span>
-                <span role="cell" className="orders__product">
-                  <span className="orders__thumb bg-cover" style={{ backgroundImage: `url(${o.thumb})` }} />
-                  {o.name}
-                </span>
-                <span role="cell" className="orders__total">
-                  {o.total}
-                </span>
-                <span role="cell" className="orders__status-col">
-                  <span className={`status status--${o.status.toLowerCase()}`}>{o.status}</span>
-                </span>
-                <span role="cell">
-                  <Link to={`/product/${o.slug}`} className="orders__link">
-                    View Details
-                  </Link>
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+        {active === 'orders' && <Orders orders={orders} />}
+        {active === 'care' && <Care orders={orders} email={profile.email} />}
+        {active === 'saved' && <Saved />}
+        {active === 'addresses' && <Addresses profile={profile} />}
+        {active === 'cards' && <Cards profile={profile} />}
+        {active === 'profile' && <ProfileCard profile={profile} setProfile={setProfile} />}
+        {active === 'settings' && (
+          <>
+            <Appearance />
+            <PasswordCard />
+          </>
         )}
       </div>
     </div>

@@ -216,3 +216,14 @@
   background-position: 50% 50%, 46% 50%;
   background-repeat: no-repeat;
 }
+
+/* Save heart over the photo (outside the card link, so it's its own button) */
+.c-card {
+  position: relative;
+}
+.c-card__save {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  z-index: 2;
+}

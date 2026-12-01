@@ -399,3 +399,153 @@
   line-height: 20px;
   color: var(--grey-cool);
 }
+
+/* ---------- Change a saved address or card (no typing) ---------- */
+.saved__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.saved__change {
+  min-height: 32px;
+  padding: 0 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.saved__line {
+  display: block;
+}
+.saved__options {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.saved__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.saved__option:hover {
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.saved__option.is-active {
+  box-shadow: inset 0 0 0 2px var(--accent-text);
+}
+.saved__option.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.saved__option input {
+  margin-top: 3px;
+  accent-color: var(--orange);
+}
+.saved__option strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* ---------- What Pay does, and when the bank says no ---------- */
+.pay-card__charge {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+}
+.pay-card__charge strong {
+  color: var(--ink);
+}
+.pay-card__declined {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+.pay-card__declined:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+.pay-card__declined p {
+  margin: 0;
+}
+.pay-card__declined strong {
+  color: var(--danger);
+}
+.pay-card__declined-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pay-card__declined-actions button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ---------- Phone: sticky total and Pay above the tab bar ---------- */
+.pay-sticky {
+  display: none;
+}
+@media (max-width: 768px) {
+  .checkout:has(.pay-sticky) {
+    padding-bottom: 96px;
+  }
+  .pay-sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 -1px 0 var(--border);
+  }
+  .pay-sticky span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .pay-sticky small {
+    font-size: 12px;
+    color: var(--grey-cool);
+  }
+  .pay-sticky strong {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .pay-sticky .pay-card__btn {
+    flex: 1;
+    height: 48px;
+    font-size: 16px;
+  }
+}
