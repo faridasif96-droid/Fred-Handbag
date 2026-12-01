@@ -42,3 +42,18 @@
     text-align: left;
   }
 }
+/* Phone: one short line */
+.demo-notice__short {
+  display: none;
+}
+@media (max-width: 768px) {
+  .demo-notice {
+    padding-block: 2px;
+  }
+  .demo-notice__long {
+    display: none;
+  }
+  .demo-notice__short {
+    display: inline;
+  }
+}

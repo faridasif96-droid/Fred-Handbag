@@ -123,7 +123,7 @@ export default function Order() {
               <span>{shippingLabel(order.shipping || 0)}</span>
             </div>
             <div className="confirm__total">
-              <small>Total paid</small>
+              <small>{isCancelled ? 'Refunded' : 'Total paid'}</small>
               <strong>{formatPrice(order.total)}</strong>
             </div>
           </div>
@@ -188,11 +188,11 @@ export default function Order() {
             confirmReturn ? (
               <div className="order-return__confirm">
                 <p>Return {bagCount === 1 ? 'this bag' : `these ${bagCount} bags`} for a full refund? It needs to be unused and in its dust bag.</p>
-                <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => startReturn(order.number)}>
-                  Yes, start the return
-                </button>
-                <button type="button" className="confirm__btn" onClick={() => setConfirmReturn(false)}>
+                <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => setConfirmReturn(false)}>
                   Keep it
+                </button>
+                <button type="button" className="confirm__btn" onClick={() => startReturn(order.number)}>
+                  Yes, start the return
                 </button>
               </div>
             ) : (
@@ -227,11 +227,11 @@ export default function Order() {
           {confirmCancel ? (
             <div className="order-return__confirm">
               <p>Cancel this order? Nothing will ship, and the full {formatPrice(order.total)} goes back to your card.</p>
-              <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => cancelOrder(order.number)}>
-                Yes, cancel the order
-              </button>
-              <button type="button" className="confirm__btn" onClick={() => setConfirmCancel(false)}>
+              <button type="button" className="confirm__btn confirm__btn--primary" onClick={() => setConfirmCancel(false)}>
                 Keep the order
+              </button>
+              <button type="button" className="confirm__btn" onClick={() => cancelOrder(order.number)}>
+                Yes, cancel the order
               </button>
             </div>
           ) : (

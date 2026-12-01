@@ -55,7 +55,7 @@ export default function About() {
       {/* ---------- Our Craft ---------- */}
       <section className="about-craft">
         <ChapterBlock side="right" data-reveal="right">
-          Our <i>Craft</i>
+          Our Craft
         </ChapterBlock>
         <div className="about-craft__body">
           <div
@@ -69,7 +69,7 @@ export default function About() {
             <h3 className="about-craft__headline" data-reveal>
               How a Fred bag
               <br />
-              <i>is made.</i>
+              is made.
             </h3>
             <ol className="about-pillars about-steps">
               {CRAFT.map(({ title, text }, i) => (
@@ -103,7 +103,7 @@ export default function About() {
       <section className="about-icons">
         <div className="about-icons__head">
           <ChapterBlock data-reveal="left">
-            Meet <i>the bags</i>
+            Meet the bags
           </ChapterBlock>
           <Link to="/collection" className="about-icons__more" data-reveal="fade">
             See the collection <span aria-hidden="true">→</span>

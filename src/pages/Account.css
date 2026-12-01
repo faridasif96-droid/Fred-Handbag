@@ -941,3 +941,7 @@
     bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
   }
 }
+/* Order numbers never break mid-ID */
+.orders__id {
+  white-space: nowrap;
+}

@@ -24,8 +24,9 @@ export default function DemoNotice() {
   return (
     <aside className="demo-notice" aria-label="Demo site">
       <p>
-        <strong>Demo site.</strong> FRED HANDBAG is a design demo: browse and check out freely. No real orders, payments or deliveries
-        happen.
+        <strong>Demo site.</strong>
+        <span className="demo-notice__long"> FRED HANDBAG is a design demo: browse and check out freely. No real orders, payments or deliveries happen.</span>
+        <span className="demo-notice__short"> No real orders or payments.</span>
       </p>
       <button type="button" onClick={close} aria-label="Close demo notice">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">

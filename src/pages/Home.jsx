@@ -91,7 +91,7 @@ export default function Home() {
         </div>
         <div className="studio__text" data-reveal style={delay(120)}>
           <h2 id="studio-title">
-            One studio on Via de’ Tornabuoni. <i>Every stitch by hand.</i>
+            One studio on Via de’ Tornabuoni. Every stitch by hand.
           </h2>
           <p>
             Each Fred bag is cut from a single full-grain hide, stitched and edge-finished by hand in our Florence studio, then checked

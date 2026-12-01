@@ -57,6 +57,17 @@ export default function Header() {
         <Logo size="sm" className="mobile-only" />
       </Link>
 
+      {/* Checkout keeps the page focused: just help and the way back */}
+      {pathname === '/checkout' ? (
+        <nav className="site-nav desktop-only" aria-label="Checkout">
+          <NavLink to="/help" className="site-nav__link">
+            Help
+          </NavLink>
+          <NavLink to="/cart" className="site-nav__link">
+            Back to cart
+          </NavLink>
+        </nav>
+      ) : (
       <nav className="site-nav desktop-only" aria-label="Main">
         {DESKTOP_LINKS.map((l) => (
           <NavLink key={l.to} to={l.to} end={l.end} className="site-nav__link">
@@ -74,7 +85,12 @@ export default function Header() {
           {badge}
         </NavLink>
       </nav>
+      )}
 
+      {/* Phone: Help is one tap from the top bar (the tab bar has Home, Shop, Cart, Account) */}
+      <NavLink to="/help" className="site-header__help mobile-only">
+        Help
+      </NavLink>
     </header>
   );
 }

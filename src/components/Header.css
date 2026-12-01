@@ -139,3 +139,20 @@
 .site-nav__saved {
   margin-right: -12px;
 }
+/* Phone: Help link at the right of the top bar */
+.site-header__help {
+  display: none;
+}
+@media (max-width: 768px) {
+  .site-header__help {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px #fbf6f066;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fbf6f0;
+  }
+}

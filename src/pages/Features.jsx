@@ -86,7 +86,7 @@ export default function Features() {
 
       <section className="promise-close" aria-labelledby="promise-close-title">
         <h2 id="promise-close-title" data-reveal>
-          Find the bag you’ll keep for <i>years</i>
+          Find the bag you’ll keep for years
         </h2>
         <div className="promise-close__actions" data-reveal style={{ '--reveal-delay': '120ms' }}>
           <Link to="/collection" className="pill pill--orange">

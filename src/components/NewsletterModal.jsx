@@ -5,7 +5,7 @@ import './NewsletterModal.css';
 
 const SEEN_KEY = 'fred-newsletter-seen';
 const MIN_DELAY_MS = 8000; // never in the first seconds of a visit
-const SCROLL_SHARE = 0.45; // ...then once the visitor has scrolled this far down the homepage
+const SCROLL_SHARE = 0.85; // ...then once the visitor has scrolled past the bags, near the end of the homepage
 
 function alreadySeen() {
   try {
@@ -87,7 +87,7 @@ export default function NewsletterModal() {
   if (!open) return null;
 
   return (
-    <aside className="nl-card" role="dialog" aria-labelledby="nl-title">
+    <aside className="nl-card" aria-labelledby="nl-title">
         <button className="nl-close" onClick={close} aria-label="Close newsletter popup">
           <CloseIcon width="18" height="18" />
         </button>

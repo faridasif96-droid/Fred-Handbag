@@ -327,9 +327,15 @@ export default function Product() {
           <strong>{formatPrice(product.price)}</strong>
           <small>{color}</small>
         </span>
-        <button type="button" className="btn btn--rust add-bar__btn" onClick={addToCart} tabIndex={showBar ? 0 : -1}>
-          {added ? `Added in ${added}` : 'Add to cart'}
-        </button>
+        {added ? (
+          <Link to="/cart" className="btn btn--rust add-bar__btn" tabIndex={showBar ? 0 : -1}>
+            Added · View cart
+          </Link>
+        ) : (
+          <button type="button" className="btn btn--rust add-bar__btn" onClick={addToCart} tabIndex={showBar ? 0 : -1}>
+            Add to cart
+          </button>
+        )}
       </div>
     </div>
   );

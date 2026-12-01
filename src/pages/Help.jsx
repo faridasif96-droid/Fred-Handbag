@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { fullName, POLICY, products } from '../data/products.js';
 import './Help.css';
@@ -100,8 +100,21 @@ const SECTIONS = [
   },
 ];
 
+// Words people might type for each answer, so the filter finds it
+const KEYWORDS = {
+  sizing: 'size sizing dimensions measurements fit laptop strap drop handle cm inches width height depth',
+  shipping: 'shipping delivery courier express track tracking country countries duties customs tax gift wrap box',
+  returns: 'return returns refund exchange money back 30 days label',
+  repairs: 'warranty repair repairs stitch broken clasp zip strap hardware fix guarantee',
+  care: 'care clean cleaning leather condition patina water sun storage dust bag',
+  payment: 'payment pay card visa mastercard amex american express declined charged billing address',
+};
+
 export default function Help() {
   const { hash } = useLocation();
+  const [q, setQ] = useState('');
+  const query = q.trim().toLowerCase();
+  const shown = SECTIONS.filter((s) => !query || `${s.title} ${KEYWORDS[s.id] || ''}`.toLowerCase().includes(query));
   // Links like /help#repairs open that answer and bring it into view
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
@@ -123,9 +136,18 @@ export default function Help() {
           ))}
         </nav>
       </header>
+      <div className="help__search">
+        <label htmlFor="help-q">Search help</label>
+        <input id="help-q" type="search" placeholder="Try “returns”, “laptop” or “declined”" value={q} onChange={(e) => setQ(e.target.value)} />
+        {query && (
+          <p role="status">
+            {shown.length ? `${shown.length} ${shown.length === 1 ? 'answer' : 'answers'} for “${q.trim()}”` : `Nothing for “${q.trim()}”. Try another word, or browse the topics above.`}
+          </p>
+        )}
+      </div>
       <div className="help__list">
-        {SECTIONS.map((s, i) => (
-          <details key={s.id} id={s.id} className="help__item" open={i === 0} data-reveal>
+        {shown.map((s, i) => (
+          <details key={s.id} id={s.id} className="help__item" open={query ? true : i === 0} data-reveal>
             <summary>{s.title}</summary>
             <div className="help__body">{s.body}</div>
           </details>

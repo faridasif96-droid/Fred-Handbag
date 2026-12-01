@@ -270,11 +270,13 @@ const ADDRESS_FIELDS = [
   ['country', 'Country', 'country-name'],
 ];
 
-const REQUIRED = { address: 'street address', city: 'city', postcode: 'ZIP / postcode', country: 'country' };
+const REQUIRED = { address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode', country: 'country' };
+/** Countries whose addresses need a state or province */
+const NEEDS_REGION = { 'United States': 'state', Canada: 'province', Australia: 'state or territory' };
 
 function AddressEditor({ address, onSave, onCancel, isNew }) {
   const [draft, setDraft] = useState(address);
-  const missing = Object.keys(REQUIRED).filter((k) => !String(draft[k] || '').trim());
+  const missing = Object.keys(REQUIRED).filter((k) => (k !== 'region' || NEEDS_REGION[draft.country]) && !String(draft[k] || '').trim());
   const [tried, setTried] = useState(false);
   const save = (e) => {
     e.preventDefault();
@@ -285,7 +287,7 @@ function AddressEditor({ address, onSave, onCancel, isNew }) {
     }
     onSave(draft);
   };
-  const named = missing.map((k) => REQUIRED[k]);
+  const named = missing.map((k) => (k === 'region' ? NEEDS_REGION[draft.country] : REQUIRED[k]));
   return (
     <form className="list-card__form" onSubmit={save} noValidate>
       <div className="profile-grid">
@@ -323,7 +325,7 @@ function AddressEditor({ address, onSave, onCancel, isNew }) {
               autoComplete={ac}
               autoFocus={!isNew && i === 0}
               value={draft[key] || ''}
-              error={tried && missing.includes(key) ? `Add the ${REQUIRED[key]}.` : null}
+              error={tried && missing.includes(key) ? `Add the ${key === 'region' ? NEEDS_REGION[draft.country] : REQUIRED[key]}.` : null}
               onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
             />
           ),
@@ -351,7 +353,8 @@ function useSavedNote() {
   const [note, setNote] = useState(null); // { id, text }
   const show = (id, text) => {
     setNote({ id, text });
-    setTimeout(() => document.querySelector(`[data-item="${id}"] .list-card__link`)?.focus(), 30);
+    // Focus the card's heading (always present), so the status note is read next
+    setTimeout(() => document.querySelector(`[data-item="${id}"] h2`)?.focus(), 60);
   };
   return [note, show, () => setNote(null)];
 }
@@ -397,7 +400,7 @@ function Addresses({ profile }) {
     <ul className="list-cards" data-reveal style={delay(100)}>
       {wallet.addresses.map((a, i) => (
         <li key={a.id} className="list-card" data-item={a.id}>
-          <h2>
+          <h2 tabIndex={-1}>
             {a.label} {i === 0 && <span className="list-card__tag">Default</span>}
           </h2>
           {editing === a.id ? (
@@ -435,6 +438,7 @@ function Addresses({ profile }) {
                       clearNote();
                       setRemoved({ item: a, index: i, label: `the ${a.label} address` });
                       act.removeAddress(a.id);
+                      setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
                     }}
                     aria-label={`Remove ${a.label} address`}
                   >
@@ -480,7 +484,7 @@ function Addresses({ profile }) {
       onUndo={() => {
         act.restoreAddress(removed.item, removed.index);
         setRemoved(null);
-        setTimeout(() => document.querySelector(`[data-item="${removed.item.id}"] .list-card__link`)?.focus(), 30);
+        setTimeout(() => document.querySelector(`[data-item="${removed.item.id}"] h2`)?.focus(), 60);
       }}
     />
     </>
@@ -564,7 +568,11 @@ function CardAdder({ onAdd, onCancel }) {
     e.preventDefault();
     const next = {};
     const brand = cardBrand(digitsOnly);
-    if (digitsOnly.length < 13 || !luhnOk(digitsOnly) || !brand) next.num = 'Check the card number: we accept Visa, Mastercard and American Express.';
+    // Each brand has its own length: Visa 13, 16 or 19 digits, Mastercard 16, Amex 15
+    const LENGTHS = { Visa: [13, 16, 19], Mastercard: [16], 'American Express': [15] };
+    if (!brand) next.num = 'We accept Visa, Mastercard and American Express. Check the first digits.';
+    else if (!LENGTHS[brand].includes(digitsOnly.length)) next.num = `A ${brand} number has ${LENGTHS[brand].join(' or ')} digits; this one has ${digitsOnly.length}.`;
+    else if (!luhnOk(digitsOnly)) next.num = 'This card number isn’t valid. Check the digits and try again.';
     const d = expiryDigits(exp);
     if (d.length < 4 || Number(d.slice(0, 2)) < 1 || Number(d.slice(0, 2)) > 12) next.exp = 'Enter the expiry date as MM/YY.';
     else if (isExpired(formatExpiryInput(d))) next.exp = 'That date has passed. Check the date on the card.';
@@ -637,7 +645,7 @@ function Cards() {
         const canRemove = expired || working.length > 1;
         return (
           <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`} data-item={c.id}>
-            <h2>
+            <h2 tabIndex={-1}>
               {cardLabel(c)} {i === 0 && !expired && <span className="list-card__tag">Default</span>}
             </h2>
             {editing === c.id ? (
@@ -673,6 +681,7 @@ function Cards() {
                         clearNote();
                         setRemoved({ item: c, index: i, label: cardLabel(c) });
                         act.removeCard(c.id);
+                        setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
                       }}
                       aria-label={`Remove ${cardLabel(c)}`}
                     >
@@ -716,7 +725,7 @@ function Cards() {
       onUndo={() => {
         act.restoreCard(removed.item, removed.index);
         setRemoved(null);
-        setTimeout(() => document.querySelector(`[data-item="${removed.item.id}"] .list-card__link`)?.focus(), 30);
+        setTimeout(() => document.querySelector(`[data-item="${removed.item.id}"] h2`)?.focus(), 60);
       }}
     />
     </>

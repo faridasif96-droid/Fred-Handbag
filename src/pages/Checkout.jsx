@@ -66,7 +66,8 @@ export default function Checkout() {
     setChanging(null);
   };
 
-  const pay = () => {
+  /** Pay with the selected card, or with `using` when the shopper picks another card after a decline. */
+  const pay = (using = card) => {
     if (!lines.length || unavailable || paying.current) return;
     paying.current = true;
     setSubmitting(true);
@@ -86,19 +87,17 @@ export default function Checkout() {
       shipping,
       total,
       shipTo,
-      card: { brand: card.brand, last4: card.last4 },
+      card: { brand: using.brand, last4: using.last4 },
       email: profile.email,
     };
     // Stand-in for the payment provider's round trip
     setTimeout(() => {
-      if (card.declines) {
-        // The bank said no: nothing is charged and the order stays as it is
+      if (using.declines) {
+        // The bank said no: nothing is charged, the order stays as it is, and the card stays selected.
+        // The shopper chooses the next card themselves (one tap pays with it).
         paying.current = false;
         setSubmitting(false);
-        setDeclined(card);
-        // Switch straight to a card that works, so Pay is ready to try again
-        const fallback = usable.find((c) => !c.declines && c.id !== card.id);
-        if (fallback) setCardId(fallback.id);
+        setDeclined(using);
         // Announce the message, and keep both it and the Pay button on screen
         setTimeout(() => {
           errorRef.current?.focus({ preventScroll: true });
@@ -320,12 +319,12 @@ export default function Checkout() {
             <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
               <p>
                 <strong>Your bank declined {cardLabel(declined)}.</strong> Nothing was charged, and your order is still here.
-                {card.id !== declined.id && <> We’ve switched to your {cardLabel(card)}. Pay again to use it.</>}
+                {' '}Pay with another saved card:
               </p>
-              {usable.filter((c) => !c.declines && c.id !== card.id).length > 0 && (
+              {usable.filter((c) => !c.declines && c.id !== declined.id).length > 0 && (
                 <div className="pay-card__declined-actions">
                   {usable
-                    .filter((c) => !c.declines && c.id !== card.id)
+                    .filter((c) => !c.declines && c.id !== declined.id)
                     .slice(0, 2)
                     .map((c) => (
                       <button
@@ -333,10 +332,10 @@ export default function Checkout() {
                         type="button"
                         onClick={() => {
                           pickCard(c.id);
-                          setTimeout(() => payRef.current?.focus(), 0);
+                          pay(c);
                         }}
                       >
-                        Use {cardLabel(c)} instead
+                        Pay {formatPrice(total)} with {cardLabel(c)}
                       </button>
                     ))}
                 </div>
@@ -350,7 +349,7 @@ export default function Checkout() {
             Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
             <span className="pay-card__demo">Demo site: no card is really charged.</span>
           </p>
-          <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting} ref={payRef}>
+          <button type="button" className="pay-card__btn" onClick={() => pay()} disabled={unavailable > 0 || submitting} ref={payRef}>
             <LockIcon />
             {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
           </button>
@@ -366,7 +365,7 @@ export default function Checkout() {
           <small>Total</small>
           <strong>{formatPrice(total)}</strong>
         </span>
-        <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting}>
+        <button type="button" className="pay-card__btn" onClick={() => pay()} disabled={unavailable > 0 || submitting}>
           <LockIcon />
           {submitting ? 'Processing…' : 'Pay'}
         </button>
