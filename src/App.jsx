@@ -12,6 +12,7 @@ import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import Confirmation from './pages/Confirmation.jsx';
 import Order from './pages/Order.jsx';
+import Help from './pages/Help.jsx';
 import Account from './pages/Account.jsx';
 import Features from './pages/Features.jsx';
 import About from './pages/About.jsx';
@@ -29,6 +30,7 @@ const TITLES = {
   '/account': 'My Account — FRED HANDBAG',
   '/promise': 'Our Promise — FRED HANDBAG',
   '/about': 'The Art of the Handbag — FRED HANDBAG',
+  '/help': 'Help & FAQ — FRED HANDBAG',
 };
 
 function RouteEffects() {
@@ -86,6 +88,7 @@ export default function App() {
             <Route path="/promise" element={<Features />} />
             <Route path="/features" element={<Navigate to="/promise" replace />} />
             <Route path="/about" element={<About />} />
+            <Route path="/help" element={<Help />} />
             <Route path="/mobile" element={<OpenMobileView />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

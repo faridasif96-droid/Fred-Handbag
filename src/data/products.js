@@ -15,7 +15,7 @@ export const products = [
     slug: 'artisan-carryall',
     // Page personality: colour mood, tagline and story band on the product page
     personality: {
-      persona: 'The Heritage Traveller',
+      persona: 'The Heritage Traveler',
       tagline: 'Made to travel. Made to last.',
       story: 'Cut from a single full-grain hide and stitched by hand in Florence, it’s built for long journeys — and only grows richer with every one.',
       tint: '#F4EADF',
@@ -81,7 +81,7 @@ export const products = [
     cardImage: img('variant-soho-tote-black.png'),
     mobileCardImage: img('46M5A6YCNXE3XTXTFW2YXCAY33.png'),
     description:
-      'A masterpiece in functional elegance. Handcrafted from premium pebble-grain black Italian leather, the Soho Tote features a structured silhouette with reinforced handles and exquisite brushed gold hardware.',
+      'Cut from pebble-grain Italian leather and stitched by hand in our Florence studio, the Soho Tote holds its structured shape through long days. Reinforced handles take the weight of a full day; the hardware is brushed gold.',
     colors: [
       { name: 'Black', hex: '#141414', image: img('variant-soho-tote-black.png') },
       { name: 'Espresso', hex: '#4A2C1D', image: img('variant-soho-tote-espresso.png') },
@@ -129,7 +129,7 @@ export const products = [
     // Whole-clutch shot for the homepage's tall cards (the card photo is a close-up)
     pickImage: img('riviera-clutch-wide-studio.png'),
     description:
-      'The ultimate evening companion. Wrapped in luminous cream silk-satin, the Riviera Clutch is detailed with a sleek polished silver clasp. A timeless piece for sophisticated occasions.',
+      'Silk-satin stretched over a leather frame by hand in our Florence studio, the Riviera Clutch catches evening light and closes with a polished clasp. Small enough to hold, with a detachable chain for when you need your hands.',
     colors: [
       { name: 'Cream', hex: '#F5E6DA', image: img('variant-riviera-clutch-cream.png') },
       { name: 'Blush', hex: '#E9B7B7', image: img('variant-riviera-clutch-blush.png') },
@@ -218,7 +218,7 @@ export const products = [
     image: img('1F7B6VGESPX7JDFGKNR31ZW4FC.png'),
     cardImage: img('1F7B6VGESPX7JDFGKNR31ZW4FC.png'),
     description:
-      'Effortlessly chic and perfectly proportioned. The Paris Crossbody is crafted from smooth full-grain tan leather with a delicate gold chain strap, making it the ideal companion from morning meetings to evening soirées.',
+      'Smooth full-grain tan leather, cut and stitched by hand in our Florence studio, on a fine gold chain. The Paris Crossbody holds a phone, keys and cards, and sits close to the body from morning to evening.',
     colors: [
       { name: 'Tan', hex: '#C4622D' },
       { name: 'Black', hex: '#141414', image: img('variant-paris-crossbody-black.png') },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
@@ -37,6 +37,8 @@ export default function Product() {
 
   const [color, setColor] = useState(product?.colors[0].name);
   const [qty, setQty] = useState(1);
+  const addRef = useRef(null);
+  const [showBar, setShowBar] = useState(false); // phone: Add to Cart stays in reach after scrolling past it
   const [added, setAdded] = useState(false); // false, or the colour that was added
   const [capped, setCapped] = useState(false); // hit the 10-per-bag limit
 
@@ -53,6 +55,21 @@ export default function Product() {
       document.title = 'FRED HANDBAG';
     };
   }, [product]);
+
+  // Phone: show a slim Add to Cart bar once the main button has scrolled above the screen
+  useEffect(() => {
+    const check = () => {
+      const r = addRef.current?.getBoundingClientRect();
+      setShowBar(window.innerWidth <= 768 && !!r && r.bottom < 0);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [slug]);
 
   // Warm the cache for the other colour photos so switching swatches is instant.
   useEffect(() => {
@@ -168,7 +185,7 @@ export default function Product() {
               <span className="product__label mobile-only">Quantity</span>
               <div className="product__buyrow">
                 <QuantityControl value={qty} onChange={setQty} className="product__qty" />
-                <button className="btn btn--lg btn--rust product__add" onClick={addToCart}>
+                <button className="btn btn--lg btn--rust product__add" onClick={addToCart} ref={addRef}>
                   Add to Cart
                 </button>
               </div>
@@ -264,6 +281,9 @@ export default function Product() {
               <Link to="/promise" className="pd-delivery__more">
                 Our promise: returns, warranty and repairs
               </Link>
+              <Link to="/help#sizing" className="pd-delivery__more">
+                Sizing and delivery questions
+              </Link>
             </div>
           </div>
         </div>
@@ -301,6 +321,16 @@ export default function Product() {
         </div>
       </section>
       <MobileSignoff />
+
+      <div className={`add-bar mobile-only${showBar ? ' is-shown' : ''}`} aria-hidden={!showBar}>
+        <span>
+          <strong>{formatPrice(product.price)}</strong>
+          <small>{color}</small>
+        </span>
+        <button type="button" className="btn btn--rust add-bar__btn" onClick={addToCart} tabIndex={showBar ? 0 : -1}>
+          {added ? `Added in ${added}` : 'Add to Cart'}
+        </button>
+      </div>
     </div>
   );
 }

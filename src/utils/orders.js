@@ -8,6 +8,7 @@ const ORDERS_KEY = 'fred-orders'; // every order placed in this browser, newest 
 const PROFILE_KEY = 'fred-profile';
 const SAVED_KEY = 'fred-saved';
 const REPAIRS_KEY = 'fred-repairs';
+const WALLET_KEY = 'fred-wallet'; // saved addresses and cards (editable in Account)
 
 const read = (store, key, fallback) => {
   try {
@@ -46,7 +47,7 @@ export const DEFAULT_PROFILE = {
   ],
 };
 
-export const loadProfile = () => ({ ...DEFAULT_PROFILE, ...read(localStorage, PROFILE_KEY, {}) });
+export const loadProfile = () => ({ ...DEFAULT_PROFILE, ...read(localStorage, PROFILE_KEY, {}), ...walletStore.get() });
 export const saveProfile = ({ addresses, cards, ...editable }) => write(localStorage, PROFILE_KEY, editable);
 
 /** "09/25" → true once that month has ended. */
@@ -123,9 +124,9 @@ export const orderDate = (o) => new Date(o.placedAt).toLocaleDateString('en-US',
 
 /* ---------- Small shared stores (saved bags, repair requests) ---------- */
 
-function makeStore(key) {
+function makeStore(key, fallback = []) {
   const listeners = new Set();
-  let cache = read(localStorage, key, []);
+  let cache = read(localStorage, key, fallback);
   const set = (next) => {
     cache = next;
     write(localStorage, key, next);
@@ -154,4 +155,26 @@ export function useRepairs() {
     if (!repairs.some((r) => r.id === id)) repairStore.set([{ id, at: Date.now() }, ...repairs]);
   };
   return [repairs, request];
+}
+
+/* ---------- Saved addresses and cards (the first of each is the default) ---------- */
+
+const walletStore = makeStore(WALLET_KEY, { addresses: DEFAULT_PROFILE.addresses, cards: DEFAULT_PROFILE.cards });
+
+const toFront = (list, id) => [...list.filter((x) => x.id === id), ...list.filter((x) => x.id !== id)];
+
+export function useWallet() {
+  const wallet = useSyncExternalStore(walletStore.subscribe, walletStore.get);
+  const set = (patch) => walletStore.set({ ...wallet, ...patch });
+  return [
+    wallet,
+    {
+      makeDefaultCard: (id) => set({ cards: toFront(wallet.cards, id) }),
+      removeCard: (id) => set({ cards: wallet.cards.filter((c) => c.id !== id) }),
+      updateExpiry: (id, expiry) => set({ cards: wallet.cards.map((c) => (c.id === id ? { ...c, expiry } : c)) }),
+      makeDefaultAddress: (id) => set({ addresses: toFront(wallet.addresses, id) }),
+      removeAddress: (id) => set({ addresses: wallet.addresses.filter((a) => a.id !== id) }),
+      updateAddress: (id, fields) => set({ addresses: wallet.addresses.map((a) => (a.id === id ? { ...a, ...fields } : a)) }),
+    },
+  ];
 }

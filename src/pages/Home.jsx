@@ -1,30 +1,11 @@
 import { Link } from 'react-router-dom';
-import { CheckCircleIcon, DocIcon, ShieldIcon } from '../components/Icons.jsx';
-import { images } from '../data/images.js';
-import { formatPrice, fullName, products } from '../data/products.js';
+import { images, img } from '../data/images.js';
+import { formatPrice, fullName, POLICY, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './Home.css';
 
-const PILLARS = [
-  {
-    icon: ShieldIcon,
-    title: 'Premium Leather',
-    text: 'Full-grain leather selected for character, durability, and a soft, refined hand-feel.',
-    tone: 'espresso',
-  },
-  {
-    icon: CheckCircleIcon,
-    title: 'Quality Guarantee',
-    text: 'Every piece is inspected for craftsmanship and finish before it leaves our studio.',
-    tone: 'orange',
-  },
-  {
-    icon: DocIcon,
-    title: 'Warranty Details',
-    text: 'Two years of cover on materials and hardware, and free stitch repairs for as long as you own the bag.',
-    tone: 'chestnut',
-  },
-];
+// Short facts for the phone chips; the desktop band tells the same story at length
+const STUDIO_FACTS = ['Tuscan leather', 'Stitched in Florence', 'Repairs for life'];
 
 // The three bags shown in Paper's homepage design, in that order
 const FEATURED_SLUGS = ['riviera-clutch', 'paris-crossbody', 'soho-tote'];
@@ -66,7 +47,7 @@ export default function Home() {
       {/* ---------- Featured bags (same three as the Paper design) ---------- */}
       <section className="featured" aria-labelledby="featured-title">
         <header className="featured__head" data-reveal>
-          <h2 id="featured-title">Handpicked for you</h2>
+          <h2 id="featured-title">From the studio</h2>
           <div className="featured__actions">
             <Link to="/collection" className="featured__all">
               View all <span aria-hidden="true">→</span>
@@ -81,7 +62,7 @@ export default function Home() {
               className="pick-card"
               data-reveal
               style={delay(i * 110)}
-              aria-label={`${p.name}, ${formatPrice(p.price)}`}
+              aria-label={`${fullName(p)}, ${formatPrice(p.price)}`}
             >
               <div className={`pick-card__img${p.pickImage ? ' pick-card__img--wide' : ''}`}>
                 {p.pickImage ? (
@@ -103,25 +84,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-pillars desktop-only" aria-label="Why Fred">
-        {PILLARS.map(({ icon: Icon, title, text, tone }, i) => (
-          <div key={title} data-reveal style={delay(i * 110)}>
-          <Link to="/promise" className={`home-pillar home-pillar--${tone}`}>
-            <span className="home-pillar__icon">
-              <Icon />
-            </span>
-            <h2>{title}</h2>
-            <p>{text}</p>
+      {/* ---------- The studio: one place, one pair of hands per bag ---------- */}
+      <section className="studio desktop-only" aria-labelledby="studio-title">
+        <div className="studio__photo" data-reveal="left">
+          <img src={img('feature-soho-tote-2.png')} alt="An artisan hand-stitching black leather in the Florence studio" loading="lazy" />
+        </div>
+        <div className="studio__text" data-reveal style={delay(120)}>
+          <h2 id="studio-title">
+            One studio on Via de’ Tornabuoni. <i>Every stitch by hand.</i>
+          </h2>
+          <p>
+            Each Fred bag is cut from a single full-grain hide, stitched and edge-finished by hand in our Florence studio, then checked
+            before it is wrapped. If a stitch ever loosens, we mend it, free, for as long as you own the bag.
+          </p>
+          <ul className="studio__facts">
+            <li>{POLICY.leather}</li>
+            <li>{POLICY.repairs}</li>
+            <li>{POLICY.warranty}</li>
+          </ul>
+          <Link to="/promise" className="studio__link">
+            Read our promise <span aria-hidden="true">→</span>
           </Link>
-          </div>
-        ))}
+        </div>
       </section>
 
       {/* ---------- Mobile extras ---------- */}
       <section className="m-chips mobile-only" aria-label="Why Fred">
-        {PILLARS.map((p, i) => (
-          <Link key={p.title} to="/promise" className="m-chip" data-reveal="zoom" style={delay(i * 90)}>
-            {p.title}
+        {STUDIO_FACTS.map((f, i) => (
+          <Link key={f} to="/promise" className="m-chip" data-reveal="zoom" style={delay(i * 90)}>
+            {f}
           </Link>
         ))}
       </section>

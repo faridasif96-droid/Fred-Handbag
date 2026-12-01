@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { delay } from '../hooks/useReveal.js';
+import { useCart } from '../context/CartContext.jsx';
 import { useTheme } from '../utils/theme.js';
 import { colorThumb, formatPrice, fullName, getProduct, POLICY } from '../data/products.js';
 import {
@@ -14,6 +15,7 @@ import {
   saveProfile,
   useRepairs,
   useSaved,
+  useWallet,
 } from '../utils/orders.js';
 import './Account.css';
 
@@ -170,8 +172,12 @@ function Orders({ orders }) {
                 <span className={`status status--${o.status.toLowerCase()}`}>{o.status}</span>
               </span>
               <span role="cell">
-                <Link to={`/account/orders/${o.number}`} className="orders__link" aria-label={`Track order ${o.number}`}>
-                  Track order
+                <Link
+                  to={`/account/orders/${o.number}`}
+                  className="orders__link"
+                  aria-label={`${o.status === 'Delivered' ? 'View' : 'Track'} order ${o.number}`}
+                >
+                  {o.status === 'Delivered' ? 'View order' : 'Track order'}
                 </Link>
               </span>
             </div>
@@ -235,6 +241,8 @@ function Care({ orders, email }) {
 
 function Saved() {
   const [saved, toggle] = useSaved();
+  const { add } = useCart();
+  const [added, setAdded] = useState([]);
   const bags = saved.map(getProduct).filter(Boolean);
   if (!bags.length) {
     return (
@@ -258,46 +266,228 @@ function Saved() {
             </Link>
             <span>{formatPrice(p.price)}</span>
           </div>
-          <button type="button" className="saved-card__remove" onClick={() => toggle(p.slug)} aria-label={`Remove ${fullName(p)} from saved items`}>
-            Remove
-          </button>
+          <div className="saved-card__actions">
+            <button
+              type="button"
+              className="saved-card__add"
+              onClick={() => {
+                add(p.slug, p.colors[0].name);
+                setAdded((a) => [...a, p.slug]);
+              }}
+              aria-label={`Add ${fullName(p)} in ${p.colors[0].name} to cart`}
+            >
+              {added.includes(p.slug) ? `Added in ${p.colors[0].name}` : `Add to cart · ${p.colors[0].name}`}
+            </button>
+            <button type="button" className="saved-card__remove" onClick={() => toggle(p.slug)} aria-label={`Remove ${fullName(p)} from saved items`}>
+              Remove
+            </button>
+          </div>
         </li>
       ))}
     </ul>
+  );
+}
+
+const ADDRESS_FIELDS = [
+  ['address', 'Street address', 'address-line1'],
+  ['address2', 'Apt / suite (optional)', 'address-line2'],
+  ['city', 'City', 'address-level2'],
+  ['region', 'State / province', 'address-level1'],
+  ['postcode', 'ZIP / postcode', 'postal-code'],
+  ['country', 'Country', 'country-name'],
+];
+
+function AddressEditor({ address, onSave, onCancel }) {
+  const [draft, setDraft] = useState(address);
+  const missing = ['address', 'city', 'postcode', 'country'].filter((k) => !String(draft[k] || '').trim());
+  const [tried, setTried] = useState(false);
+  const save = (e) => {
+    e.preventDefault();
+    if (missing.length) return setTried(true);
+    onSave(draft);
+  };
+  return (
+    <form className="list-card__form" onSubmit={save} noValidate>
+      <div className="profile-grid">
+        {ADDRESS_FIELDS.map(([key, label, ac]) => (
+          <Field
+            key={key}
+            label={label}
+            id={`${address.id}-${key}`}
+            wide={key === 'address'}
+            autoComplete={ac}
+            value={draft[key] || ''}
+            aria-invalid={tried && missing.includes(key) ? true : undefined}
+            onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
+          />
+        ))}
+      </div>
+      {tried && missing.length > 0 && (
+        <p className="profile-msg profile-msg--error" role="alert">
+          Fill in the street, city, ZIP / postcode and country to save this address.
+        </p>
+      )}
+      <div className="list-card__actions">
+        <button type="submit" className="profile-save">
+          Save address
+        </button>
+        <button type="button" className="list-card__link" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
   );
 }
 
 function Addresses({ profile }) {
+  const [wallet, act] = useWallet();
+  const [editing, setEditing] = useState(null);
   return (
     <ul className="list-cards" data-reveal style={delay(100)}>
-      {profile.addresses.map((a, i) => (
+      {wallet.addresses.map((a, i) => (
         <li key={a.id} className="list-card">
           <h2>
             {a.label} {i === 0 && <span className="list-card__tag">Default</span>}
           </h2>
-          <p>
-            {profile.firstName} {profile.lastName}
-            {addressLines(a).map((ln) => (
-              <span key={ln}>{ln}</span>
-            ))}
-          </p>
+          {editing === a.id ? (
+            <AddressEditor
+              address={a}
+              onCancel={() => setEditing(null)}
+              onSave={(fields) => {
+                act.updateAddress(a.id, fields);
+                setEditing(null);
+              }}
+            />
+          ) : (
+            <>
+              <p>
+                {profile.firstName} {profile.lastName}
+                {addressLines(a).map((ln) => (
+                  <span key={ln}>{ln}</span>
+                ))}
+              </p>
+              <div className="list-card__actions">
+                <button type="button" className="list-card__link" onClick={() => setEditing(a.id)} aria-label={`Edit ${a.label} address`}>
+                  Edit
+                </button>
+                {i > 0 && (
+                  <button type="button" className="list-card__link" onClick={() => act.makeDefaultAddress(a.id)} aria-label={`Make ${a.label} your default address`}>
+                    Make default
+                  </button>
+                )}
+                {wallet.addresses.length > 1 && (
+                  <button type="button" className="list-card__link list-card__link--quiet" onClick={() => act.removeAddress(a.id)} aria-label={`Remove ${a.label} address`}>
+                    Remove
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </li>
       ))}
     </ul>
   );
 }
 
-function Cards({ profile }) {
+const expiryDigits = (s) => s.replace(/\D/g, '').slice(0, 4);
+const formatExpiryInput = (s) => {
+  const d = expiryDigits(s);
+  return d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+};
+
+function ExpiryEditor({ card, onSave, onCancel }) {
+  const [value, setValue] = useState('');
+  const [error, setError] = useState('');
+  const save = (e) => {
+    e.preventDefault();
+    const d = expiryDigits(value);
+    const mm = Number(d.slice(0, 2));
+    if (d.length < 4 || mm < 1 || mm > 12) return setError('Enter the new expiry date as MM/YY.');
+    if (isExpired(formatExpiryInput(d))) return setError('That date has already passed. Check the date on your new card.');
+    onSave(formatExpiryInput(d));
+  };
+  return (
+    <form className="list-card__form list-card__form--inline" onSubmit={save} noValidate>
+      <div className="pfield">
+        <label htmlFor={`${card.id}-exp`}>New expiry date</label>
+        <input
+          id={`${card.id}-exp`}
+          inputMode="numeric"
+          autoComplete="cc-exp"
+          placeholder="MM/YY"
+          value={value}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${card.id}-exp-error` : undefined}
+          onChange={(e) => {
+            setValue(formatExpiryInput(e.target.value));
+            setError('');
+          }}
+        />
+      </div>
+      {error && (
+        <p className="profile-msg profile-msg--error" id={`${card.id}-exp-error`} role="alert">
+          {error}
+        </p>
+      )}
+      <div className="list-card__actions">
+        <button type="submit" className="profile-save">
+          Save
+        </button>
+        <button type="button" className="list-card__link" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function Cards() {
+  const [wallet, act] = useWallet();
+  const [editing, setEditing] = useState(null);
+  const working = wallet.cards.filter((c) => !isExpired(c.expiry));
   return (
     <ul className="list-cards" data-reveal style={delay(100)}>
-      {profile.cards.map((c, i) => {
+      {wallet.cards.map((c, i) => {
         const expired = isExpired(c.expiry);
+        // Keep at least one working card, so checkout always has one to use
+        const canRemove = expired || working.length > 1;
         return (
           <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`}>
             <h2>
-              {cardLabel(c)} {i === 0 && <span className="list-card__tag">Default</span>}
+              {cardLabel(c)} {i === 0 && !expired && <span className="list-card__tag">Default</span>}
             </h2>
-            <p>{expired ? `Expired ${c.expiry}. Checkout won’t offer it until it’s updated.` : `Expires ${c.expiry}`}</p>
+            {editing === c.id ? (
+              <ExpiryEditor
+                card={c}
+                onCancel={() => setEditing(null)}
+                onSave={(expiry) => {
+                  act.updateExpiry(c.id, expiry);
+                  setEditing(null);
+                }}
+              />
+            ) : (
+              <>
+                <p>{expired ? `Expired ${c.expiry}. Update the date to use it at checkout.` : `Expires ${c.expiry}`}</p>
+                <div className="list-card__actions">
+                  {expired ? (
+                    <button type="button" className="list-card__link" onClick={() => setEditing(c.id)} aria-label={`Update expiry date for ${cardLabel(c)}`}>
+                      Update expiry date
+                    </button>
+                  ) : (
+                    i > 0 && (
+                      <button type="button" className="list-card__link" onClick={() => act.makeDefaultCard(c.id)} aria-label={`Make ${cardLabel(c)} your default card`}>
+                        Make default
+                      </button>
+                    )
+                  )}
+                  {canRemove && (
+                    <button type="button" className="list-card__link list-card__link--quiet" onClick={() => act.removeCard(c.id)} aria-label={`Remove ${cardLabel(c)}`}>
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
           </li>
         );
       })}
@@ -347,7 +537,7 @@ export default function Account() {
         {active === 'care' && <Care orders={orders} email={profile.email} />}
         {active === 'saved' && <Saved />}
         {active === 'addresses' && <Addresses profile={profile} />}
-        {active === 'cards' && <Cards profile={profile} />}
+        {active === 'cards' && <Cards />}
         {active === 'profile' && <ProfileCard profile={profile} setProfile={setProfile} />}
         {active === 'settings' && (
           <>

@@ -97,8 +97,8 @@
 }
 .brand-footer__est {
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: #f0904f; /* light orange: the footer is always dark */
 }
 

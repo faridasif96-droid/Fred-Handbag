@@ -50,7 +50,7 @@ export default function About() {
             <span className="about-rule" aria-hidden="true" />
             <p>
               Founded on the principle that everyday objects should be as enduring as they are beautiful. We blend
-              heritage craftsmanship with modern functionality to create the definitive carry.
+              heritage craftsmanship with modern functionality, one bag at a time.
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function About() {
       <section className="about-quote">
         <span className="about-quote__rule" data-reveal="zoom" />
         <blockquote data-reveal style={delay(100)}>
-          “Luxury is not about the noise of a logo, but the silence of quality. We design for those who carry their stories in
+          “We make bags to be carried for decades, not seasons. We design for those who carry their stories in
           the details.”
         </blockquote>
         <cite data-reveal style={delay(250)}>

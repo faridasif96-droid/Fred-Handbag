@@ -549,3 +549,15 @@
     font-size: 16px;
   }
 }
+.saved__option a {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.saved__option.is-disabled {
+  cursor: default;
+}
+.saved__option.is-disabled a {
+  pointer-events: auto;
+}

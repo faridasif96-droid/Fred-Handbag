@@ -36,9 +36,10 @@ export function CopyrightFooter({ mobile = true }) {
     <footer className={`copyright-footer ${mobile ? '' : 'copyright-footer--desktop-only'}`}>
       <div className="copyright-footer__inner desktop-only">
         <nav className="copyright-footer__links" aria-label="Footer">
-          <Link to="/collection">Collection</Link>
+          <Link to="/collection">Shop</Link>
           <Link to="/promise">Our Promise</Link>
           <Link to="/about">About</Link>
+          <Link to="/help">Help &amp; FAQ</Link>
           <Link to="/account">Account</Link>
           <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
             <PhoneIcon />
@@ -69,10 +70,11 @@ export function BrandFooter() {
         <span className="brand-footer__name">FRED HANDBAG</span>
         <nav className="brand-footer__links" aria-label="Footer">
           <Link to="/">Home</Link>
-          <Link to="/collection">Collection</Link>
+          <Link to="/collection">Shop</Link>
           <Link to="/promise">Our Promise</Link>
-          <Link to="/account">Account</Link>
           <Link to="/about">About</Link>
+          <Link to="/help">Help &amp; FAQ</Link>
+          <Link to="/account">Account</Link>
           <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
             <PhoneIcon />
             View mobile
@@ -111,9 +113,10 @@ export function MobileFooter() {
   return (
     <div className="mobile-footer mobile-only">
       <nav className="mobile-footer__links" aria-label="Footer">
-        <Link to="/collection">Collection</Link>
+        <Link to="/collection">Shop</Link>
         <Link to="/promise">Our Promise</Link>
         <Link to="/about">About</Link>
+        <Link to="/help">Help</Link>
         <Link to="/account">Account</Link>
       </nav>
       <Social className="mobile-footer__social" />

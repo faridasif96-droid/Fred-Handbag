@@ -53,6 +53,7 @@ export default function Checkout() {
   const [changing, setChanging] = useState(null); // 'address' | 'card' | null
   const [declined, setDeclined] = useState(null); // the card the bank turned down
   const errorRef = useRef(null);
+  const payRef = useRef(null);
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId);
@@ -95,6 +96,9 @@ export default function Checkout() {
         paying.current = false;
         setSubmitting(false);
         setDeclined(card);
+        // Switch straight to a card that works, so Pay is ready to try again
+        const fallback = usable.find((c) => !c.declines && c.id !== card.id);
+        if (fallback) setCardId(fallback.id);
         setTimeout(() => errorRef.current?.focus(), 0);
         return;
       }
@@ -155,6 +159,7 @@ export default function Checkout() {
                 <button
                   type="button"
                   className="saved__change"
+                  aria-label={changing === 'address' ? 'Done choosing address' : 'Change shipping address'}
                   aria-expanded={changing === 'address'}
                   onClick={() => setChanging(changing === 'address' ? null : 'address')}
                 >
@@ -206,6 +211,7 @@ export default function Checkout() {
                 <button
                   type="button"
                   className="saved__change"
+                  aria-label={changing === 'card' ? 'Done choosing card' : 'Change card'}
                   aria-expanded={changing === 'card'}
                   onClick={() => setChanging(changing === 'card' ? null : 'card')}
                 >
@@ -222,7 +228,13 @@ export default function Checkout() {
                         <input type="radio" name="card" checked={c.id === cardId} disabled={expired} onChange={() => pickCard(c.id)} />
                         <span>
                           <strong>{cardLabel(c)}</strong>
-                          {expired ? `Expired ${c.expiry}. Update it in your account to use it.` : `Expires ${c.expiry}`}
+                          {expired ? (
+                            <>
+                              Expired {c.expiry}. <Link to="/account?tab=cards">Update the date</Link> to use it.
+                            </>
+                          ) : (
+                            `Expires ${c.expiry}`
+                          )}
                         </span>
                       </label>
                     );
@@ -298,28 +310,38 @@ export default function Checkout() {
             <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
               <p>
                 <strong>Your bank declined {cardLabel(declined)}.</strong> Nothing was charged, and your order is still here.
+                {card.id !== declined.id && <> We’ve switched to your {cardLabel(card)}. Tap Pay to use it.</>}
               </p>
-              <div className="pay-card__declined-actions">
-                {usable
-                  .filter((c) => !c.declines)
-                  .slice(0, 2)
-                  .map((c) => (
-                    <button key={c.id} type="button" onClick={() => pickCard(c.id)}>
-                      Use {cardLabel(c)}
-                    </button>
-                  ))}
-              </div>
+              {usable.filter((c) => !c.declines && c.id !== card.id).length > 0 && (
+                <div className="pay-card__declined-actions">
+                  {usable
+                    .filter((c) => !c.declines && c.id !== card.id)
+                    .slice(0, 2)
+                    .map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => {
+                          pickCard(c.id);
+                          setTimeout(() => payRef.current?.focus(), 0);
+                        }}
+                      >
+                        Use {cardLabel(c)} instead
+                      </button>
+                    ))}
+                </div>
+              )}
             </div>
           )}
           <p className="pay-card__charge">
-            Tapping Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
+            Pay charges <strong>{formatPrice(total)}</strong> to your {cardLabel(card)}.
           </p>
-          <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting}>
+          <button type="button" className="pay-card__btn" onClick={pay} disabled={unavailable > 0 || submitting} ref={payRef}>
             <LockIcon />
             {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
           </button>
           <p className="pay-card__assure">
-            Secure encrypted payment · {POLICY.returns} · <Link to="/promise">Our promise</Link>
+            Secure encrypted payment · {POLICY.returns} · <Link to="/help">Help &amp; FAQ</Link>
           </p>
         </aside>
       </div>

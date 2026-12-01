@@ -318,8 +318,9 @@
   color: var(--ink-soft);
 }
 .status--shipped {
-  background: color-mix(in srgb, var(--orange) 14%, var(--surface));
-  color: var(--accent-text);
+  background: color-mix(in srgb, var(--orange) 10%, var(--surface));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 40%, transparent);
 }
 
 @media (max-width: 1100px) {
@@ -350,7 +351,7 @@
     font-size: 17px;
   }
   .orders__id {
-    opacity: 0.7;
+    color: var(--ink-soft); /* solid colour, not opacity, so the small date keeps 4.5:1 */
   }
   .orders__status-col {
     text-align: left;
@@ -752,4 +753,63 @@
     height: auto;
     aspect-ratio: 4 / 3;
   }
+}
+
+/* ---------- Editing saved addresses and cards ---------- */
+.list-card__actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+.list-card__link {
+  min-height: 36px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.list-card__link--quiet {
+  color: var(--grey-cool);
+}
+.list-card__form {
+  margin-top: 8px;
+}
+.list-card__form .profile-grid {
+  grid-template-columns: 1fr 1fr;
+}
+.list-card__form .profile-save {
+  margin: 0;
+}
+.list-card.is-expired {
+  opacity: 1;
+}
+.list-card.is-expired > p {
+  color: var(--danger);
+}
+.pfield input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.saved-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-card__add {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  transition: filter 0.2s ease;
+}
+.saved-card__add:hover {
+  filter: brightness(1.08);
 }

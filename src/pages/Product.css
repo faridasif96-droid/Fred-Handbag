@@ -1004,3 +1004,63 @@
 .product__pricerow {
   align-self: stretch;
 }
+
+/* ---------- Phone: Add to Cart bar once the main button has scrolled away ---------- */
+.add-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 -1px 0 var(--border);
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s var(--ease-out), opacity 0.2s ease;
+}
+.add-bar.is-shown {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.add-bar span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.add-bar strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.add-bar small {
+  font-size: 13px;
+  color: var(--grey-cool);
+}
+.add-bar__btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 24px;
+  font-size: 16px;
+}
+.product--themed .add-bar__btn {
+  background: var(--pt-accent);
+}
+@media (max-width: 768px) {
+  .add-bar {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .add-bar {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useCart } from '../context/CartContext.jsx';
 import BackPill from '../components/BackPill.jsx';
 import OrderTracker from '../components/OrderTracker.jsx';
 import { formatPrice, shippingLabel } from '../data/products.js';
@@ -10,6 +11,8 @@ import './Confirmation.css';
 export default function Order() {
   const { number } = useParams();
   const order = findOrder(number);
+  const { add } = useCart();
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.title = `Order ${number} — FRED HANDBAG`;
@@ -116,6 +119,16 @@ export default function Order() {
             Continue shopping
           </Link>
         )}
+        <button
+          type="button"
+          className="confirm__btn"
+          onClick={() => {
+            order.lines.forEach((l) => add(l.id.split('__')[0], l.color, l.qty));
+            navigate('/cart');
+          }}
+        >
+          Buy again
+        </button>
         <Link to="/account" className="confirm__btn">
           All orders
         </Link>
