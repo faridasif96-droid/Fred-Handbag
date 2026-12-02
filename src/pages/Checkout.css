@@ -641,6 +641,9 @@
   border-top: 0;
 }
 .saved__declined {
+  display: block; /* its own line under the card name, like "Expires …" */
+  font-size: 14px;
+  line-height: 20px;
   color: var(--danger);
   font-weight: 600;
 }

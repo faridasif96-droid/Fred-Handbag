@@ -60,24 +60,36 @@ export default function Checkout() {
     // Counts as visible only while most of the button is clear of the screen edges, so it can actually be tapped
     const inView = (el) => {
       const r = el?.getBoundingClientRect();
-      return !!r && r.height > 0 && r.top < window.innerHeight - 80 && r.bottom > 44;
+      if (!r || !r.height) return false;
+      // Measure against what's really covering the screen: the header (when it's slid in) and the sticky bar
+      const headerBottom = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0);
+      const barHeight = document.querySelector('.pay-sticky')?.offsetHeight || 80;
+      return r.top < window.innerHeight - barHeight && r.bottom > headerBottom + 44;
     };
     // Step aside only while a real Pay button is on screen: the main one, or the decline box's primary Pay
     // (not the whole row: "Choose another card" alone must not keep the bar hidden)
     const check = () => setMainPayVisible(inView(payRef.current) || inView(document.querySelector('.pay-card__declined-actions .is-primary')));
     check();
     const later = setTimeout(check, 400); // after the decline box appears and scrolls into place
-    window.addEventListener('scroll', check, { passive: true });
+    // Check again once scrolling settles, so the header's 0.3s slide in or out is taken into account
+    let settle;
+    const onScroll = () => {
+      check();
+      clearTimeout(settle);
+      settle = setTimeout(check, 350);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', check);
     return () => {
       clearTimeout(later);
-      window.removeEventListener('scroll', check);
+      clearTimeout(settle);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', check);
     };
   }, [declined, cardId]);
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
-  const addr = profile.addresses.find((a) => a.id === addrId);
+  const addr = profile.addresses.find((a) => a.id === addrId) || profile.addresses[0]; // same fallback as the card
   // Fall back to the first saved card if the chosen one has gone (removed in another tab, say)
   const card = profile.cards.find((c) => c.id === cardId) || profile.cards[0];
   const shipTo = { fullName: addr.name || name, ...addr, phone: profile.phone };

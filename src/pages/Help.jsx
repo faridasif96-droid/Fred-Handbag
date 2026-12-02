@@ -174,7 +174,12 @@ export default function Help() {
                         setQ('');
                         setOpened((prev) => new Set(prev).add(s.id));
                         window.history.replaceState(null, '', `#${s.id}`);
-                        setTimeout(() => document.getElementById(s.id)?.scrollIntoView({ block: 'start' }), 60);
+                        setTimeout(() => {
+                          const answer = document.getElementById(s.id);
+                          answer?.scrollIntoView({ block: 'start' });
+                          // Keyboard and screen-reader users land on the answer too, not just the page
+                          answer?.querySelector('summary')?.focus({ preventScroll: true });
+                        }, 60);
                       }
                     : undefined
                 }
