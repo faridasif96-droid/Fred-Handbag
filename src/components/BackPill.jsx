@@ -12,12 +12,14 @@ const Arrow = () => (
  * "← Back" (arrow + word). Desktop only by default; with `phone` it also shows on phones, at a smaller size
  * (order and cart pages). `compact` is one small size at every width, sitting right above a page heading
  * (checkout: "← Back to cart"). The product page keeps its round arrow over the photo instead.
+ * Plain "Back" steps back through history; with `to`, it names a place and always goes there
+ * (e.g. Buy now skips the cart, so "Back to cart" must not just step back to the product page).
  */
-export default function BackPill({ fallback = '/', phone = false, compact = false, label = 'Back' }) {
+export default function BackPill({ fallback = '/', phone = false, compact = false, label = 'Back', to }) {
   const navigate = useNavigate();
   const kind = compact ? ' back-pill--compact' : phone ? ' back-pill--phone' : ' desktop-only';
   return (
-    <button type="button" className={`back-pill${kind}`} onClick={() => goBack(navigate, fallback)}>
+    <button type="button" className={`back-pill${kind}`} onClick={() => (to ? navigate(to) : goBack(navigate, fallback))}>
       <Arrow />
       {label}
     </button>

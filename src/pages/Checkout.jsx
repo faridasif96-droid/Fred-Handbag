@@ -174,7 +174,7 @@ export default function Checkout() {
     <div className="checkout">
       {/* "← Back to cart" right above the heading, where the eye lands first (desktop and phone) */}
       <div className="checkout__back">
-        <BackPill fallback="/cart" compact label="Back to cart" />
+        <BackPill to="/cart" compact label="Back to cart" />
       </div>
       <header className="checkout__head" data-reveal>
         <h1>Checkout</h1>

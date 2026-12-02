@@ -45,8 +45,9 @@ export default function BottomNav() {
   // Checkout stays focused: no tab bar, so Pay has the bottom of the screen to itself
   if (pathname === '/checkout') return null;
 
+  // Named "Main" like the desktop nav (and so it isn't confused with the keyboard Shortcuts list)
   return (
-    <nav className="bottom-nav mobile-only" aria-label="Shortcuts">
+    <nav className="bottom-nav mobile-only" aria-label="Main">
       {items.map(({ to, label, Icon, end, match }) => {
         // Product pages count as Shop, checkout as Cart; screen readers hear which tab is current
         const on = (end ? pathname === to : pathname.startsWith(to)) || (match && match.some((m) => pathname.startsWith(m)));

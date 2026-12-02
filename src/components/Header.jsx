@@ -70,11 +70,21 @@ export default function Header() {
         </nav>
       ) : (
       <nav className="site-nav desktop-only" aria-label="Main">
-        {DESKTOP_LINKS.map((l) => (
-          <NavLink key={l.to} to={l.to} end={l.end} className="site-nav__link">
-            {l.label}
-          </NavLink>
-        ))}
+        {DESKTOP_LINKS.map((l) => {
+          // On Saved bags the heart is the current item, so Account steps back (one "you are here" at a time)
+          const yieldToHeart = l.to === '/account' && onSaved;
+          return (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              className={({ isActive }) => `site-nav__link${isActive && !yieldToHeart ? ' active' : ''}`}
+              aria-current={yieldToHeart ? 'false' : 'page'}
+            >
+              {l.label}
+            </NavLink>
+          );
+        })}
         <Link
           to="/account?tab=saved"
           className={`site-nav__cart site-nav__saved${onSaved ? ' active' : ''}`}
