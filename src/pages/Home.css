@@ -463,7 +463,10 @@
   border-block: 1px solid var(--line);
 }
 .m-chip {
-  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* full-size tap target */
+  padding: 0 16px;
   border-radius: 100px;
   background: var(--espresso);
   color: #fbf6f0;

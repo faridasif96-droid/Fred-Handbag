@@ -2,15 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
 
 /**
- * One quick-add behaviour for every "add in the signature colour" button (Shop, Saved bags):
- * each tap adds one bag and shows "added" or "max" for a moment, so a repeat tap is never silent.
+ * One quick-add behaviour and one wording for every "add in the signature colour" button
+ * (Shop, Saved bags, empty-cart picks): each tap adds one bag and says what happened,
+ * and the idle label says when the bag is already in the cart.
  */
 export default function useQuickAdd(product) {
-  const { add } = useCart();
+  const { add, lines } = useCart();
   const [state, setState] = useState(false); // false | 'added' | 'max'
   const timer = useRef();
   const color = product.colors[0].name;
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  const inCart = lines.some((l) => l.slug === product.slug && l.color === color);
 
   const quickAdd = () => {
     const { capped } = add(product.slug, color);
@@ -19,5 +22,8 @@ export default function useQuickAdd(product) {
     timer.current = setTimeout(() => setState(false), 1800);
   };
 
-  return { color, state, quickAdd };
+  const label =
+    state === 'max' ? 'Max 10 in cart' : state ? `Added in ${color}` : inCart ? `In cart · Add another` : `Add in ${color}`;
+
+  return { color, state, inCart, label, quickAdd };
 }

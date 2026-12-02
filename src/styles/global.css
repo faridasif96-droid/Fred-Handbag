@@ -446,13 +446,25 @@ input {
   .cart-line__qty button,
   .orders__link,
   .order-return__link,
-  .demo-notice button {
+  .demo-notice button,
+  .cart-rec__add,
+  .featured__all,
+  .m-story__cta,
+  .pd-delivery__more,
+  .recs__all,
+  .help__sizes tbody th a {
     position: relative;
   }
   .cart-line__qty button::before,
   .orders__link::before,
   .order-return__link::before,
-  .demo-notice button::before {
+  .demo-notice button::before,
+  .cart-rec__add::before,
+  .featured__all::before,
+  .m-story__cta::before,
+  .pd-delivery__more::before,
+  .recs__all::before,
+  .help__sizes tbody th a::before {
     content: '';
     position: absolute;
     left: 50%;

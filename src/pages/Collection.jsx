@@ -9,12 +9,16 @@ import './Collection.css';
 /** Adds the bag in its first colour and shows "Added" for a moment. */
 function AddToCart({ product }) {
   // quick add uses the bag's signature colour, and says so
-  const { color, state: added, quickAdd } = useQuickAdd(product);
+  const { state: added, label, quickAdd } = useQuickAdd(product);
 
+  // The visible words are the accessible name; the bag name is added for screen readers only
   return (
-    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={quickAdd} aria-label={`Add ${fullName(product)} in ${color} to cart`}>
+    <button type="button" className={`c-card__add${added ? ' is-added' : ''}`} onClick={quickAdd}>
       <CartIcon aria-hidden="true" />
-      <span aria-live="polite">{added === 'max' ? 'Max 10 in cart' : added ? `Added in ${color}` : `Add in ${color}`}</span>
+      <span aria-live="polite">
+        {label}
+        <span className="visually-hidden">: {fullName(product)}</span>
+      </span>
     </button>
   );
 }

@@ -7,6 +7,7 @@ import { MobileSignoff } from '../components/Footer.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, formatPrice, fullName, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
+import useQuickAdd from '../hooks/useQuickAdd.js';
 import { goBack } from '../utils/navigation.js';
 import './Cart.css';
 
@@ -38,8 +39,29 @@ const BagIcon = () => (
   </svg>
 );
 
+/** One recommended bag; its add button shares the Shop page's quick add and wording. */
+function CartRec({ p }) {
+  const { label, quickAdd } = useQuickAdd(p);
+  return (
+    <li className="cart-rec">
+      <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={fullName(p)} />
+      <div className="cart-rec__meta">
+        <Link to={`/product/${p.slug}`}>{fullName(p)}</Link>
+        <span>{formatPrice(p.price)}</span>
+      </div>
+      <button className="cart-rec__add" onClick={quickAdd}>
+        <span className="cart-rec__add-text" aria-live="polite">
+          {label}
+          <span className="visually-hidden">: {fullName(p)}</span>
+        </span>
+        <PlusIcon size={11} className="cart-rec__add-icon" aria-hidden="true" />
+      </button>
+    </li>
+  );
+}
+
 /** "Recommended for you" row on the empty cart. */
-function CartRecs({ recs, title, add, className = '' }) {
+function CartRecs({ recs, title, className = '' }) {
   return (
     <section className={`cart-recs ${className}`} aria-labelledby="cart-recs-title" data-reveal style={delay(180)}>
       <div className="cart-recs__head">
@@ -53,17 +75,7 @@ function CartRecs({ recs, title, add, className = '' }) {
       </div>
       <ul className="cart-recs__row">
         {recs.map((p) => (
-          <li key={p.slug} className="cart-rec">
-            <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={fullName(p)} />
-            <div className="cart-rec__meta">
-              <Link to={`/product/${p.slug}`}>{fullName(p)}</Link>
-              <span>{formatPrice(p.price)}</span>
-            </div>
-            <button className="cart-rec__add" onClick={() => add(p.slug, p.colors[0].name)} aria-label={`Add ${fullName(p)} in ${p.colors[0].name} to cart`}>
-              <span className="cart-rec__add-text">Add to cart +</span>
-              <PlusIcon size={11} className="cart-rec__add-icon" aria-hidden="true" />
-            </button>
-          </li>
+          <CartRec key={p.slug} p={p} />
         ))}
       </ul>
     </section>
@@ -147,7 +159,7 @@ export default function Cart() {
               </Link>
             </div>
           </section>
-          <CartRecs recs={EMPTY_RECS} title="Recommended for you" add={add} className="cart-recs--empty" />
+          <CartRecs recs={EMPTY_RECS} title="Recommended for you" className="cart-recs--empty" />
         </div>
       ) : (
         <div className="cart__layout">

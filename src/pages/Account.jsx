@@ -69,10 +69,40 @@ function Appearance() {
   );
 }
 
+const DRAFT_KEY = 'fred-profile-draft'; // sessionStorage: unsaved profile edits
+
 function ProfileCard({ profile, setProfile }) {
-  // Edits go into a draft; the sidebar name and checkout only change once Save succeeds
-  const [draft, setDraft] = useState(profile);
-  const dirty = Object.keys(draft).some((k) => draft[k] !== profile[k]);
+  // Edits go into a draft; the sidebar name and checkout only change once Save succeeds.
+  // The draft is kept for this tab session, so switching tabs or pages doesn't lose it.
+  const [draft, setDraftState] = useState(() => {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+      if (kept) return { ...profile, ...kept };
+    } catch {}
+    return profile;
+  });
+  const setDraft = (fn) =>
+    setDraftState((d) => {
+      const next = fn(d);
+      try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  const clearDraft = () => {
+    try {
+      sessionStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  };
+  const dirty = Object.keys(draft).some((k) => (draft[k] ?? '') !== (profile[k] ?? ''));
+  const discard = () => {
+    clearDraft();
+    setDraftState(profile);
+    setErrors({});
+    setMsg({ type: 'ok', text: 'Changes discarded.' });
+    // The Discard button goes away, so put focus back at the top of the form
+    setTimeout(() => document.getElementById('firstName')?.focus(), 0);
+  };
   const [msg, setMsg] = useState(null);
   const [errors, setErrors] = useState({});
   const field = (key) => ({
@@ -99,6 +129,7 @@ function ProfileCard({ profile, setProfile }) {
     }
     saveProfile(draft);
     setProfile(draft);
+    clearDraft();
     setMsg({ type: 'ok', text: 'Your details have been saved.' });
   };
   return (
@@ -115,10 +146,17 @@ function ProfileCard({ profile, setProfile }) {
           {msg.text}
         </p>
       )}
-      {dirty && !msg && <p className="profile-msg profile-msg--pending">You have unsaved changes.</p>}
-      <button type="submit" className="profile-save">
-        Save changes
-      </button>
+      {dirty && !msg && <p className="profile-msg profile-msg--pending">You have unsaved changes. They're kept until you save or discard them.</p>}
+      <div className="profile-actions">
+        <button type="submit" className="profile-save">
+          Save changes
+        </button>
+        {dirty && (
+          <button type="button" className="profile-discard" onClick={discard}>
+            Discard changes
+          </button>
+        )}
+      </div>
     </form>
   );
 }
@@ -233,9 +271,8 @@ function Care({ orders, email }) {
 }
 
 /** One saved bag. Its button uses the same quick add as the Shop page, so every tap says what happened. */
-function SavedCard({ p, inCart, remove }) {
-  const { color, state, quickAdd } = useQuickAdd(p);
-  const label = state === 'max' ? 'Max 10 in cart' : state ? `Added in ${color}` : inCart ? `In your cart · Add another` : `Add to cart · ${color}`;
+function SavedCard({ p, remove }) {
+  const { color, label, quickAdd } = useQuickAdd(p);
   return (
     <li className="saved-card">
       <Link to={`/product/${p.slug}`} className="saved-card__img">
@@ -250,8 +287,11 @@ function SavedCard({ p, inCart, remove }) {
         </span>
       </div>
       <div className="saved-card__actions">
-        <button type="button" className="saved-card__add" onClick={quickAdd} aria-label={`Add ${fullName(p)} in ${color} to cart`}>
-          <span aria-live="polite">{label}</span>
+        <button type="button" className="saved-card__add" onClick={quickAdd}>
+          <span aria-live="polite">
+            {label}
+            <span className="visually-hidden">: {fullName(p)}</span>
+          </span>
         </button>
         <button type="button" className="saved-card__remove" onClick={remove} aria-label={`Remove ${fullName(p)} from saved items`}>
           Remove
@@ -300,7 +340,7 @@ function Saved() {
     )}
     <ul className="saved-grid" data-reveal style={delay(100)}>
       {bags.map((p) => (
-        <SavedCard key={p.slug} p={p} inCart={inCart(p)} remove={() => toggle(p.slug)} />
+        <SavedCard key={p.slug} p={p} remove={() => toggle(p.slug)} />
       ))}
     </ul>
     </>

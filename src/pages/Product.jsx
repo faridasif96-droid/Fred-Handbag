@@ -120,7 +120,15 @@ export default function Product() {
     : undefined;
 
   const buyNow = () => {
-    add(product.slug, color, qty);
+    const { capped } = add(product.slug, color, qty);
+    // At the 10-per-bag limit, say so here instead of silently checking out
+    if (capped) {
+      setAdded(false);
+      setCapped(true);
+      setAddedQty(qty);
+      requestAnimationFrame(() => setAdded(color));
+      return;
+    }
     navigate('/checkout');
   };
 
@@ -209,7 +217,7 @@ export default function Product() {
                   </svg>
                 )}
                 <span>{capped ? 'You have the maximum of 10 of this bag in your cart.' : `${fullName(product)} in ${added} is in your cart.`}</span>
-                <Link to="/cart">View cart</Link>
+                <Link to={capped ? '/checkout' : '/cart'}>{capped ? 'Check out' : 'View cart'}</Link>
               </p>
             )}
 
