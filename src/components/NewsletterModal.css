@@ -1,4 +1,23 @@
 /* Newsletter card: slides in at the bottom corner, never covers the page centre or takes focus */
+
+/* While it is open the footer gets room below its content, so the card never hides the footer links */
+.nl-open footer::after {
+  content: '';
+  display: block;
+  height: var(--nl-room, 0px);
+}
+/* On phones the room goes inside the phone footer, so it keeps that footer's own background */
+@media (max-width: 768px) {
+  .nl-open footer::after {
+    display: none;
+  }
+  .nl-open .mobile-footer::after {
+    content: '';
+    display: block;
+    height: var(--nl-room, 0px);
+  }
+}
+
 .nl-card {
   position: fixed;
   right: 24px;

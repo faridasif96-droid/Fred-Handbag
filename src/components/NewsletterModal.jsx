@@ -34,6 +34,7 @@ export default function NewsletterModal() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const inputRef = useRef(null);
+  const cardRef = useRef(null);
 
   useEffect(() => {
     // The card belongs to the homepage: leaving it closes the card (not marked seen), so it never covers cart or checkout
@@ -65,6 +66,30 @@ export default function NewsletterModal() {
     return cleanup;
   }, [pathname]);
 
+  // While the card is open, the footer grows by the card's height, so scrolling to the end of the page
+  // brings every footer link out from under it (the card is fixed to the bottom corner)
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!open || !card) return undefined;
+    const root = document.documentElement;
+    const measure = () => {
+      const bodyPad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+      const room = Math.max(0, Math.ceil(window.innerHeight - bodyPad - card.getBoundingClientRect().top + 16));
+      root.style.setProperty('--nl-room', `${room}px`);
+    };
+    measure();
+    root.classList.add('nl-open');
+    const ro = new ResizeObserver(measure);
+    ro.observe(card);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+      root.classList.remove('nl-open');
+      root.style.removeProperty('--nl-room');
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && close();
@@ -92,7 +117,7 @@ export default function NewsletterModal() {
   if (!open) return null;
 
   return (
-    <aside className="nl-card" aria-labelledby="nl-title">
+    <aside className="nl-card" aria-labelledby="nl-title" ref={cardRef}>
         <button className="nl-close" onClick={close} aria-label="Close newsletter popup">
           <CloseIcon width="18" height="18" />
         </button>
