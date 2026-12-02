@@ -316,7 +316,7 @@ export default function Product() {
             </dl>
             <p>{product.details.care}</p>
             <div className="pd-delivery">
-              <span className="pd-delivery__title">Delivery &amp; returns</span>
+              <span className="pd-delivery__title">Returns &amp; warranty</span>
               <ul>
                 {DELIVERY.map(({ text, d }) => (
                   <li key={text}>
@@ -353,7 +353,7 @@ export default function Product() {
               className="rec-card"
               data-reveal
               style={delay(i * 110)}
-              aria-label={`${p.name}, ${formatPrice(p.price)}`}
+              aria-label={`${fullName(p)}, ${formatPrice(p.price)}`}
             >
               <div className="rec-card__img">
                 <img src={p.cardImage} alt="" loading="lazy" />

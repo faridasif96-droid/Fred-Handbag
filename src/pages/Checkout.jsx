@@ -149,9 +149,6 @@ export default function Checkout() {
             <Link to="/collection" className="pill pill--orange">
               Browse the collection
             </Link>
-            <Link to="/" className="cart-empty__home">
-              Back to home
-            </Link>
           </div>
         </section>
       </div>
@@ -279,7 +276,14 @@ export default function Checkout() {
               ) : (
                 <p>
                   {cardLabel(card)}
-                  <span className="saved__muted">Expires {card.expiry}</span>
+                  {/* After a decline, say so here too, so this line agrees with the Pay buttons */}
+                  {retrying ? (
+                    <span className="saved__declined">
+                      Declined just now{alternatives[0] ? ` · Pay below with your ${cardLabel(alternatives[0])}` : ''}
+                    </span>
+                  ) : (
+                    <span className="saved__muted">Expires {card.expiry}</span>
+                  )}
                 </p>
               )}
             </div>
@@ -336,21 +340,29 @@ export default function Checkout() {
               </p>
               {alternatives.length > 0 && (
                 <div className="pay-card__declined-actions">
-                  {alternatives
-                    .slice(0, 2)
-                    .map((c, i) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        className={i === 0 ? 'is-primary' : undefined}
-                        onClick={() => {
-                          pickCard(c.id);
-                          pay(c);
-                        }}
-                      >
-                        Pay {formatPrice(total)} with {cardLabel(c)}
-                      </button>
-                    ))}
+                  {/* One clear way forward; other cards are one tap away in the card list */}
+                  <button
+                    type="button"
+                    className="is-primary"
+                    onClick={() => {
+                      pickCard(alternatives[0].id);
+                      pay(alternatives[0]);
+                    }}
+                  >
+                    Pay {formatPrice(total)} with {cardLabel(alternatives[0])}
+                  </button>
+                  {alternatives.length > 1 && (
+                    <button
+                      type="button"
+                      className="pay-card__declined-other"
+                      onClick={() => {
+                        setChanging('card');
+                        setTimeout(() => document.getElementById('pay-title')?.scrollIntoView({ block: 'center' }), 60);
+                      }}
+                    >
+                      Choose another card
+                    </button>
+                  )}
                 </div>
               )}
               <p className="pay-card__declined-help">

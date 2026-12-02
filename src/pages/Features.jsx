@@ -21,7 +21,7 @@ const PROMISES = [
     id: 'repairs',
     value: 'For life',
     title: 'Free repairs',
-    text: 'Our stitching for as long as you own the bag; clasps, zips and strap fittings for two years. Tell us, and we put it right at no cost.',
+    text: 'Our stitching for as long as you own the bag; clasps, zips, strap fittings and edge paint for two years. Tell us, and we put it right at no cost.',
     steps: ['Open Care & repairs in your account and choose the bag', 'Send it with the prepaid label we email you', 'We repair it by hand in Florence and send it back, free'],
     action: { to: '/account?tab=care', label: 'Request a repair' },
   },

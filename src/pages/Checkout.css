@@ -496,7 +496,7 @@
   gap: 8px;
 }
 .pay-card__declined-actions button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: 10px;
   box-shadow: inset 0 0 0 1.5px var(--ink);
@@ -597,6 +597,14 @@
   color: var(--grey-cool);
 }
 /* After a decline: the first other card is the filled choice, retrying the same card is secondary */
+/* "Choose another card": a quiet text link next to the one Pay button */
+.pay-card__declined-actions button.pay-card__declined-other {
+  box-shadow: none;
+  padding: 0 6px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .pay-card__declined-actions button.is-primary {
   background: var(--orange);
   box-shadow: none;

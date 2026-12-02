@@ -314,7 +314,7 @@ export const SHIPPING = 0;
 export const POLICY = {
   shipping: 'Complimentary express shipping worldwide',
   returns: 'Free returns within 30 days',
-  warranty: '2-year warranty on hardware', // clasps, zips and fittings; the leather's wear and patina are not covered (see Our Promise)
+  warranty: '2-year warranty on hardware and edges', // clasps, zips, fittings and edge paint; the leather's wear and patina are not covered (see Our Promise)
   repairs: 'Free stitch repairs for life',
   leather: 'Full-grain leather from Tuscan tanneries',
   studio: 'Handmade in our Florence studio',
