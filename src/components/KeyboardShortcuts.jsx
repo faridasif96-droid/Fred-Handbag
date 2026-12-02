@@ -74,6 +74,8 @@ export default function KeyboardShortcuts() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+      // A held key fires again and again: act once per press, so holding "a" or "]" doesn't repeat it
+      if (e.repeat) return;
       if (dialogRef.current?.open) return; // the list handles its own keys (Escape closes it)
       const key = e.key;
 

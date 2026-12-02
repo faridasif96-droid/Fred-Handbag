@@ -508,13 +508,17 @@ input {
   align-self: flex-start;
 }
 
-/* ---------- Cursor: a light-brown gradient triangle (desktop with a mouse only) ----------
-   The tip is the hotspot. A white halo and a dark edge keep it visible on cream, photos and the dark theme.
-   Things you can click get a deeper brown version of the same triangle; text fields keep the I-beam. */
+/* ---------- Cursor: a light-brown leather arrowhead (desktop with a mouse only) ----------
+   Built to be found first: 32px, a solid white outer halo (shows on the dark theme, photos and the orange header)
+   around a 1.6px espresso edge (shows on cream and white), so its outline stands out on any background.
+   Inside: the site's tan-to-caramel gradient, a fine saddle-stitch along the two long edges and a soft sheen.
+   The tip is the hotspot. Clickable things get a deeper-brown version, which darkens and nudges in while pressed.
+   Text fields keep the I-beam. Every rule reads these variables, so one switch (below) resets them all. */
 @media (hover: hover) and (pointer: fine) {
   :root {
-    --cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ecd0ae'/><stop offset='1' stop-color='%23b98455'/></linearGradient></defs><path d='M3 3 24 12 12 24Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/><path d='M3 3 24 12 12 24Z' fill='url(%23g)' stroke='%235a2e12' stroke-width='1.5' stroke-linejoin='round'/></svg>") 3 3, auto;
-    --cursor-link: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23cf9460'/><stop offset='1' stop-color='%238a4d24'/></linearGradient></defs><path d='M3 3 24 12 12 24Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/><path d='M3 3 24 12 12 24Z' fill='url(%23g)' stroke='%233d1f0d' stroke-width='1.5' stroke-linejoin='round'/></svg>") 3 3, pointer;
+    --cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0.85' y2='1'><stop offset='0' stop-color='%23ecc9a0'/><stop offset='0.5' stop-color='%23c98d52'/><stop offset='1' stop-color='%23985828'/></linearGradient><filter id='s' x='-40%25' y='-40%25' width='180%25' height='180%25'><feDropShadow dx='0.5' dy='1.2' stdDeviation='0.9' flood-color='%231a0a03' flood-opacity='0.38'/></filter></defs><g><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='%23fff' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' filter='url(%23s)'/><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='url(%23g)' stroke='%232d1409' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.9 4.9 L22.5 12.1' stroke='%23fff' stroke-opacity='0.6' stroke-width='0.9' stroke-linecap='round'/><path d='M7 7 L21.6 13 M7 7 L13 21.6' stroke='%23fff6ea' stroke-opacity='0.9' stroke-width='0.8' stroke-dasharray='1.5 1.2' stroke-linecap='round'/></g></svg>") 3 3, auto;
+    --cursor-link: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0.85' y2='1'><stop offset='0' stop-color='%23c98a4f'/><stop offset='0.5' stop-color='%239a541f'/><stop offset='1' stop-color='%235e2b0c'/></linearGradient><filter id='s' x='-40%25' y='-40%25' width='180%25' height='180%25'><feDropShadow dx='0.5' dy='1.2' stdDeviation='0.9' flood-color='%231a0a03' flood-opacity='0.38'/></filter></defs><g><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='%23fff' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' filter='url(%23s)'/><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='url(%23g)' stroke='%232d1409' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.9 4.9 L22.5 12.1' stroke='%23fff' stroke-opacity='0.6' stroke-width='0.9' stroke-linecap='round'/><path d='M7 7 L21.6 13 M7 7 L13 21.6' stroke='%23fff6ea' stroke-opacity='0.9' stroke-width='0.8' stroke-dasharray='1.5 1.2' stroke-linecap='round'/></g></svg>") 3 3, pointer;
+    --cursor-press: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0.85' y2='1'><stop offset='0' stop-color='%23a8652f'/><stop offset='0.5' stop-color='%2374380f'/><stop offset='1' stop-color='%23431d06'/></linearGradient><filter id='s' x='-40%25' y='-40%25' width='180%25' height='180%25'><feDropShadow dx='0.5' dy='1.2' stdDeviation='0.9' flood-color='%231a0a03' flood-opacity='0.22'/></filter></defs><g transform='translate(0.7 0.7)'><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='%23fff' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' filter='url(%23s)'/><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='url(%23g)' stroke='%232d1409' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.9 4.9 L22.5 12.1' stroke='%23fff' stroke-opacity='0.6' stroke-width='0.9' stroke-linecap='round'/><path d='M7 7 L21.6 13 M7 7 L13 21.6' stroke='%23fff6ea' stroke-opacity='0.9' stroke-width='0.8' stroke-dasharray='1.5 1.2' stroke-linecap='round'/></g></svg>") 4 4, pointer;
   }
   html {
     cursor: var(--cursor);
@@ -530,23 +534,25 @@ input {
   input[type='radio']:not(:disabled) {
     cursor: var(--cursor-link);
   }
+  a[href]:active,
+  button:not(:disabled):active,
+  summary:active,
+  label[for]:active,
+  [role='button']:active,
+  [role='tab']:active {
+    cursor: var(--cursor-press);
+  }
   input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']):not([type='range']),
   textarea,
   [contenteditable='true'] {
     cursor: text;
   }
 }
-/* High-contrast modes use the system cursors */
+/* High-contrast modes use the system cursors: resetting the variables reaches every rule that uses them */
 @media (forced-colors: active) {
-  html,
-  a[href],
-  button,
-  summary,
-  select,
-  label[for],
-  [role='button'],
-  [role='tab'],
-  input {
-    cursor: auto;
+  :root {
+    --cursor: auto;
+    --cursor-link: pointer;
+    --cursor-press: pointer;
   }
 }
