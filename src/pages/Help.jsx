@@ -162,7 +162,23 @@ export default function Help() {
               While a search has results, the answers below are the list, so the chips step aside. */}
           {(!query || !shown.length) &&
             SECTIONS.map((s) => (
-              <a key={s.id} href={`#${s.id}`} onClick={query ? () => setQ('') : undefined}>
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={
+                  query
+                    ? (e) => {
+                        // Clear the search, open that answer and scroll to it ourselves:
+                        // if the address already ends in #this-topic, the browser wouldn't scroll on its own
+                        e.preventDefault();
+                        setQ('');
+                        setOpened((prev) => new Set(prev).add(s.id));
+                        window.history.replaceState(null, '', `#${s.id}`);
+                        setTimeout(() => document.getElementById(s.id)?.scrollIntoView({ block: 'start' }), 60);
+                      }
+                    : undefined
+                }
+              >
                 {s.title.split(':')[0]}
               </a>
             ))}

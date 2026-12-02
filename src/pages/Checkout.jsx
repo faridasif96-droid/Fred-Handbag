@@ -57,12 +57,14 @@ export default function Checkout() {
   const [mainPayVisible, setMainPayVisible] = useState(false);
   useEffect(() => {
     // Also counts the decline box, whose own "Pay with …" buttons would otherwise show twice
+    // Counts as visible only while most of the button is clear of the screen edges, so it can actually be tapped
     const inView = (el) => {
       const r = el?.getBoundingClientRect();
-      return !!r && r.height > 0 && r.top < window.innerHeight - 80 && r.bottom > 0;
+      return !!r && r.height > 0 && r.top < window.innerHeight - 80 && r.bottom > 44;
     };
-    // Step aside only while a real Pay button is on screen: the main one, or the decline box's own Pay
-    const check = () => setMainPayVisible(inView(payRef.current) || inView(document.querySelector('.pay-card__declined-actions')));
+    // Step aside only while a real Pay button is on screen: the main one, or the decline box's primary Pay
+    // (not the whole row: "Choose another card" alone must not keep the bar hidden)
+    const check = () => setMainPayVisible(inView(payRef.current) || inView(document.querySelector('.pay-card__declined-actions .is-primary')));
     check();
     const later = setTimeout(check, 400); // after the decline box appears and scrolls into place
     window.addEventListener('scroll', check, { passive: true });
@@ -76,7 +78,8 @@ export default function Checkout() {
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId);
-  const card = profile.cards.find((c) => c.id === cardId);
+  // Fall back to the first saved card if the chosen one has gone (removed in another tab, say)
+  const card = profile.cards.find((c) => c.id === cardId) || profile.cards[0];
   const shipTo = { fullName: addr.name || name, ...addr, phone: profile.phone };
   const retrying = declined && declined.id === card.id; // the declined card is still the one selected
   // Saved cards that can take over after a decline (never the always-declining demo card)
@@ -352,6 +355,7 @@ export default function Checkout() {
                       pickCard(alternatives[0].id);
                       pay(alternatives[0]);
                     }}
+                    disabled={unavailable > 0 || submitting}
                   >
                     Pay {formatPrice(total)} with {cardLabel(alternatives[0])}
                   </button>
