@@ -98,12 +98,14 @@ export default function Cart() {
 
   useEffect(() => {
     if ((!removed && !notice) || paused) return undefined;
+    // With the cart empty, Undo lives in the empty card and stays until the shopper moves on
+    if (removed && lines.length === 0) return undefined;
     const t = setTimeout(() => {
       setRemoved(null);
       setNotice(null);
     }, 8000);
     return () => clearTimeout(t);
-  }, [removed, notice, paused]);
+  }, [removed, notice, paused, lines.length]);
 
   const removeLine = (l, index) => {
     setRemoved({
@@ -159,8 +161,8 @@ export default function Cart() {
               {/* With the cart empty, Undo sits right here instead of a floating bar over the recommendations */}
               {removed ? (
                 <>
-                  You’ve removed the last bag.{' '}
-                  <button type="button" className="cart-empty__undo" onClick={undoRemove}>
+                  You’ve removed {removed.name} ({removed.color}).{' '}
+                  <button type="button" className="cart-empty__undo" onClick={undoRemove} aria-label={`Undo: put ${removed.name} in ${removed.color} back in your cart`}>
                     Undo
                   </button>
                 </>

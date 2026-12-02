@@ -102,9 +102,7 @@ const SECTIONS = [
         </p>
         <ul className="help__steps">
           <li>Pay with another saved card in one tap, right in the message.</li>
-          <li>
-            Check the card’s expiry date in <Link to="/account?tab=cards">Payment methods</Link>, or add a new card there.
-          </li>
+          <li>Check the card’s expiry date, or add a new card, in Payment methods (linked above).</li>
           <li>Ask your bank: they sometimes hold a large first purchase, and their app or a quick call usually clears it.</li>
         </ul>
       </>

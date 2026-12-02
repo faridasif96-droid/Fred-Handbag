@@ -640,6 +640,8 @@ function UndoToast({ removed, onUndo, onDone }) {
 
 function Addresses({ profile }) {
   const [wallet, act] = useWallet();
+  // Same kind of rule as cards: one named default, which checkout uses first (addresses never expire, so it's the first)
+  const defaultId = wallet.addresses[0]?.id;
   // Reopen an edit that was left unsaved (kept in sessionStorage)
   const [kept] = useState(() => {
     const all = readAddrDrafts();
@@ -660,7 +662,7 @@ function Addresses({ profile }) {
       {wallet.addresses.map((a, i) => (
         <li key={a.id} className="list-card" data-item={a.id}>
           <h2 tabIndex={-1}>
-            {a.label} {i === 0 && <span className="list-card__tag">Default</span>}
+            {a.label} {a.id === defaultId && <span className="list-card__tag">Default</span>}
           </h2>
           {editing === a.id ? (
             <AddressEditor
@@ -689,7 +691,7 @@ function Addresses({ profile }) {
                 <button type="button" className="list-card__link" onClick={() => setEditing(a.id)} aria-label={`Edit ${a.label} address`}>
                   Edit
                 </button>
-                {i > 0 && (
+                {a.id !== defaultId && (
                   <button type="button" className="list-card__link" onClick={() => {
                     // Like every other action here: say what changed and keep focus on the item as it moves to the top
                     act.makeDefaultAddress(a.id);
