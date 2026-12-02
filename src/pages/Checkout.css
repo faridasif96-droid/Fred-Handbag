@@ -427,7 +427,9 @@
 .saved__option.is-active {
   box-shadow: inset 0 0 0 2px var(--accent-text);
 }
-.saved__option.is-disabled {
+/* The whole row, its disabled radio included (browsers give disabled inputs an arrow), says it can't be picked */
+.saved__option.is-disabled,
+.saved__option.is-disabled input {
   cursor: not-allowed;
 }
 /* An expired card can't be picked, so it gets no hover tint either */
@@ -560,9 +562,6 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.saved__option.is-disabled a {
-  pointer-events: auto;
 }
 .saved__manage {
   align-self: flex-start;
