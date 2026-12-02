@@ -20,13 +20,14 @@ export const products = [
       bandText: '#FBF6F0',
       bandMuted: '#E9C9A8',
     },
-    name: 'The Artisan Carryall',
-    shortName: 'Artisan Carryall',
+    // Renamed from 'Artisan Carryall' to fit its mini size; the slug stays so links, carts and orders keep working
+    name: 'The Artisan Mini',
+    shortName: 'Artisan Mini',
     price: 1250,
     image: img('variant-artisan-carryall-tan-studio.png'),
     cardImage: img('variant-artisan-carryall-tan-studio.png'),
     description:
-      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is a compact top-handle bag: a structured flap, a reinforced base and brushed-silver hardware. It holds a phone, cards and keys. The leather ages into a rich, personal patina.',
+      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Artisan Mini is a compact top-handle bag: a structured flap, a reinforced base and brushed-silver hardware. It holds a phone, cards and keys. The leather ages into a rich, personal patina.',
     colors: [
       { name: 'Tan', hex: '#C4622D', image: img('variant-artisan-carryall-tan-studio.png') },
       { name: 'Espresso', hex: '#2D1409', image: img('variant-artisan-carryall-espresso-studio.png') },
@@ -36,7 +37,7 @@ export const products = [
     spin: spinFrames('artisan-carryall'),
     // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
     gallery: [
-      { src: img('feature-artisan-carryall-2.png'), alt: 'A tan Artisan Carryall held up by its top handle' },
+      { src: img('feature-artisan-carryall-2.png'), alt: 'A tan Artisan Mini held up by its top handle' },
     ],
     cutoutZoom: 1,
     // Sized from the photos: a mini top-handle bag that sits in one hand

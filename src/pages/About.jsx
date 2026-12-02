@@ -132,7 +132,7 @@ export default function About() {
         <div data-reveal>
           <h2>Find the bag you’ll keep</h2>
           <p>
-            Six handbags, from the evening clutch to the everyday carryall.{' '}
+            Six handbags, from the evening clutch to the everyday tote.{' '}
             <Link to="/promise" className="about-cta__link">
               What we promise after you buy
             </Link>
