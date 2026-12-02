@@ -4,6 +4,7 @@ import Header from './components/Header.jsx';
 import DemoNotice from './components/DemoNotice.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import NewsletterModal from './components/NewsletterModal.jsx';
+import KeyboardShortcuts from './components/KeyboardShortcuts.jsx';
 import { BrandFooter, CopyrightFooter } from './components/Footer.jsx';
 import useReveal from './hooks/useReveal.js';
 import Home from './pages/Home.jsx';
@@ -35,7 +36,7 @@ const TITLES = {
 };
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -48,6 +49,12 @@ function RouteEffects() {
       return undefined;
     }
     const t = setTimeout(() => {
+      // A navigation can ask for a field instead (the "/" shortcut lands in the help search)
+      const target = state?.focusId && document.getElementById(state.focusId);
+      if (target) {
+        target.focus();
+        return;
+      }
       const h1 = document.querySelector('#main h1');
       if (!h1) return;
       if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
@@ -112,6 +119,7 @@ export default function App() {
       <SiteFooter />
       <BottomNav />
       <NewsletterModal />
+      <KeyboardShortcuts />
       {import.meta.env.DEV && <DevDataToggle />}
     </>
   );

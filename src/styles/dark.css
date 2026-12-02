@@ -177,3 +177,9 @@ html.theme-fade *::before,
 html.theme-fade *::after {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, fill 0.35s ease !important;
 }
+
+/* Undo bars: the dark espresso bar sits close to the dark page, so a hairline in the field-border colour (3:1+) outlines it */
+html[data-theme='dark'] .undo-toast,
+html[data-theme='dark'] .cart-undo:not(.cart-undo--quiet) {
+  box-shadow: 0 0 0 1px var(--field-border), 0 16px 32px -12px #000000a6;
+}

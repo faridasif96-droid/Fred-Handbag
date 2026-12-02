@@ -386,12 +386,31 @@ function SavedCard({ p, remove }) {
   );
 }
 
+const SAVED_REMOVED_KEY = 'fred-saved-removed';
+
 function Saved() {
   const [saved, toggle, restore] = useSaved();
   const { add, lines } = useCart();
   const bags = saved.map(getProduct).filter(Boolean);
-  // Same "Removed X. Undo" bar as addresses, cards and the cart
-  const [removed, setRemoved] = useState(null); // { slug, index, label }
+  // Same "Removed X. Undo" bar as addresses, cards and the cart. Like the cart, if removing emptied the list
+  // it's kept for this visit (sessionStorage), so switching tabs and coming back still offers Undo.
+  const [removed, setRemoved] = useState(() => {
+    try {
+      if (bags.length) return null; // only meaningful while the list is still empty
+      const kept = JSON.parse(sessionStorage.getItem(SAVED_REMOVED_KEY));
+      return kept && getProduct(kept.slug) ? kept : null;
+    } catch {
+      return null;
+    }
+  }); // { slug, index, label }
+  useEffect(() => {
+    try {
+      if (removed && !bags.length) sessionStorage.setItem(SAVED_REMOVED_KEY, JSON.stringify(removed));
+      else sessionStorage.removeItem(SAVED_REMOVED_KEY);
+    } catch {
+      /* storage blocked: Undo still works until the tab changes */
+    }
+  }, [removed, bags.length]);
   const removeBag = (p) => {
     setRemoved({ slug: p.slug, index: saved.indexOf(p.slug), label: fullName(p) });
     toggle(p.slug);
@@ -646,7 +665,7 @@ function useSavedNote() {
 
 /**
  * "Removed X. Undo" bar, like the cart's: stays while hovered or focused, else fades after 8s.
- * `keep` holds it for the visit (as the cart does when it's emptied), for when it's the only way back.
+ * `keep` stops it fading while it's the only way back (an emptied list); Saved also keeps it in sessionStorage then.
  */
 function UndoToast({ removed, onUndo, onDone, keep = false }) {
   const [paused, setPaused] = useState(false);

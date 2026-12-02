@@ -343,7 +343,7 @@ export default function Cart() {
             <span>
               Removed {removed.name} ({removed.color}).
             </span>
-            <button type="button" onClick={undoRemove}>
+            <button type="button" onClick={undoRemove} aria-label={`Undo: put ${removed.name} in ${removed.color} back in your cart`}>
               Undo
             </button>
           </>

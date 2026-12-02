@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { inMobileFrame, openDesktopSite, openMobileSite } from '../utils/mobileView.js';
+import { openShortcuts } from './KeyboardShortcuts.jsx';
 import './Footer.css';
 
 const PhoneIcon = () => (
@@ -43,6 +44,10 @@ export function CopyrightFooter({ mobile = true }) {
             <PhoneIcon />
             View mobile
           </Link>
+          {/* Desktop footers only: the shortcuts are for keyboards */}
+          <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
+            Keyboard shortcuts
+          </button>
         </nav>
         <p className="copyright-footer__legal">
           {/* Same wording as the About and phone footers */}
@@ -75,6 +80,10 @@ export function BrandFooter() {
             <PhoneIcon />
             View mobile
           </Link>
+          {/* Desktop footers only: the shortcuts are for keyboards */}
+          <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
+            Keyboard shortcuts
+          </button>
         </nav>
       </div>
       <div className="brand-footer__row desktop-only">

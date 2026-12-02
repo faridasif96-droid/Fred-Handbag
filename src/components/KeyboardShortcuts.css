@@ -1,0 +1,112 @@
+/* Keyboard shortcuts list: a native <dialog>, styled like the newsletter card (surface panel, serif heading) */
+.keys {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--border), 0 24px 48px -16px #3d1f0d66;
+}
+.keys::backdrop {
+  background: #1a0f0a73;
+}
+.keys[open] {
+  animation: keys-in 0.25s var(--ease-out, ease) both;
+}
+@keyframes keys-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.keys__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 22px 28px;
+}
+.keys__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.keys__head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 32px;
+}
+.keys__close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+.keys__close:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.keys__list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.keys__list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.keys__list > div:first-child {
+  border-top: 0;
+}
+.keys__list dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.keys__list dd {
+  margin: 0;
+  font-size: 15px;
+  text-align: right;
+  color: var(--ink);
+}
+.keys kbd {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--field-border);
+  border-bottom-width: 2px;
+  background: var(--surface-2);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+.keys__note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keys[open] {
+    animation: none;
+  }
+}

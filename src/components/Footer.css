@@ -18,14 +18,16 @@
   padding-top: 4px;
 }
 .copyright-footer__links a,
-.brand-footer__links a {
+.brand-footer__links a,
+.footer-keys-link {
   position: relative;
   font-size: 14px;
   opacity: 0.7;
   transition: opacity 0.2s ease;
 }
 .copyright-footer__links a::after,
-.brand-footer__links a::after {
+.brand-footer__links a::after,
+.footer-keys-link::after {
   content: '';
   position: absolute;
   left: 0;
@@ -38,11 +40,13 @@
   transition: transform 0.3s ease;
 }
 .copyright-footer__links a:hover,
-.brand-footer__links a:hover {
+.brand-footer__links a:hover,
+.footer-keys-link:hover {
   opacity: 1;
 }
 .copyright-footer__links a:hover::after,
-.brand-footer__links a:hover::after {
+.brand-footer__links a:hover::after,
+.footer-keys-link:hover::after {
   transform: scaleX(1);
 }
 .copyright-footer__legal {
@@ -199,6 +203,12 @@
 }
 
 /* "View mobile" link: opens the phone preview */
+/* "Keyboard shortcuts" is a button (it opens a list), dressed like the links beside it */
+.footer-keys-link {
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
 .footer-mobile-link {
   display: inline-flex;
   align-items: center;
