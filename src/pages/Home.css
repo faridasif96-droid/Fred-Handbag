@@ -116,7 +116,7 @@
   list-style: none;
   font-family: var(--font-ui);
   font-size: 13px;
-  color: var(--grey);
+  color: var(--ink-soft); /* darker than --grey so it stays above 4.5:1 where it meets the photo */
 }
 .hero__trust li {
   display: flex;

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { img, images } from '../data/images.js';
+import { POLICY } from '../data/products.js';
 import './Features.css';
 
 /*
@@ -10,7 +11,7 @@ import './Features.css';
 const PROMISES = [
   {
     id: 'returns',
-    value: '30 days',
+    value: `${POLICY.returnDays} days`,
     title: 'Free returns',
     text: 'Counted from the day it arrives. Send any unused bag back and we refund it to the card you paid with.',
     steps: ['Open the order in My orders and choose Start a return', 'We email a prepaid label within one business day', 'Your refund goes back to your card once the bag reaches the studio'],

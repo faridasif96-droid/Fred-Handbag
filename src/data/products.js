@@ -274,9 +274,14 @@ export const formatPrice = (n) =>
  * Shipping is complimentary on every order (every bag is $750 or more).
  */
 export const SHIPPING = 0;
+// One place for the store's promises; short forms are for tight spots (hero facts, cart badges)
+const RETURN_DAYS = 30;
 export const POLICY = {
+  returnDays: RETURN_DAYS,
   shipping: 'Complimentary express shipping worldwide',
-  returns: 'Free returns within 30 days',
+  shippingShort: 'Complimentary express shipping',
+  returns: `Free returns within ${RETURN_DAYS} days`,
+  returnsShort: `${RETURN_DAYS}-day returns`,
   warranty: '2-year warranty on hardware and edges', // clasps, zips, fittings and edge paint; the leather's wear and patina are not covered (see Our Promise)
   repairs: 'Free stitch repairs for life',
   leather: 'Full-grain leather from Tuscan tanneries',

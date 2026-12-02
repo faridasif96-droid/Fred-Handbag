@@ -389,7 +389,8 @@ export default function Checkout() {
           )}
           {/* After a decline the recovery above is the main action, so retrying the same card is only a quiet link */}
           {retrying && alternatives.length > 0 ? (
-            <button type="button" className="pay-card__retry-link" onClick={() => pay()} disabled={unavailable > 0 || submitting} ref={payRef}>
+            // No payRef here: this link retries a card that just failed, so it must not count as a Pay button for the sticky bar
+            <button type="button" className="pay-card__retry-link" onClick={() => pay()} disabled={unavailable > 0 || submitting}>
               {submitting ? 'Processing…' : `Try ${cardLabel(card)} again`}
             </button>
           ) : (
@@ -433,10 +434,13 @@ export default function Checkout() {
 
       {/* Phone: total and Pay stay in reach at the bottom (the tab bar is hidden on checkout) */}
       <div className={`pay-sticky mobile-only${mainPayVisible ? ' is-hidden' : ''}`}>
-        <span>
-          <small>Total</small>
-          <strong>{formatPrice(total)}</strong>
-        </span>
+        {/* After a decline the button itself carries the amount and full card name, so the total steps aside for room */}
+        {!(retrying && alternatives[0]) && (
+          <span>
+            <small>Total</small>
+            <strong>{formatPrice(total)}</strong>
+          </span>
+        )}
         {/* After a decline, the thumb-reach button pays with the next working card instead of retrying */}
         {retrying && alternatives[0] ? (
           <button
@@ -449,7 +453,7 @@ export default function Checkout() {
             disabled={unavailable > 0 || submitting}
           >
             <LockIcon />
-            {submitting ? 'Processing…' : `Pay ${formatPrice(total)} · ${alternatives[0].brand} ${alternatives[0].last4}`}
+            {submitting ? 'Processing…' : `Pay ${formatPrice(total)} with ${cardLabel(alternatives[0])}`}
           </button>
         ) : (
           <button

@@ -270,3 +270,12 @@
     margin-left: 0;
   }
 }
+.help__statusrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+.help__status:empty {
+  margin: 0;
+}

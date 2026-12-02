@@ -4,7 +4,7 @@ import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import { BackArrow, BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { colorImage, formatPrice, fullName, products, shippingLabel } from '../data/products.js';
+import { colorImage, formatPrice, fullName, POLICY, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
 import { goBack } from '../utils/navigation.js';
@@ -13,7 +13,7 @@ import './Cart.css';
 const ASSURANCES = [
   { icon: BadgeCheckIcon, label: 'Handmade from full-grain leather', short: 'Handmade' },
   { icon: LockIcon, label: 'Secure encrypted payment', short: 'Secure payment' },
-  { icon: ReturnIcon, label: 'Free returns within 30 days', short: '30-day returns' },
+  { icon: ReturnIcon, label: POLICY.returns, short: POLICY.returnsShort },
 ];
 
 const GiftIcon = () => (

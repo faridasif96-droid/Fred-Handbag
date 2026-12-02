@@ -519,12 +519,12 @@
     left: 0;
     right: 0;
     bottom: 0; /* the tab bar is hidden during checkout */
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 40;
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 10px 16px;
+    /* Bottom padding clears the iPhone home indicator (it was being overridden by the shorthand) */
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);

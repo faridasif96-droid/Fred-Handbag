@@ -135,6 +135,7 @@ function highlight(text, allWords) {
 export default function Help() {
   const { hash } = useLocation();
   const [q, setQ] = useState('');
+  const [opened, setOpened] = useState(() => new Set([SECTIONS[0].id])); // answers open while not searching
   const query = q.trim().toLowerCase();
   // Every word has to match somewhere, so "edge paint" or "return label" work, not just exact phrases
   const words = query.split(/\s+/).filter(Boolean);
@@ -147,6 +148,7 @@ export default function Help() {
     const el = hash && document.getElementById(hash.slice(1));
     if (!el) return;
     el.open = true;
+    setOpened((prev) => new Set(prev).add(el.id));
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
   }, [hash]);
 
@@ -156,22 +158,29 @@ export default function Help() {
         <h1>Help &amp; FAQ</h1>
         <p>Sizing, delivery, returns and repairs, in one place.</p>
         <nav className="help__toc" aria-label="On this page">
-          {/* While searching, list only the topics that match. With no match, list them all and clear the search on tap */}
-          {(shown.length ? shown : SECTIONS).map((s) => (
-            <a key={s.id} href={`#${s.id}`} onClick={shown.length ? undefined : () => setQ('')}>
-              {s.title.split(':')[0]}
-            </a>
-          ))}
+          {/* All topics when not searching, or when a search finds nothing (tapping one clears it).
+              While a search has results, the answers below are the list, so the chips step aside. */}
+          {(!query || !shown.length) &&
+            SECTIONS.map((s) => (
+              <a key={s.id} href={`#${s.id}`} onClick={query ? () => setQ('') : undefined}>
+                {s.title.split(':')[0]}
+              </a>
+            ))}
         </nav>
       </header>
       <div className="help__search">
         <label htmlFor="help-q">Search help</label>
         <input id="help-q" type="search" placeholder="Try “returns”, “laptop” or “declined”" value={q} onChange={(e) => setQ(e.target.value)} />
         {/* Always on the page, so screen readers announce the count as soon as it appears */}
-        <p role="status" className="help__status">
-        {query && (
-          <>
-            {shown.length ? `${shown.length} ${shown.length === 1 ? 'answer' : 'answers'} for “${q.trim()}”.` : `Nothing for “${q.trim()}”. Try another word, or pick a topic above.`}{' '}
+        <div className="help__statusrow">
+          <p role="status" className="help__status">
+            {query &&
+              (shown.length
+                ? `${shown.length} ${shown.length === 1 ? 'answer' : 'answers'} for “${q.trim()}”.`
+                : `Nothing for “${q.trim()}”. Try another word, or pick a topic above.`)}
+          </p>
+          {/* Outside the live region, so screen readers hear only the count */}
+          {query && (
             <button
               type="button"
               className="help__clear"
@@ -182,13 +191,30 @@ export default function Help() {
             >
               Clear search
             </button>
-          </>
-        )}
-        </p>
+          )}
+        </div>
       </div>
       <div className="help__list">
         {shown.map((s, i) => (
-          <details key={s.id} id={s.id} className="help__item" open={query ? true : i === 0} data-reveal>
+          <details
+            key={s.id}
+            id={s.id}
+            className="help__item"
+            open={query ? true : opened.has(s.id)}
+            // Remember what the shopper opened, so clearing a search puts things back as they were
+            onToggle={(e) => {
+              if (query) return;
+              const isOpen = e.currentTarget.open;
+              setOpened((prev) => {
+                if (prev.has(s.id) === isOpen) return prev;
+                const next = new Set(prev);
+                if (isOpen) next.add(s.id);
+                else next.delete(s.id);
+                return next;
+              });
+            }}
+            data-reveal
+          >
             <summary>
               {/* One wrapper so a highlighted word stays inside the question, not spread across the row */}
               <span className="help__q">{highlight(s.title, words)}</span>
