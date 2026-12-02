@@ -11,11 +11,39 @@
   padding: 64px 89px 48px 80px;
   font-family: var(--font-ui);
 }
-.copyright-footer__links {
+/* Pages on the first line, the two tools (View mobile, Keyboard shortcuts) on a quieter second line */
+.copyright-footer__links,
+.brand-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+}
+.footer-links__main {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
-  padding-top: 4px;
+  column-gap: 28px;
+  row-gap: 12px;
+}
+.brand-footer .footer-links__main {
+  column-gap: 32px;
+}
+.footer-links__tools {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 8px;
+}
+.copyright-footer__links .footer-links__tools a,
+.brand-footer__links .footer-links__tools a,
+.footer-links__tools .footer-keys-link {
+  font-size: 13px;
+  opacity: 0.6;
+}
+.copyright-footer__links .footer-links__tools a:hover,
+.brand-footer__links .footer-links__tools a:hover,
+.footer-links__tools .footer-keys-link:hover {
+  opacity: 1;
 }
 .copyright-footer__links a,
 .brand-footer__links a,
@@ -49,25 +77,20 @@
 .footer-keys-link:hover::after {
   transform: scaleX(1);
 }
+/* Three short lines, stacked and right-aligned: nothing to wrap, no divider left dangling */
 .copyright-footer__legal {
   margin: 0;
   display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-  font-weight: 300;
-  font-size: 20px;
-  line-height: 24px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
 }
-.copyright-footer__legal svg {
-  margin-top: 3px;
-}
-.copyright-footer__rule {
-  width: 1px;
-  height: 16px;
-  margin: 4px 0 0 4px;
-  background: var(--surface);
+.copyright-footer__legal span:not(:first-child) {
+  opacity: 0.7;
 }
 
 .brand-footer {
@@ -89,11 +112,6 @@
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: 24px;
-}
-.brand-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
 }
 .brand-footer__legal {
   font-size: 12px;
@@ -182,9 +200,6 @@
 @media (max-width: 1100px) {
   .copyright-footer__inner {
     padding-inline: 48px;
-  }
-  .copyright-footer__legal {
-    font-size: 16px;
   }
   .brand-footer {
     padding-inline: 48px;

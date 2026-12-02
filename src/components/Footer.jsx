@@ -35,26 +35,29 @@ export function CopyrightFooter({ mobile = true }) {
     <footer className={`copyright-footer ${mobile ? '' : 'copyright-footer--desktop-only'}`}>
       <div className="copyright-footer__inner desktop-only">
         <nav className="copyright-footer__links" aria-label="Footer">
-          <Link to="/collection">Shop</Link>
-          <Link to="/promise">Our Promise</Link>
-          <Link to="/about">About</Link>
-          <Link to="/help">Help &amp; FAQ</Link>
-          <Link to="/account">Account</Link>
-          <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
-            <PhoneIcon />
-            View mobile
-          </Link>
-          {/* Desktop footers only: the shortcuts are for keyboards */}
-          <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
-            Keyboard shortcuts
-          </button>
+          {/* The site's pages on one line; the two tools on a quieter line of their own, so nothing wraps by accident */}
+          <div className="footer-links__main">
+            <Link to="/collection">Shop</Link>
+            <Link to="/promise">Our Promise</Link>
+            <Link to="/about">About</Link>
+            <Link to="/help">Help &amp; FAQ</Link>
+            <Link to="/account">Account</Link>
+          </div>
+          <div className="footer-links__tools">
+            <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
+              <PhoneIcon />
+              View mobile
+            </Link>
+            {/* Desktop footers only: the shortcuts are for keyboards */}
+            <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
+              Keyboard shortcuts
+            </button>
+          </div>
         </nav>
+        {/* Same wording and order as the About and phone footers; stacked, so no divider is ever left dangling */}
         <p className="copyright-footer__legal">
-          {/* Same wording as the About and phone footers */}
           <span>© 2026 Farid Asif. All rights reserved.</span>
-          <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Demo site: nothing is sold or charged.</span>
-          <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
         </p>
       </div>
@@ -71,19 +74,23 @@ export function BrandFooter() {
         <span className="brand-footer__name">FRED HANDBAG</span>
         {/* Same links as every other page's footer (the logo in the header goes home) */}
         <nav className="brand-footer__links" aria-label="Footer">
-          <Link to="/collection">Shop</Link>
-          <Link to="/promise">Our Promise</Link>
-          <Link to="/about">About</Link>
-          <Link to="/help">Help &amp; FAQ</Link>
-          <Link to="/account">Account</Link>
-          <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
-            <PhoneIcon />
-            View mobile
-          </Link>
-          {/* Desktop footers only: the shortcuts are for keyboards */}
-          <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
-            Keyboard shortcuts
-          </button>
+          <div className="footer-links__main">
+            <Link to="/collection">Shop</Link>
+            <Link to="/promise">Our Promise</Link>
+            <Link to="/about">About</Link>
+            <Link to="/help">Help &amp; FAQ</Link>
+            <Link to="/account">Account</Link>
+          </div>
+          <div className="footer-links__tools">
+            <Link to="/mobile" className="footer-mobile-link" onClick={openMobile}>
+              <PhoneIcon />
+              View mobile
+            </Link>
+            {/* Desktop footers only: the shortcuts are for keyboards */}
+            <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
+              Keyboard shortcuts
+            </button>
+          </div>
         </nav>
       </div>
       <div className="brand-footer__row desktop-only">

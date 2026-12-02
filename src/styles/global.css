@@ -412,21 +412,27 @@ input {
   }
 }
 
-/* ---------- Desktop back button (product, cart, checkout) — matches Paper ---------- */
+/* ---------- "← Back" (product, cart, order, checkout) ----------
+   A quiet, compact link in the site's ink: 15px bold with a 20px arrow, 44px tall to click. It points the way
+   without competing with the page title below it. */
 .back-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 35px;
+  gap: 6px;
+  height: 44px;
   padding: 0;
   background: none;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 30px;
-  line-height: 35px;
+  font-size: 15px;
+  line-height: 20px;
   letter-spacing: 0.02em;
-  color: #172542;
+  color: var(--ink);
   transition: color 0.2s ease, transform 0.2s var(--ease-out);
+}
+.back-pill svg {
+  width: 20px;
+  height: 20px;
 }
 /* Turns orange when hovered, pressed or focused */
 .back-pill:hover,
@@ -485,6 +491,14 @@ input {
 }
 /* Pages that keep Back on a phone too (order detail): a smaller arrow and word */
 @media (max-width: 768px) {
+  /* Phone: one Back size on every page (cart, order and checkout's "Back to cart") */
+  .back-pill--compact {
+    font-size: 16px;
+  }
+  .back-pill--compact svg {
+    width: 22px;
+    height: 22px;
+  }
   .back-pill--phone {
     height: 44px;
     margin-top: 8px;
@@ -498,19 +512,7 @@ input {
   }
 }
 
-/* Compact "← Back to cart": one small size at every width, grouped tight above a page heading */
-.back-pill--compact {
-  height: 44px;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: 0.02em;
-  color: var(--ink-strong);
-}
-.back-pill--compact svg {
-  width: 20px;
-  height: 20px;
-}
+/* Compact (checkout's "← Back to cart"): the standard size above, shown at every width */
 
 /* Keeps a short phrase on one line when its sentence wraps */
 .nowrap {

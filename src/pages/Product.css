@@ -862,7 +862,7 @@
   display: flex; /* no extra line-height space under the button */
   max-width: 1440px;
   margin: 0 auto;
-  padding: 41px 120px 0;
+  padding: 20px 120px 0; /* same 20px under the header as cart and checkout */
 }
 @media (max-width: 1200px) {
   .product__backrow {
