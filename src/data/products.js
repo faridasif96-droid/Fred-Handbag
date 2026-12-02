@@ -218,14 +218,11 @@ export const products = [
     ],
     cutout: img('cutout-paris-crossbody.png'),
     spin: spinFrames('paris-crossbody'),
-    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
-    gallery: [
-      { src: img('feature-paris-crossbody-2.png'), alt: 'A hand-stitched tan leather edge on the workbench' },
-    ],
+    // No Up close photos yet: the only candidate showed a laced edge this bag doesn't have (add the bag's own when shot)
     size: { cm: [22, 16, 7], note: 'Gold-tone chain strap · 55 cm drop' },
-    specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain'], ['Closure', 'Magnetic flap'], ['Made in', 'Florence, Italy']],
+    specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain'], ['Closure', 'Magnetic flap, gold push-lock'], ['Made in', 'Florence, Italy']],
     details: {
-      materials: 'Smooth full-grain leather, gold-tone chain strap, magnetic flap closure.',
+      materials: 'Smooth full-grain leather, gold-tone chain strap, magnetic flap with a gold push-lock.',
       dimensions: '22 × 16 × 7 cm. Strap drop 55 cm.',
       care: 'Wipe with a soft dry cloth. Polish the chain with a jewelry cloth.',
     },

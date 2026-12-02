@@ -76,11 +76,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease-out);
 }
-.promise-hero__photo:hover img {
-  transform: scale(1.03);
-}
+/* Not a link, so no hover zoom: the zoom marks clickable cards */
 
 /* ---------- Three promises: one card each, with how to use it ---------- */
 .promise-cards {
@@ -194,10 +191,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease-out);
-}
-.promise-cover__photo:hover img {
-  transform: scale(1.03);
 }
 .promise-cover__text {
   display: flex;

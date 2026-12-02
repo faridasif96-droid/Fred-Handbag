@@ -26,11 +26,8 @@
 .product__image {
   aspect-ratio: 1;
   border-radius: 8px;
-  transition: transform 1.2s var(--ease-out);
 }
-.product__media:hover .product__image {
-  transform: scale(1.03);
-}
+/* The photo isn't a link, so it doesn't zoom on hover (the colour swap fades it instead) */
 .product__image--mobile {
   display: none;
 }
