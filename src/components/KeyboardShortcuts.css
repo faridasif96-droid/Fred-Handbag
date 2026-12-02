@@ -9,6 +9,10 @@
   color: var(--ink);
   box-shadow: 0 0 0 1px var(--border), 0 24px 48px -16px #3d1f0d66;
 }
+/* Dark: the hairline uses the field-border colour (3:1+), so the panel's edge shows against the dimmed page */
+html[data-theme='dark'] .keys {
+  box-shadow: 0 0 0 1px var(--field-border), 0 24px 48px -16px #000000a6;
+}
 .keys::backdrop {
   background: #1a0f0a73;
 }
@@ -98,6 +102,14 @@
   font-weight: 700;
   font-size: 13px;
   color: var(--ink);
+}
+.keys__sub {
+  margin: 4px 0 -8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 .keys__note {
   margin: 0;

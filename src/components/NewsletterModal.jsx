@@ -92,7 +92,8 @@ export default function NewsletterModal() {
 
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && close();
+    // An open dialog (the shortcuts list) owns Escape; it shouldn't also dismiss the card for good
+    const onKey = (e) => e.key === 'Escape' && !document.querySelector('dialog[open]') && close();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);

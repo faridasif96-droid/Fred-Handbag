@@ -418,7 +418,7 @@
   font-size: 14px;
   line-height: 20px;
   color: var(--ink-soft);
-  cursor: pointer;
+  cursor: var(--cursor-link, pointer);
   transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 .saved__option:hover {
@@ -443,7 +443,7 @@
 }
 .saved__option input {
   margin-top: 3px;
-  cursor: pointer; /* the radio matches its row; the more specific .is-disabled rule above keeps not-allowed */
+  cursor: var(--cursor-link, pointer); /* the radio matches its row; the more specific .is-disabled rule above keeps not-allowed */
   accent-color: var(--orange);
 }
 .saved__option strong {

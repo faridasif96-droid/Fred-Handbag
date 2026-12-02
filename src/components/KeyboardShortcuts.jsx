@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CloseIcon } from './Icons.jsx';
+import { products } from '../data/products.js';
 import './KeyboardShortcuts.css';
 
 /** Opens the shortcuts list from anywhere (the footer link uses this). */
@@ -13,14 +14,26 @@ const GO = {
   s: { to: '/collection', label: 'Shop' },
   c: { to: '/cart', label: 'Cart' },
   a: { to: '/account', label: 'Account' },
+  b: { to: '/account?tab=saved', label: 'Saved bags' },
 };
 const SEQUENCE_MS = 1500;
 
-/** Typing in a field, a select or editable text never triggers a shortcut. */
+// Inputs you don't type into: shortcuts still work while one of these has focus
+const NON_TEXT_INPUTS = new Set(['radio', 'checkbox', 'button', 'submit', 'reset', 'range', 'color', 'file', 'image']);
+
+/** Typing in a text field, a select or editable text never triggers a shortcut. */
 function isTyping(el) {
   if (!el) return false;
   const tag = el.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+  if (tag === 'INPUT') return !NON_TEXT_INPUTS.has(el.type);
+  return tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
+/** The bag before or after this one, in collection order (wraps round). */
+function neighbour(slug, step) {
+  const i = products.findIndex((p) => p.slug === slug);
+  if (i < 0) return null;
+  return products[(i + step + products.length) % products.length];
 }
 
 /**
@@ -69,11 +82,31 @@ export default function KeyboardShortcuts() {
         const dest = GO[key.toLowerCase()];
         if (dest) {
           e.preventDefault();
-          if (dest.to !== pathname) navigate(dest.to);
+          // Already there: nothing to do (no duplicate history entry)
+          if (dest.to !== window.location.pathname + window.location.search) navigate(dest.to);
         }
         return;
       }
       pendingG.current = 0;
+
+      // On a bag's page: step through the collection, or add this bag (same as its Add to cart button)
+      const onBag = pathname.startsWith('/product/') && pathname.slice('/product/'.length);
+      if (onBag && (key === '[' || key === ']')) {
+        const next = neighbour(onBag, key === ']' ? 1 : -1);
+        if (next) {
+          e.preventDefault();
+          navigate(`/product/${next.slug}`);
+        }
+        return;
+      }
+      if (onBag && (key === 'a' || key === 'A')) {
+        const add = document.querySelector('.product__add');
+        if (add && !add.disabled) {
+          e.preventDefault();
+          add.click();
+        }
+        return;
+      }
 
       if (key === '?') {
         e.preventDefault();
@@ -133,6 +166,21 @@ export default function KeyboardShortcuts() {
               <kbd>Esc</kbd>
             </dt>
             <dd>Close this list or the newsletter card</dd>
+          </div>
+        </dl>
+        <h3 className="keys__sub">On a bag&apos;s page</h3>
+        <dl className="keys__list">
+          <div>
+            <dt>
+              <kbd>[</kbd> <kbd>]</kbd>
+            </dt>
+            <dd>Previous or next bag</dd>
+          </div>
+          <div>
+            <dt>
+              <kbd>a</kbd>
+            </dt>
+            <dd>Add it to your cart</dd>
           </div>
         </dl>
         <p className="keys__note">Shortcuts are off while you type in a field.</p>

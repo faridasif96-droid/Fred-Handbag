@@ -117,7 +117,7 @@ a {
 
 button {
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-link, pointer);
   border: none;
   background: none;
   color: inherit;
@@ -506,4 +506,47 @@ input {
 /* Phone "← Back" row on cart and checkout (the order page uses .order-page__back; the BackPill itself is styled above) */
 .phone-backrow {
   align-self: flex-start;
+}
+
+/* ---------- Cursor: a light-brown gradient triangle (desktop with a mouse only) ----------
+   The tip is the hotspot. A white halo and a dark edge keep it visible on cream, photos and the dark theme.
+   Things you can click get a deeper brown version of the same triangle; text fields keep the I-beam. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ecd0ae'/><stop offset='1' stop-color='%23b98455'/></linearGradient></defs><path d='M3 3 24 12 12 24Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/><path d='M3 3 24 12 12 24Z' fill='url(%23g)' stroke='%235a2e12' stroke-width='1.5' stroke-linejoin='round'/></svg>") 3 3, auto;
+    --cursor-link: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23cf9460'/><stop offset='1' stop-color='%238a4d24'/></linearGradient></defs><path d='M3 3 24 12 12 24Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/><path d='M3 3 24 12 12 24Z' fill='url(%23g)' stroke='%233d1f0d' stroke-width='1.5' stroke-linejoin='round'/></svg>") 3 3, pointer;
+  }
+  html {
+    cursor: var(--cursor);
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role='button'],
+  [role='tab'],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled) {
+    cursor: var(--cursor-link);
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']):not([type='range']),
+  textarea,
+  [contenteditable='true'] {
+    cursor: text;
+  }
+}
+/* High-contrast modes use the system cursors */
+@media (forced-colors: active) {
+  html,
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role='button'],
+  [role='tab'],
+  input {
+    cursor: auto;
+  }
 }
