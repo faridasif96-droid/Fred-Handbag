@@ -392,7 +392,7 @@ export default function Checkout() {
                 </div>
               )}
               <p className="pay-card__declined-help">
-                Not sure why? <Link to="/help#payment">Payment help</Link>
+                Not sure why? <Link to="/help#payment" className="pay-card__help-link">Payment help</Link>
               </p>
             </div>
           )}

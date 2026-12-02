@@ -42,7 +42,7 @@ export default function NewsletterModal() {
       return undefined;
     }
     // Not inside the mobile preview's phone frame
-    if (pathname !== '/' || alreadySeen() || window.self !== window.top) return undefined;
+    if (alreadySeen() || window.self !== window.top) return undefined;
     const start = Date.now();
     const show = () => {
       if (Date.now() - start < MIN_DELAY_MS) return;

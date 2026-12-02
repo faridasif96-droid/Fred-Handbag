@@ -135,11 +135,6 @@
   align-items: center;
   gap: 8px;
 }
-.mobile-footer__meta span {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: #9a9ca2;
-}
 .mobile-footer__meta small {
   font-size: 11px;
   color: #8a8a8a;

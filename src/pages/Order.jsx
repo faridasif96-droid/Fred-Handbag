@@ -139,7 +139,12 @@ export default function Order() {
       </section>
 
       {/* The main action follows the order's state; while a confirm prompt is open, its buttons are the only filled ones */}
-      <div className="confirm__actions" data-reveal style={{ '--reveal-delay': '200ms' }}>
+      {/* A delivered order with a return started has only "All orders" here, which phones hide, so the row goes too (no empty gap) */}
+      <div
+        className={`confirm__actions${delivered && returnStarted && !isCancelled ? ' desktop-only' : ''}`}
+        data-reveal
+        style={{ '--reveal-delay': '200ms' }}
+      >
         {delivered && !returnStarted && (
           <Link to="/account?tab=care" className={`confirm__btn${!canReturn && !promptOpen ? ' confirm__btn--primary' : ''}`}>
             Request a repair

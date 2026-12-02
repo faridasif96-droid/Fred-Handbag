@@ -98,9 +98,10 @@ export function MobileFooter() {
         <Link to="/account">Account</Link>
       </nav>
       <div className="mobile-footer__meta">
-        <span>EST. 2024 · VIA DE&apos; TORNABUONI, FIRENZE</span>
+        {/* Same three lines, in the same order, as the desktop footers */}
         <small>© 2026 Farid Asif. All rights reserved.</small>
         <small>Demo site: nothing is sold or charged.</small>
+        <small>Est. 2024 · Via de&apos; Tornabuoni, Firenze</small>
       </div>
       {canShowDesktop && (
         <div className="mobile-footer__view">
