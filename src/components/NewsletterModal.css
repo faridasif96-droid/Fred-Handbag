@@ -111,10 +111,15 @@
   }
 }
 
+/* The phone tab bar shows up to 768px, so the card sits above it at every width that has one */
+@media (max-width: 768px) {
+  .nl-card {
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+}
 @media (max-width: 600px) {
   .nl-card {
     right: 16px;
-    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px); /* above the tab bar */
     padding: 24px 20px 20px;
   }
   .nl-card h2 {
