@@ -192,6 +192,11 @@
   margin-bottom: -20px;
 }
 .help__search label {
+  /* A 44px tap area (tapping it focuses the search box) without adding visible space */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
   font-weight: 700;
   font-size: 14px;
   color: var(--ink);

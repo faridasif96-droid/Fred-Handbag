@@ -165,24 +165,21 @@ export default function Help() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                onClick={
-                  query
-                    ? (e) => {
-                        // Clear the search, open that answer and scroll to it ourselves:
-                        // if the address already ends in #this-topic, the browser wouldn't scroll on its own
-                        e.preventDefault();
-                        setQ('');
-                        setOpened((prev) => new Set(prev).add(s.id));
-                        window.history.replaceState(null, '', `#${s.id}`);
-                        setTimeout(() => {
-                          const answer = document.getElementById(s.id);
-                          answer?.scrollIntoView({ block: 'start' });
-                          // Keyboard and screen-reader users land on the answer too, not just the page
-                          answer?.querySelector('summary')?.focus({ preventScroll: true });
-                        }, 60);
-                      }
-                    : undefined
-                }
+                onClick={(e) => {
+                  // Every topic link opens its answer and scrolls to it ourselves (clearing any search):
+                  // if the address already ends in #this-topic, the browser wouldn't reopen or scroll on its own
+                  e.preventDefault();
+                  setQ('');
+                  setOpened((prev) => new Set(prev).add(s.id));
+                  window.history.replaceState(null, '', `#${s.id}`);
+                  setTimeout(() => {
+                    const answer = document.getElementById(s.id);
+                    if (answer) answer.open = true;
+                    answer?.scrollIntoView({ block: 'start' });
+                    // Keyboard and screen-reader users land on the answer too, not just the page
+                    answer?.querySelector('summary')?.focus({ preventScroll: true });
+                  }, 60);
+                }}
               >
                 {s.title.split(':')[0]}
               </a>

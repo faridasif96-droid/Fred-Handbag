@@ -90,8 +90,8 @@ export default function Checkout() {
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId) || profile.addresses[0]; // same fallback as the card
-  // Fall back to the first saved card if the chosen one has gone (removed in another tab, say)
-  const card = profile.cards.find((c) => c.id === cardId) || profile.cards[0];
+  // If the chosen card has gone (removed in another tab, say), fall back to one that can actually pay (not expired)
+  const card = profile.cards.find((c) => c.id === cardId) || usable[0] || profile.cards[0];
   const shipTo = { fullName: addr.name || name, ...addr, phone: profile.phone };
   const retrying = declined && declined.id === card.id; // the declined card is still the one selected
   // Saved cards that can take over after a decline (never the always-declining demo card)
@@ -479,7 +479,7 @@ export default function Checkout() {
             disabled={unavailable > 0 || submitting}
           >
             <LockIcon />
-            {submitting ? 'Processing…' : retrying ? 'Try again' : 'Pay'}
+            {submitting ? 'Processing…' : retrying ? `Try ${cardLabel(card)} again` : 'Pay'}
           </button>
         )}
       </div>
