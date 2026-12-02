@@ -143,6 +143,14 @@ html[data-theme='dark'] .product--themed .product__price {
 html[data-theme='dark'] .product--themed .product__buy {
   color: var(--ink);
 }
+/* Dark: the hover fill is the light ink with dark text, the reverse of the outline */
+@media (hover: hover) {
+  html[data-theme='dark'] .product--themed .product__buy:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+}
 
 /* ---------- Cut-out photos: they're shot on white and blended in with multiply,
    so in dark mode they sit on a soft light "studio" tile instead of the dark card ---------- */
