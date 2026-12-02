@@ -29,7 +29,10 @@ export default function Order() {
 
   if (!order) {
     return (
-      <div className="confirm">
+      <div className="confirm order-page">
+        <div className="order-page__back">
+          <BackPill fallback="/account" phone />
+        </div>
         <div className="confirm__message">
           <h1>We couldn’t find that order</h1>
           <p>Order {number} isn’t on this account. Your orders are listed in your account.</p>
@@ -58,8 +61,8 @@ export default function Order() {
 
   return (
     <div className="confirm order-page">
-      {/* Same wrapper as cart and checkout, so "← Back" sits in the same place on phones */}
-      <div className="order-page__back phone-backrow">
+      {/* Same BackPill, gutter and top padding as cart and checkout, so "← Back" sits in the same place on phones */}
+      <div className="order-page__back">
         <BackPill fallback="/account" phone />
       </div>
       <div className="confirm__message order-page__head" data-reveal>
@@ -161,7 +164,8 @@ export default function Order() {
             Continue shopping
           </Link>
         )}
-        <Link to="/account" className="confirm__btn">
+        {/* Phones already have "← Back" to the account at the top, so this only shows on desktop */}
+        <Link to="/account" className="confirm__btn desktop-only">
           All orders
         </Link>
       </div>

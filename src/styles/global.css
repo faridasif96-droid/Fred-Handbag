@@ -499,7 +499,7 @@ input {
   white-space: nowrap;
 }
 
-/* Phone "← Back" row on cart and checkout (the BackPill itself is styled above, like the order page's) */
+/* Phone "← Back" row on cart and checkout (the order page uses .order-page__back; the BackPill itself is styled above) */
 .phone-backrow {
   align-self: flex-start;
 }

@@ -46,13 +46,11 @@ export function CopyrightFooter({ mobile = true }) {
         </nav>
         <p className="copyright-footer__legal">
           {/* Same wording as the About and phone footers */}
-          <span>Demo site: nothing is sold or charged</span>
+          <span>© 2026 Farid Asif. All rights reserved.</span>
+          <span className="copyright-footer__rule" aria-hidden="true" />
+          <span>Demo site: nothing is sold or charged.</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
-          <span className="copyright-footer__rule" aria-hidden="true" />
-          <span>© 2026 Farid Asif</span>
-          <span className="copyright-footer__rule" aria-hidden="true" />
-          <span>All rights reserved</span>
         </p>
       </div>
       {mobile && <MobileFooter />}

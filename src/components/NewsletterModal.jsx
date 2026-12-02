@@ -36,6 +36,11 @@ export default function NewsletterModal() {
   const inputRef = useRef(null);
 
   useEffect(() => {
+    // The card belongs to the homepage: leaving it closes the card (not marked seen), so it never covers cart or checkout
+    if (pathname !== '/') {
+      setOpen(false);
+      return undefined;
+    }
     // Not inside the mobile preview's phone frame
     if (pathname !== '/' || alreadySeen() || window.self !== window.top) return undefined;
     const start = Date.now();
