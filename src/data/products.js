@@ -36,6 +36,11 @@ export const products = [
     ],
     cutout: img('cutout-artisan-carryall.png'),
     spin: spinFrames('artisan-carryall'),
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    gallery: [
+      { src: img('feature-artisan-carryall-2.png'), alt: 'A tan Artisan Carryall held up by its top handle' },
+      { src: img('feature-artisan-carryall-3.png'), alt: 'The tan Artisan Carryall resting on a stone block in low light' },
+    ],
     cutoutZoom: 1,
     size: { cm: [34, 26, 14], note: 'Handle drop 11 cm · fits a 13" laptop' },
     specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed gold'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Florence, Italy']],
@@ -77,6 +82,11 @@ export const products = [
     ],
     cutout: img('cutout-soho-tote.png'),
     spin: spinFrames('soho-tote'),
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    gallery: [
+      { src: img('feature-soho-tote-3.png'), alt: 'Brushed-gold hardware on a black Soho Tote' },
+      { src: img('feature-soho-tote-1.png'), alt: 'Close-up of black pebble-grain leather' },
+    ],
     size: { cm: [40, 30, 15], note: 'Handle drop 24 cm · shoulder-carry friendly' },
     specs: [['Exterior', 'Pebble-grain Italian leather'], ['Hardware', 'Brushed gold'], ['Interior', 'Suede lining, zip pocket'], ['Made in', 'Florence, Italy']],
     details: {
@@ -120,6 +130,12 @@ export const products = [
     ],
     cutout: img('cutout-riviera-clutch.png'),
     spin: spinFrames('riviera-clutch'),
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    gallery: [
+      { src: img('feature-riviera-clutch-3.png'), alt: 'The polished gold clasp on a cream Riviera Clutch' },
+      { src: img('feature-riviera-clutch-1.png'), alt: 'Folds of cream silk-satin' },
+      { src: img('feature-riviera-clutch-2.png'), alt: 'Cream satin being stitched by hand at a lamp-lit bench' },
+    ],
     cutoutZoom: 1,
     size: { cm: [26, 14, 5], note: 'Detachable 110 cm chain' },
     specs: [['Exterior', 'Silk-satin over a leather frame'], ['Clasp', 'Polished signature clasp'], ['Interior', 'Leather lining'], ['Made in', 'Florence, Italy']],
@@ -161,6 +177,11 @@ export const products = [
     ],
     cutout: img('cutout-milano-satchel.png'),
     spin: spinFrames('milano-satchel'),
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    gallery: [
+      { src: img('feature-milano-satchel-1.png'), alt: 'Close-up of black pebbled calfskin' },
+      { src: img('feature-milano-satchel-2.png'), alt: 'Hands stitching black pebbled leather with waxed thread' },
+    ],
     size: { cm: [28, 21, 11], note: 'Handle drop 9 cm · adjustable shoulder strap' },
     specs: [['Exterior', 'Pebbled calfskin'], ['Hardware', 'Polished silver turn-lock'], ['Interior', 'Microsuede lining, card slots'], ['Made in', 'Florence, Italy']],
     details: {
@@ -199,6 +220,10 @@ export const products = [
     ],
     cutout: img('cutout-paris-crossbody.png'),
     spin: spinFrames('paris-crossbody'),
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    gallery: [
+      { src: img('feature-paris-crossbody-2.png'), alt: 'A hand-stitched tan leather edge on the workbench' },
+    ],
     size: { cm: [22, 16, 7], note: 'Gold-tone chain strap · 55 cm drop' },
     specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain'], ['Closure', 'Magnetic flap'], ['Made in', 'Florence, Italy']],
     details: {
@@ -237,6 +262,10 @@ export const products = [
     ],
     cutout: img('cutout-monaco-hobo.png'),
     spin: spinFrames('monaco-hobo'),
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    gallery: [
+      { src: img('feature-monaco-hobo-1.png'), alt: 'Close-up of chocolate full-grain leather' },
+    ],
     size: { cm: [36, 30, 12], note: 'Strap drop 24 cm · shoulder carry' },
     specs: [['Exterior', 'Pebbled full-grain leather'], ['Hardware', 'Brushed gold'], ['Interior', 'Cotton lining, zip pocket'], ['Made in', 'Florence, Italy']],
     details: {

@@ -73,7 +73,7 @@
   transition: transform 0.8s var(--ease-out);
 }
 .c-card:hover .c-card__img {
-  transform: scale(1.05);
+  transform: scale(1.03); /* a gentle lean-in, not a lunge */
 }
 .c-card__body {
   display: flex;

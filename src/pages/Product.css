@@ -5,7 +5,7 @@
 
 .product__hero {
   display: flex;
-  gap: 80px;
+  gap: 64px;
   padding: 32px 120px 64px; /* same 120px edge as the sections below */
   max-width: 1440px;
   margin: 0 auto;
@@ -21,13 +21,15 @@
   overflow: hidden;
   align-self: flex-start;
 }
+/* The bag, big: a square frame across most of the width (the info column is narrower), so wide and tall
+   bags alike show whole, without the extra crop a taller frame gives a clutch */
 .product__image {
   aspect-ratio: 1;
   border-radius: 8px;
   transition: transform 1.2s var(--ease-out);
 }
 .product__media:hover .product__image {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 .product__image--mobile {
   display: none;
@@ -48,7 +50,7 @@
 }
 
 .product__info {
-  flex: 0 0 520px;
+  flex: 0 0 460px;
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -235,7 +237,7 @@
   transition: transform 0.9s var(--ease-out);
 }
 .f-card:hover .f-card__img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 .f-card__body {
   padding: 18px 20px 20px;
@@ -553,7 +555,7 @@
   transition: transform 0.8s var(--ease-out);
 }
 .rec-card:hover .rec-card__img img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 .rec-card__body {
   display: flex;
@@ -855,6 +857,111 @@
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ---------- Up close: the bag's own detail and in-use photographs ----------
+   One wide frame, two side by side, or one tall beside two stacked. No captions; the alt text describes. */
+.pclose {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 120px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.pclose h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--ink);
+}
+.pclose__grid {
+  display: grid;
+  gap: 16px;
+}
+.pclose__grid--1 .pclose__photo {
+  aspect-ratio: 21 / 9;
+}
+.pclose__grid--2 {
+  grid-template-columns: 1fr 1fr;
+}
+.pclose__grid--2 .pclose__photo {
+  aspect-ratio: 4 / 3;
+}
+.pclose__grid--3 {
+  grid-template-columns: 3fr 2fr;
+}
+/* The two smaller photos set the height; the large one fills beside them (near square, so little is cropped) */
+.pclose__grid--3 .pclose__photo:first-child {
+  grid-row: span 2;
+}
+.pclose__grid--3 .pclose__photo:not(:first-child) {
+  aspect-ratio: 4 / 3;
+}
+.pclose__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.pclose__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+@media (hover: hover) {
+  .pclose__photo:hover img {
+    transform: scale(1.03);
+  }
+}
+@media (max-width: 1100px) {
+  .pclose {
+    padding-inline: 48px;
+  }
+  .pclose h2 {
+    font-size: 34px;
+    line-height: 42px;
+  }
+}
+@media (max-width: 768px) {
+  .pclose {
+    padding: 40px 24px 8px;
+    gap: 20px;
+  }
+  .pclose h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .pclose__grid {
+    gap: 12px;
+  }
+  .pclose__grid--1 .pclose__photo {
+    aspect-ratio: 4 / 3;
+  }
+  /* Phone: the tall photo across the top, the other two side by side under it */
+  .pclose__grid--3 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .pclose__grid--3 .pclose__photo:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .pclose__grid--3 .pclose__photo:not(:first-child),
+  .pclose__grid--2 .pclose__photo {
+    aspect-ratio: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pclose__photo img {
+    transition: none;
+  }
 }
 
 /* Desktop back pill row above the hero */

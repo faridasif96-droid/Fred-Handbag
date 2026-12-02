@@ -86,6 +86,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- The material: full-grain leather and the patina it earns (the studio band below covers the stitching) ---------- */}
+      <section className="material" aria-labelledby="material-title">
+        <div className="material__frame" data-reveal>
+          <img src={img('leather-texture.png')} alt="Close-up of full-grain brown leather, its natural grain and creases showing" loading="lazy" />
+          <div className="material__text">
+            <h2 id="material-title">A patina of its own.</h2>
+            <p>Full-grain hides keep their natural surface, so every bag softens and darkens with the years you carry it.</p>
+            <Link to="/help#care" className="material__link">
+              How to care for it <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- The studio: one place, one pair of hands per bag ---------- */}
       {/* Same on every screen size: phones get the stacked version (Home.css) */}
       <section className="studio" aria-labelledby="studio-title">

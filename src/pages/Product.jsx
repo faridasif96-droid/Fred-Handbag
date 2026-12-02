@@ -276,6 +276,22 @@ export default function Product() {
         </section>
       )}
 
+      {/* The bag's own detail and in-use photographs: the promises in the copy, pictured */}
+      {product.gallery?.length > 0 && (
+        <section className="pclose" aria-labelledby="pclose-title">
+          <h2 id="pclose-title" data-reveal>
+            Up close
+          </h2>
+          <div className={`pclose__grid pclose__grid--${Math.min(product.gallery.length, 3)}`} data-reveal style={delay(80)}>
+            {product.gallery.slice(0, 3).map((g) => (
+              <div key={g.src} className="pclose__photo">
+                <img src={g.src} alt={g.alt} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="pdetails" aria-labelledby="pdetails-title">
         <header className="pdetails__head" data-reveal>
           <h2 id="pdetails-title">Product details</h2>
