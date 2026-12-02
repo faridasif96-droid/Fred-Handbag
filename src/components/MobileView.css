@@ -49,10 +49,24 @@ html.in-mobile-frame::-webkit-scrollbar {
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 15px;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s ease;
 }
-.mview__desktop:hover {
-  box-shadow: 0 0 0 1px var(--border), 0 8px 20px -10px #3d1f0d40;
+/* Hover shadow on a layer that fades in, not an animated box-shadow */
+.mview__desktop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 20px -10px #3d1f0d40;
+  transition: opacity 0.2s ease;
+}
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .mview__desktop:hover::after {
+    opacity: 1;
+  }
 }
 .mview__desktop:active {
   transform: scale(0.97);

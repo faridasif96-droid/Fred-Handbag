@@ -72,10 +72,13 @@
 .footer-keys-link:hover {
   opacity: 1;
 }
-.copyright-footer__links a:hover::after,
-.brand-footer__links a:hover::after,
-.footer-keys-link:hover::after {
-  transform: scaleX(1);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .copyright-footer__links a:hover::after,
+  .brand-footer__links a:hover::after,
+  .footer-keys-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 /* Three short lines, stacked and right-aligned: nothing to wrap, no divider left dangling */
 .copyright-footer__legal {

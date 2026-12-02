@@ -34,6 +34,14 @@
     transform: scale(1.06);
   }
 }
+/* Reduced motion: same entrance as a fade only */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes hero-settle {
+    from {
+      opacity: 0;
+    }
+  }
+}
 .hero__content {
   max-width: 540px;
   display: flex;
@@ -84,8 +92,11 @@
   display: inline-block;
   transition: transform 0.3s var(--ease-out);
 }
-.hero__story:hover span {
-  transform: translateX(4px);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .hero__story:hover span {
+    transform: translateX(4px);
+  }
 }
 .hero__link,
 .featured__all {
@@ -101,10 +112,13 @@
   display: inline-block;
   transition: transform 0.3s var(--ease-out);
 }
-.hero__link:hover span,
-.featured__all:hover span,
-.pick-card:hover .pick-card__cta span {
-  transform: translateX(4px);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .hero__link:hover span,
+  .featured__all:hover span,
+  .pick-card:hover .pick-card__cta span {
+    transform: translateX(4px);
+  }
 }
 .hero__trust {
   display: flex;
@@ -174,7 +188,9 @@
   border-radius: 14px;
   overflow: hidden;
   background: var(--cream-2);
-  transition: box-shadow 0.4s var(--ease-out);
+  /* drop-shadow (GPU filter), not box-shadow, so the hover shadow fades without repainting */
+  filter: drop-shadow(0 20px 20px #2d140900);
+  transition: filter 0.4s var(--ease-out);
 }
 .pick-card__img img {
   width: 100%;
@@ -196,14 +212,17 @@
   background-repeat: no-repeat;
   transition: transform 0.9s var(--ease-out);
 }
-.pick-card:hover .pick-card__wide {
-  transform: scale(1.03);
-}
-.pick-card:hover .pick-card__img {
-  box-shadow: 0 20px 40px #2d140926;
-}
-.pick-card:hover .pick-card__img img {
-  transform: scale(1.03);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .pick-card:hover .pick-card__wide {
+    transform: scale(1.03);
+  }
+  .pick-card:hover .pick-card__img {
+    filter: drop-shadow(0 20px 20px #2d140926);
+  }
+  .pick-card:hover .pick-card__img img {
+    transform: scale(1.03);
+  }
 }
 .pick-card__badge {
   position: absolute;

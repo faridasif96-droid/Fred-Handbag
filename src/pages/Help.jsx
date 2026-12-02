@@ -112,7 +112,7 @@ const SECTIONS = [
 
 // Words people might type for each answer, so the filter finds it
 const KEYWORDS = {
-  sizing: 'size sizing dimensions measurements fit laptop strap drop handle cm inches width height depth',
+  sizing: 'size sizing dimensions measurements fit phone strap drop handle cm inches width height depth',
   shipping: 'shipping delivery courier express track tracking country countries duties customs tax gift wrap box',
   returns: 'return returns refund exchange money back 30 days label',
   repairs: 'warranty repair repairs stitch broken clasp zip strap hardware fix guarantee edge edges paint peeling cracking',
@@ -196,7 +196,7 @@ export default function Help() {
       </header>
       <div className="help__search">
         <label htmlFor="help-q">Search help</label>
-        <input id="help-q" type="search" placeholder="Try “returns”, “laptop” or “declined”" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input id="help-q" type="search" placeholder="Try “returns”, “strap” or “declined”" value={q} onChange={(e) => setQ(e.target.value)} />
         {/* Always on the page, so screen readers announce the count as soon as it appears */}
         <div className="help__statusrow">
           <p role="status" className="help__status">

@@ -8,9 +8,9 @@ export const products = [
     slug: 'artisan-carryall',
     // Page personality: colour mood, tagline and story band on the product page
     personality: {
-      persona: 'The Heritage Traveler',
-      tagline: 'Made to travel. Made to last.',
-      story: 'Cut from a single full-grain hide and stitched by hand in Florence, it’s built for long journeys — and only grows richer with every one.',
+      persona: 'The Heritage Classic',
+      tagline: 'Small in hand. Made to last.',
+      story: 'Cut from a single full-grain hide and stitched by hand in Florence, it’s sized for the essentials — and only grows richer the more it’s carried.',
       tint: '#F4EADF',
       accent: '#AE612D',
       label: '#A25429',
@@ -25,10 +25,8 @@ export const products = [
     price: 1250,
     image: img('2H3HHMW19GYXS5KS6BYRPHHFVT.jpg'),
     cardImage: img('variant-artisan-carryall-tan-studio.png'),
-    mobileImage: img('2ZTHCGCYX0YN13EV7HVSSXGVBT.png'),
-    mobileCardImage: img('5RMZKDA14KG9GH17YYHQE8PPGS.png'),
     description:
-      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is built for travel: a structured shape, a reinforced base and brushed-silver hardware. The leather ages into a rich, personal patina.',
+      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is a compact top-handle bag: a structured flap, a reinforced base and brushed-silver hardware. It holds a phone, cards and keys. The leather ages into a rich, personal patina.',
     colors: [
       { name: 'Tan', hex: '#C4622D', image: img('variant-artisan-carryall-tan-studio.png') },
       { name: 'Espresso', hex: '#2D1409', image: img('variant-artisan-carryall-espresso-studio.png') },
@@ -41,11 +39,12 @@ export const products = [
       { src: img('feature-artisan-carryall-2.png'), alt: 'A tan Artisan Carryall held up by its top handle' },
     ],
     cutoutZoom: 1,
-    size: { cm: [34, 26, 14], note: 'Handle drop 11 cm · fits a 13" laptop' },
+    // Sized from the photos: a mini top-handle bag that sits in one hand
+    size: { cm: [21, 17, 9], note: 'Handle drop 7 cm · holds a phone, cards and keys' },
     specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed silver'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Full-grain Tuscan calfskin, brushed-silver hardware, cotton-twill lining. Hand-stitched edges.',
-      dimensions: '34 × 26 × 14 cm. Handle drop 11 cm. Fits a 13" laptop.',
+      dimensions: '21 × 17 × 9 cm. Handle drop 7 cm. Holds a phone, cards and keys.',
       care: 'Wipe with a soft dry cloth. Condition every 6 months. Store in the dust bag away from direct sunlight.',
     },
   },
@@ -71,7 +70,6 @@ export const products = [
     price: 1450,
     image: img('4BR8WX11TYEQE86PGH50FZCV8M.png'),
     cardImage: img('variant-soho-tote-black.png'),
-    mobileCardImage: img('46M5A6YCNXE3XTXTFW2YXCAY33.png'),
     description:
       'Cut from pebble-grain Italian leather and stitched by hand in our Florence studio, the Soho Tote holds its structured shape through long days. Reinforced handles take the weight of a full day; the hardware is brushed gold.',
     colors: [
@@ -116,10 +114,10 @@ export const products = [
     price: 890,
     image: img('variant-riviera-clutch-cream.png'),
     cardImage: img('variant-riviera-clutch-cream.png'),
-    // Whole-clutch shot for the homepage's tall cards (the card photo is a close-up)
+    // Wider studio shot for the homepage's tall cards
     pickImage: img('riviera-clutch-wide-studio.png'),
     description:
-      'Silk-satin stretched over a leather frame by hand in our Florence studio, the Riviera Clutch catches evening light and closes with a polished clasp. Small enough to hold, with a detachable chain for when you need your hands.',
+      'Silk-satin stretched over a leather frame by hand in our Florence studio, the Riviera Clutch catches evening light and closes with a polished clasp. Sized to carry in one hand, with room for a phone, cards and a lipstick.',
     colors: [
       { name: 'Cream', hex: '#F5E6DA', image: img('variant-riviera-clutch-cream.png') },
       { name: 'Blush', hex: '#E9B7B7', image: img('variant-riviera-clutch-blush.png') },
@@ -134,11 +132,11 @@ export const products = [
       { src: img('feature-riviera-clutch-2.png'), alt: 'Cream satin being stitched by hand at a lamp-lit bench' },
     ],
     cutoutZoom: 1,
-    size: { cm: [26, 14, 5], note: 'Detachable 110 cm chain' },
+    size: { cm: [26, 14, 5], note: 'Hand-held clutch · no strap' },
     specs: [['Exterior', 'Silk-satin over a leather frame'], ['Clasp', 'Polished signature clasp'], ['Interior', 'Leather lining'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Silk-satin over a structured leather frame, polished gold clasp, leather lining.',
-      dimensions: '26 × 14 × 5 cm. Detachable 110 cm chain.',
+      dimensions: '26 × 14 × 5 cm. Hand-held clutch, no strap.',
       care: 'Spot clean only. Keep away from perfume and moisture. Store flat in the dust bag.',
     },
   },

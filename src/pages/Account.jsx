@@ -1140,7 +1140,7 @@ export default function Account() {
         <nav className="account__nav" aria-label="Account">
           {TABS.map((t) => (
             <button key={t.id} className={t.id === active ? 'is-active' : ''} onClick={() => open(t.id)} aria-current={t.id === active ? 'page' : undefined}>
-              {t.label}
+              <span>{t.label}</span>
               {t.id === 'saved' && saved.length > 0 && <span className="account__count">{saved.length}</span>}
             </button>
           ))}

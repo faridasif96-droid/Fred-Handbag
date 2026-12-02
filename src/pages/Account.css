@@ -56,13 +56,29 @@
     transform: scaleX(0);
   }
 }
+/* Reduced motion: same entrance as a fade only */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes bar-grow {
+    from {
+      opacity: 0;
+    }
+  }
+}
 .account__head h1 {
-  animation: tab-in 0.4s var(--ease-out);
+  animation: tab-in 0.2s var(--ease-out);
 }
 @keyframes tab-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(4px);
+  }
+}
+/* Reduced motion: same entrance as a fade only */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes tab-in {
+    from {
+      opacity: 0;
+    }
   }
 }
 .orders__link {
@@ -92,14 +108,21 @@
   font-size: 16px;
   color: var(--ink-soft);
   text-align: left;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease;
 }
-.account__nav button {
-  transition: color 0.2s ease, padding-left 0.3s var(--ease-out);
+/* Hover nudge: the label (and count) slide with transform, so nothing re-lays out each frame
+   and the divider line stays put */
+.account__nav button > * {
+  transition: transform 0.3s var(--ease-out);
 }
 .account__nav button:hover:not(.is-active) {
   color: var(--ink);
-  padding-left: 14px;
+}
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .account__nav button:hover:not(.is-active) > * {
+    transform: translateX(6px);
+  }
 }
 .account__nav button.is-active {
   font-weight: 700;
@@ -459,8 +482,11 @@
   cursor: var(--cursor-link, pointer);
   transition: box-shadow 0.2s ease, transform 0.2s var(--ease-out);
 }
-.appearance__option:hover {
-  transform: translateY(-2px);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .appearance__option:hover {
+    transform: translateY(-2px);
+  }
 }
 .appearance__option.is-active {
   box-shadow: inset 0 0 0 2px var(--orange);
@@ -690,8 +716,11 @@
   object-fit: cover;
   transition: transform 0.6s var(--ease-out);
 }
-.saved-card__img:hover img {
-  transform: scale(1.03);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .saved-card__img:hover img {
+    transform: scale(1.03);
+  }
 }
 .saved-card__body {
   display: flex;

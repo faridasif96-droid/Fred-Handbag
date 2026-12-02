@@ -126,17 +126,37 @@ export default function Cart() {
   }, [removed, notice, paused, lines.length]);
 
   const removeLine = (l, index) => {
-    setRemoved({
-      item: { id: l.id, slug: l.product.slug, color: l.color, qty: l.qty },
-      index,
-      name: fullName(l.product),
-      color: l.color,
-    });
-    setNotice(null);
-    remove(l.id);
-    // Keyboard users land on Undo (focus keeps the bar open)
-    // Focus Undo: in the floating bar, or inside the empty-cart card when that was the last bag
-    setTimeout(() => document.querySelector('.cart-undo button, .cart-empty__undo')?.focus(), 60);
+    const el = document.querySelector(`.cart-line[data-line="${l.id}"]`);
+    if (el?.dataset.leaving) return; // already collapsing: ignore a double click
+    const finish = () => {
+      setRemoved({
+        item: { id: l.id, slug: l.product.slug, color: l.color, qty: l.qty },
+        index,
+        name: fullName(l.product),
+        color: l.color,
+      });
+      setNotice(null);
+      remove(l.id);
+      // Keyboard users land on Undo (focus keeps the bar open)
+      // Focus Undo: in the floating bar, or inside the empty-cart card when that was the last bag
+      setTimeout(() => document.querySelector('.cart-undo button, .cart-empty__undo')?.focus(), 60);
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!el || reduce || !el.animate) return finish();
+    // Collapse the line (fade, then shrink its height and the 20px gap below) so the lines under it
+    // slide up instead of jumping. Height is the documented exception to transform-only motion.
+    el.dataset.leaving = '1';
+    const h = el.getBoundingClientRect().height;
+    const cs = getComputedStyle(el); // phone widths use smaller padding than the desktop 24px
+    el.style.overflow = 'hidden';
+    el.animate(
+      [
+        { opacity: 1, height: `${h}px`, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, marginBottom: '0px' },
+        { opacity: 0, height: '0px', paddingTop: '0px', paddingBottom: '0px', marginBottom: '-20px' },
+      ],
+      // The site's --ease-out curve (global.css), written out because WAAPI can't read CSS variables
+      { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' },
+    ).finished.then(finish, finish);
   };
   // Empty-cart picks: the bestsellers, minus a bag just removed (Undo already brings that one back)
   const recs = [...EMPTY_RECS, ...products]

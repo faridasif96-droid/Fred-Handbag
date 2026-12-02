@@ -8,10 +8,19 @@
   justify-content: space-between;
   padding: 0 42px 0 26px;
   background: var(--grad-nav);
-  transition: box-shadow 0.3s ease;
 }
-.site-header.is-scrolled {
+/* Shadow once the page scrolls: a full-width layer that fades in, so the bar isn't repainted each frame */
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
   box-shadow: 0 6px 20px #00000033;
+  transition: opacity 0.3s ease;
+}
+.site-header.is-scrolled::after {
+  opacity: 1;
 }
 
 .site-header__logo {
@@ -56,9 +65,14 @@
   transform-origin: left;
   transition: transform 0.35s var(--ease-out);
 }
-.site-nav__link:hover::after,
 .site-nav__link.active::after {
   transform: scaleX(1);
+}
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .site-nav__cart {
@@ -67,8 +81,11 @@
   color: #fbf6f0;
   transition: transform 0.25s var(--ease-out);
 }
-.site-nav__cart:hover {
-  transform: translateY(-2px);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__cart:hover {
+    transform: translateY(-2px);
+  }
 }
 /* The page you're on: the same underline the text links use, under the cart or heart icon */
 .site-nav__cart::after {
@@ -113,6 +130,14 @@
     transform: scale(0.6);
   }
 }
+/* Reduced motion: same entrance as a fade only */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes badge-pop {
+    from {
+      opacity: 0;
+    }
+  }
+}
 
 @media (max-width: 1000px) and (min-width: 769px) {
   .site-header {
@@ -145,11 +170,13 @@
   }
   /* Slides out of the way while scrolling down to read, back in on scroll up (see Header.jsx) */
   .site-header {
-    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+    transition: transform 0.3s var(--ease-out);
   }
   .site-header.is-hidden {
     transform: translateY(-100%);
-    box-shadow: none;
+  }
+  .site-header.is-hidden::after {
+    opacity: 0;
   }
 }
 /* Saved-bags heart sits just before the cart */

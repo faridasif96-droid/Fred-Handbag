@@ -27,6 +27,14 @@
     transform: scale(0.7);
   }
 }
+/* Reduced motion: no movement, so nothing to animate */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes save-pop {
+    from {
+      opacity: 1;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .save-btn.is-on svg {
     animation: none;

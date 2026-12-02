@@ -86,7 +86,9 @@
   width: 220px;
   height: 200px;
   border-radius: 10px;
-  transition: box-shadow 0.4s var(--ease-out);
+  /* drop-shadow (GPU filter), not box-shadow, so the hover shadow fades without repainting */
+  filter: drop-shadow(0 10px 10px #0000);
+  transition: filter 0.4s var(--ease-out);
 }
 /* Like every other clickable card: the photo zooms 103% inside its frame (a copy of the frame's own
    background on ::before, so the photo can zoom while the rounded frame stays put) */
@@ -102,11 +104,14 @@
   border-radius: inherit;
   transition: transform 0.8s var(--ease-out);
 }
-.cart-line__img:hover {
-  box-shadow: 0 10px 20px #0000001f;
-}
-.cart-line__img:hover::before {
-  transform: scale(1.03);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .cart-line__img:hover {
+    filter: drop-shadow(0 10px 10px #0000001f);
+  }
+  .cart-line__img:hover::before {
+    transform: scale(1.03);
+  }
 }
 .cart-line__info {
   min-width: 0;
@@ -184,8 +189,11 @@
 .cart-line__remove svg {
   transition: transform 0.25s var(--ease-out);
 }
-.cart-line__remove:hover svg {
-  transform: rotate(-12deg);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .cart-line__remove:hover svg {
+    transform: rotate(-12deg);
+  }
 }
 
 /* ---------- Delivery + gift notes ---------- */
@@ -333,6 +341,14 @@
     transform: translateY(12px);
   }
 }
+/* Reduced motion: same entrance as a fade only */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes undo-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
 .cart-undo > span:only-child {
   padding-right: 10px;
 }
@@ -440,8 +456,11 @@
   border-radius: inherit;
   transition: transform 0.8s var(--ease-out);
 }
-.cart-rec__img:hover::before {
-  transform: scale(1.03);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .cart-rec__img:hover::before {
+    transform: scale(1.03);
+  }
 }
 .cart-rec__meta {
   display: flex;

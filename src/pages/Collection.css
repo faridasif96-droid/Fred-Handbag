@@ -52,11 +52,25 @@
   border-radius: 16px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--border), 0 16px 32px -20px #3d1f0d40;
-  transition: box-shadow 0.3s ease;
+  position: relative;
 }
-/* Photo zoom only: no lift, so the card stays put under the cursor */
-.c-card:hover {
+/* Photo zoom only: no lift, so the card stays put under the cursor. The deeper hover shadow is drawn
+   once on this layer and faded in (opacity), instead of repainting an animated box-shadow each frame. */
+.c-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
   box-shadow: inset 0 0 0 1px #e0d6ca, 0 22px 40px -20px #3d1f0d59;
+  transition: opacity 0.3s ease;
+}
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .c-card:hover::after {
+    opacity: 1;
+  }
 }
 .c-card__link {
   display: flex;
@@ -72,8 +86,11 @@
   aspect-ratio: 347 / 320;
   transition: transform 0.8s var(--ease-out);
 }
-.c-card:hover .c-card__img {
-  transform: scale(1.03); /* a gentle lean-in, not a lunge */
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .c-card:hover .c-card__img {
+    transform: scale(1.03); /* a gentle lean-in, not a lunge */
+  }
 }
 .c-card__body {
   display: flex;
@@ -134,9 +151,12 @@
   background: var(--orange);
   color: var(--white);
 }
-.c-card__cta:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .c-card__cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
 }
 .c-card__cta:active,
 .c-card__add:active {
@@ -153,7 +173,12 @@
 }
 .c-card__add:hover {
   background: color-mix(in srgb, var(--ink) 6%, transparent);
-  transform: translateY(-2px);
+}
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .c-card__add:hover {
+    transform: translateY(-2px);
+  }
 }
 .c-card__add.is-added {
   background: var(--ink);

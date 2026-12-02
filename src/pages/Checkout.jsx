@@ -72,14 +72,19 @@ export default function Checkout() {
     const later = setTimeout(check, 400); // after the decline box appears and scrolls into place
     // Check again once scrolling settles, so the header's 0.3s slide in or out is taken into account
     let settle;
+    let frame = 0; // measures at most once per frame, however many scroll events arrive
     const onScroll = () => {
-      check();
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        check();
+      });
       clearTimeout(settle);
       settle = setTimeout(check, 350);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', check);
     return () => {
+      cancelAnimationFrame(frame);
       clearTimeout(later);
       clearTimeout(settle);
       window.removeEventListener('scroll', onScroll);

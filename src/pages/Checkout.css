@@ -235,9 +235,12 @@
   text-transform: none;
   transition: filter 0.2s ease, transform 0.2s var(--ease-out);
 }
-.pay-card__btn:hover:not(:disabled) {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+/* Mouse only: a tap on a phone would leave it stuck mid-hover */
+@media (hover: hover) and (pointer: fine) {
+  .pay-card__btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
 }
 
 /* ---------- Empty cart ---------- */

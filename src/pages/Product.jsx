@@ -79,12 +79,21 @@ export default function Product() {
       const offScreen = !!r && (r.bottom < 0 || r.top > window.innerHeight - 140);
       setShowBar(window.innerWidth <= 768 && offScreen && !footerInView);
     };
+    // Measures at most once per frame, however many scroll events arrive
+    let frame = 0;
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        check();
+      });
+    };
     check();
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
   }, [slug]);
 
@@ -95,12 +104,20 @@ export default function Product() {
     });
   }, [product]);
 
+  // Previous photo, painted under the new one so a colour change cross-fades instead of dipping.
+  // Computed here (not from mainImage, which is defined after the early return) so hook order never changes.
+  const shownImage = product ? product.colors.find((c) => c.name === color)?.image || product.image : null;
+  const prevImage = useRef(shownImage);
+  const underImage = prevImage.current;
+  useEffect(() => {
+    prevImage.current = shownImage;
+  }, [shownImage]);
+
   if (!product) return <NotFound />;
 
   // Each colour can have its own photo; without one, the product's own images are used.
   const variantImage = product.colors.find((c) => c.name === color)?.image;
   const mainImage = variantImage || product.image;
-  const mobileImage = variantImage ? null : product.mobileImage;
 
   // The next three bags in the collection (wrapping round), so every page recommends different pieces.
   const start = products.findIndex((p) => p.slug === product.slug);
@@ -164,7 +181,7 @@ export default function Product() {
         <BackPill fallback="/collection" />
       </div>
       <section className="product__hero">
-        <div className="product__media" data-reveal="fade">
+        <div className="product__media" style={{ '--under-img': `url(${underImage})` }}>
           <div
             key={mainImage}
             className="product__image product__image--swap bg-cover"
@@ -172,20 +189,13 @@ export default function Product() {
             role="img"
             aria-label={`${product.name} in ${color}`}
           />
-          {mobileImage && (
-            <div
-              className="product__image product__image--mobile bg-cover"
-              style={{ backgroundImage: `url(${mobileImage})` }}
-              aria-hidden="true"
-            />
-          )}
           <button className="product__back mobile-only" onClick={() => goBack(navigate, '/collection')} aria-label="Go back">
             <BackArrow />
           </button>
         </div>
 
         <div className="product__info">
-          <div className="product__titleblock" data-reveal style={delay(80)}>
+          <div className="product__titleblock">
             <h1>{fullName(product)}</h1>
             {pers && <p className="product__tagline">{pers.tagline}</p>}
             <div className="product__pricerow">
@@ -195,11 +205,11 @@ export default function Product() {
             </div>
           </div>
 
-          <p className="product__desc" data-reveal style={delay(160)}>
+          <p className="product__desc">
             {product.description}
           </p>
 
-          <div className="product__options" data-reveal style={delay(240)}>
+          <div className="product__options">
             <fieldset className="product__colors">
               <legend>
                 Color: <span className="product__colorname">{color}</span>

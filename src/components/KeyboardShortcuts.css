@@ -25,6 +25,14 @@ html[data-theme='dark'] .keys {
     transform: translateY(8px) scale(0.98);
   }
 }
+/* Reduced motion: same entrance as a fade only */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes keys-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
 
 .keys__panel {
   display: flex;

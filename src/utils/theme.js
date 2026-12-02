@@ -27,15 +27,22 @@ export function applyTheme(choice, { fade = false } = {}) {
   const theme = resolve(choice);
   const root = document.documentElement;
   if (root.dataset.theme === theme) return;
-  if (fade && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    // A short cross-fade of colours only, so switching doesn't flash
-    root.classList.add('theme-fade');
-    clearTimeout(applyTheme.t);
-    applyTheme.t = setTimeout(() => root.classList.remove('theme-fade'), 400);
+  const swap = () => {
+    root.dataset.theme = theme;
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[theme]);
+  };
+  // Cross-fade between a snapshot of the old page and the new one (see dark.css): the browser fades two
+  // flat images on the compositor instead of repainting every element's colours each frame.
+  // Browsers without view transitions, and reduced motion, switch instantly.
+  if (fade && document.startViewTransition && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    // Elements' own colour transitions are switched off for the swap, so the new snapshot is final at once
+    root.classList.add('theme-switching');
+    const vt = document.startViewTransition(swap);
+    vt.finished.finally(() => root.classList.remove('theme-switching'));
+  } else {
+    swap();
   }
-  root.dataset.theme = theme;
-  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[theme]);
 }
 
 /** The saved choice plus a setter that saves and applies it; keeps 'system' in step with the device. */
