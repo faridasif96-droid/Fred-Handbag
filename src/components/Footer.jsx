@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CopyrightIcon, FacebookIcon, InstagramIcon, XIcon } from './Icons.jsx';
+import { CopyrightIcon } from './Icons.jsx';
 import { inMobileFrame, openDesktopSite, openMobileSite } from '../utils/mobileView.js';
 import './Footer.css';
 
@@ -45,7 +45,6 @@ export function CopyrightFooter({ mobile = true }) {
             View mobile
           </Link>
         </nav>
-        <Social className="copyright-footer__social" />
         <p className="copyright-footer__legal">
           <span>Demo site: nothing is sold</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
@@ -84,28 +83,10 @@ export function BrandFooter() {
       </div>
       <div className="brand-footer__row desktop-only">
         <span className="brand-footer__legal">© 2026 Farid Asif. All rights reserved. Demo site: nothing is sold.</span>
-        <Social className="brand-footer__social" />
         <span className="brand-footer__est">Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
       </div>
       <MobileFooter />
     </footer>
-  );
-}
-
-/** Instagram, Facebook and X: the same three links in every footer. */
-function Social({ className }) {
-  return (
-    <div className={className}>
-      <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
-        <InstagramIcon />
-      </a>
-      <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
-        <FacebookIcon />
-      </a>
-      <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
-        <XIcon />
-      </a>
-    </div>
   );
 }
 
@@ -120,7 +101,6 @@ export function MobileFooter() {
         <Link to="/help">Help &amp; FAQ</Link>
         <Link to="/account">Account</Link>
       </nav>
-      <Social className="mobile-footer__social" />
       <div className="mobile-footer__meta">
         <span>EST. 2024 · VIA DE&apos; TORNABUONI, FIRENZE</span>
         <small>© 2026 Farid Asif. All rights reserved.</small>

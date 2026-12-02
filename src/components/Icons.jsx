@@ -126,24 +126,6 @@ export const EnvelopeIcon = (p) => (
   </svg>
 );
 
-export const InstagramIcon = (p) => (
-  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" {...p}>
-    <path {...stroke} d="M14.6 5.4h0M5.8 1.7h8.4a4.2 4.2 0 0 1 4.2 4.2v8.4a4.2 4.2 0 0 1-4.2 4.2H5.8a4.2 4.2 0 0 1-4.2-4.2V5.8a4.2 4.2 0 0 1 4.2-4.2Zm7.6 7.8a3.4 3.4 0 1 1-6.7 1 3.4 3.4 0 0 1 6.7-1Z" />
-  </svg>
-);
-
-export const FacebookIcon = (p) => (
-  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" {...p}>
-    <path {...stroke} d="M15 1.7h-2.5a4.2 4.2 0 0 0-4.2 4.2v2.5H5.8v3.3h2.5v6.7h3.4v-6.7h2.5l.8-3.3h-3.3V5.8c0-.4.4-.8.8-.8H15V1.7Z" />
-  </svg>
-);
-
-export const XIcon = (p) => (
-  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" {...p}>
-    <path {...stroke} d="M15 5L5 15M5 5l10 10" />
-  </svg>
-);
-
 export const ConfirmShield = (p) => (
   <svg viewBox="0 0 129 188" width="129" height="187" aria-hidden="true" {...p}>
     <defs>
