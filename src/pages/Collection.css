@@ -52,10 +52,10 @@
   border-radius: 16px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--border), 0 16px 32px -20px #3d1f0d40;
-  transition: box-shadow 0.3s ease, transform 0.3s var(--ease-out);
+  transition: box-shadow 0.3s ease;
 }
+/* Photo zoom only: no lift, so the card stays put under the cursor */
 .c-card:hover {
-  transform: translateY(-3px);
   box-shadow: inset 0 0 0 1px #e0d6ca, 0 22px 40px -20px #3d1f0d59;
 }
 .c-card__link {

@@ -114,7 +114,7 @@ export const products = [
     fullName: 'The Riviera Clutch',
     shortName: 'Riviera Clutch',
     price: 890,
-    image: img('3QY9WQ9TZ6XPC8YJJHSG1VX98G.png'),
+    image: img('variant-riviera-clutch-cream.png'),
     cardImage: img('variant-riviera-clutch-cream.png'),
     // Whole-clutch shot for the homepage's tall cards (the card photo is a close-up)
     pickImage: img('riviera-clutch-wide-studio.png'),
@@ -164,7 +164,8 @@ export const products = [
     shortName: 'Milano Satchel',
     price: 1100,
     image: img('43YV0MRXVAPP88PZH9AGFS4ZDR.png'),
-    cardImage: img('7YSX63ATMV91RMD5TM7MS26C2S.png'),
+    // Same bag as the page photo (the old card shot showed a different satchel)
+    cardImage: img('43YV0MRXVAPP88PZH9AGFS4ZDR.png'),
     description:
       'Milanese lines, made by hand in our Florence studio. The Milano Satchel is a compact structured form with a pebbled leather exterior, polished silver hardware, and a signature turn-lock closure.',
     colors: [
