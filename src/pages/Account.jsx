@@ -73,6 +73,7 @@ const DRAFT_KEY = 'fred-profile-draft'; // sessionStorage: unsaved profile edits
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const THIS_YEAR = new Date().getFullYear();
+const LATEST_YEAR = THIS_YEAR - 13; // account holders are 13 or older
 const daysIn = (m, y) => new Date(y || 2000, m + 1, 0).getDate(); // leap years allowed when no year yet
 
 /** Reads the stored date of birth ("May 14, 1992", or "partial:m-d-y" while unfinished) into parts. */
@@ -90,10 +91,18 @@ function splitDob(value) {
 /** Month / Day / Year dropdowns, so only a real past date can be picked. */
 function DobField({ value, error, onChange }) {
   const { m, d, y } = splitDob(value);
+  const [note, setNote] = useState('');
   const set = (part, v) => {
     const next = { m, d, y, [part]: v };
-    // Keep the day valid for the month (e.g. no February 30)
-    if (next.m !== '' && next.d !== '' && Number(next.d) > daysIn(Number(next.m), Number(next.y))) next.d = '';
+    setNote('');
+    // Keep the day valid for the month: move it to the month's last day, and say so
+    if (next.m !== '' && next.d !== '') {
+      const last = daysIn(Number(next.m), Number(next.y));
+      if (Number(next.d) > last) {
+        next.d = String(last);
+        setNote(`Day changed to ${last}: ${MONTHS[next.m]}${next.y ? ` ${next.y}` : ''} has ${last} days.`);
+      }
+    }
     const filled = [next.m, next.d, next.y].filter((x) => x !== '').length;
     if (filled === 0) onChange('');
     else if (filled === 3) onChange(`${MONTHS[next.m]} ${next.d}, ${next.y}`);
@@ -123,13 +132,16 @@ function DobField({ value, error, onChange }) {
         </select>
         <select aria-label="Year" autoComplete="bday-year" value={y} onChange={(e) => set('y', e.target.value)} {...invalid}>
           <option value="">Year</option>
-          {Array.from({ length: THIS_YEAR - 1900 + 1 }, (_, i) => THIS_YEAR - i).map((yr) => (
+          {Array.from({ length: LATEST_YEAR - 1900 + 1 }, (_, i) => LATEST_YEAR - i).map((yr) => (
             <option key={yr} value={String(yr)}>
               {yr}
             </option>
           ))}
         </select>
       </div>
+      <p className="pfield__note" role="status">
+        {note}
+      </p>
       {error && (
         <p className="pfield__error" id="dob-error">
           {error}
@@ -639,6 +651,7 @@ function Addresses({ profile }) {
   const [note, showNote, clearNote] = useSavedNote();
   const [removed, setRemoved] = useState(null); // { item, index, label } for Undo
   const [adding, setAdding] = useState(!!kept.added);
+  const [addNote, setAddNote] = useState(''); // e.g. "New address discarded." next to the Add button
   const fresh = () => ({ id: `addr-${Date.now().toString(36)}`, label: '', address: '', address2: '', city: '', region: '', postcode: '', country: 'United States' });
   const [blank, setBlank] = useState(() => (kept.added ? { ...kept.added } : fresh()));
   return (
@@ -687,6 +700,7 @@ function Addresses({ profile }) {
                     className="list-card__link list-card__link--quiet"
                     onClick={() => {
                       clearNote();
+                      writeAddrDraft(a.id, null); // its kept edits go with it
                       setRemoved({ item: a, index: i, label: `the ${a.label} address` });
                       act.removeAddress(a.id);
                       setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
@@ -706,7 +720,7 @@ function Addresses({ profile }) {
               {readAddrDrafts()[a.id] && (
                 <p className="list-card__pending">
                   Unsaved changes kept.{' '}
-                  <button type="button" className="list-card__link" onClick={() => setEditing(a.id)}>
+                  <button type="button" className="list-card__link" onClick={() => setEditing(a.id)} aria-label={`Continue editing the ${a.label} address`}>
                     Continue editing
                   </button>
                 </p>
@@ -723,9 +737,11 @@ function Addresses({ profile }) {
               defaultName={`${profile.firstName} ${profile.lastName}`.trim()}
               isNew
               address={blank}
-              onCancel={() => {
+              onCancel={(discarded) => {
                 setAdding(false);
                 setBlank(fresh());
+                // Set after the status line is back on the page, so screen readers announce it
+                if (discarded) setTimeout(() => setAddNote('New address discarded.'), 120);
                 setTimeout(() => document.querySelector('.list-card__add')?.focus(), 60);
               }}
               onSave={(fields) => {
@@ -738,9 +754,21 @@ function Addresses({ profile }) {
             />
           </>
         ) : (
-          <button type="button" className="list-card__add" onClick={() => setAdding(true)}>
-            + Add an address
-          </button>
+          <>
+            <button
+              type="button"
+              className="list-card__add"
+              onClick={() => {
+                setAddNote('');
+                setAdding(true);
+              }}
+            >
+              + Add an address
+            </button>
+            <p className="list-card__saved list-card__saved--quiet" role="status">
+              {addNote}
+            </p>
+          </>
         )}
       </li>
     </ul>

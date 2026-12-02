@@ -1057,3 +1057,16 @@
     transition: none;
   }
 }
+
+/* How many more of this colour fit under the 10-per-bag limit */
+.product__room {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+}
+.product__add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}

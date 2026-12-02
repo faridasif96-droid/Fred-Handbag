@@ -1094,3 +1094,28 @@
 .pfield select[aria-invalid='true'] {
   border-color: var(--danger);
 }
+/* Room for the dropdown arrow so "Day" and "Year" stay readable on phones */
+.dob-row select {
+  padding: 0 30px 0 12px;
+}
+.pfield__note:empty {
+  display: none;
+}
+.pfield__note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+.list-card__saved--quiet:empty {
+  display: none;
+}
+/* Phones: Month on its own row, Day and Year side by side, so every value is readable */
+@media (max-width: 600px) {
+  .dob-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .dob-row select:first-child {
+    grid-column: 1 / -1;
+  }
+}

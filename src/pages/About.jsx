@@ -9,8 +9,10 @@ const CRAFT = [
   { title: 'Cut', text: 'Each bag starts as a single full-grain hide from an eco-certified Tuscan tannery, cut by hand around its marks.' },
   { title: 'Stitch', text: 'Seams are saddle-stitched by hand with waxed linen thread, two needles through each hole, so one broken stitch never unravels the rest.' },
   { title: 'Edge', text: 'Every raw edge is sanded, painted and burnished in layers, so it stays smooth for years of carrying.' },
-  { title: 'Check', text: 'The finished bag is checked before it is wrapped. If a stitch ever loosens later, we mend it free, for as long as you own it.' },
+  { title: 'Check', text: 'The finished bag is checked seam by seam by a second pair of hands, then wrapped in its dust bag and box.' },
 ];
+
+// About tells the story: who makes the bags, where and how. Returns, warranty and repairs live on Our Promise.
 
 /**
  * Orange heading block that runs off one edge of the page, with a fine inner frame.
@@ -131,7 +133,12 @@ export default function About() {
       <section className="about-cta">
         <div data-reveal>
           <h2>Find the bag you’ll keep</h2>
-          <p>Six handbags, each cut and stitched by hand in our Florence studio.</p>
+          <p>
+            Six handbags, each cut and stitched by hand in our Florence studio.{' '}
+            <Link to="/promise" className="about-cta__link">
+              What we promise after you buy
+            </Link>
+          </p>
         </div>
         <Link to="/collection" className="about-cta__btn" data-reveal="zoom" style={delay(150)}>
           Shop the collection

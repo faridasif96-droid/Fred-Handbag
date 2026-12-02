@@ -117,7 +117,7 @@ export function MobileFooter() {
         <Link to="/collection">Shop</Link>
         <Link to="/promise">Our Promise</Link>
         <Link to="/about">About</Link>
-        <Link to="/help">Help</Link>
+        <Link to="/help">Help &amp; FAQ</Link>
         <Link to="/account">Account</Link>
       </nav>
       <Social className="mobile-footer__social" />

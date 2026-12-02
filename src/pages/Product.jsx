@@ -44,6 +44,13 @@ export default function Product() {
   const [cappedAdded, setCappedAdded] = useState(0); // at the limit: how many of this tap actually went in
   // The phone bar only says "Added" for the exact colour and quantity on screen; change either and it adds again
   const barAdded = added === color && addedQty === qty;
+  // Room left under the 10-per-bag limit for this colour, so the stepper never offers more than fits
+  const inCartNow = product ? lines.find((l) => l.slug === product.slug && l.color === color)?.qty ?? 0 : 0;
+  const room = Math.max(0, 10 - inCartNow);
+  const full = room === 0;
+  useEffect(() => {
+    if (room > 0 && qty > room) setQty(room);
+  }, [room, qty]);
 
   useEffect(() => {
     if (!product) return;
@@ -131,6 +138,11 @@ export default function Product() {
     : undefined;
 
   const buyNow = () => {
+    // Already at the limit in this colour: nothing to add, so go straight to checkout
+    if (full) {
+      navigate('/checkout');
+      return;
+    }
     const { capped } = addCounted();
     // At the 10-per-bag limit, say so here instead of silently checking out
     if (capped) {
@@ -208,16 +220,24 @@ export default function Product() {
             <div className="product__qtyblock">
               <span className="product__label mobile-only">Quantity</span>
               <div className="product__buyrow">
-                <QuantityControl value={qty} onChange={setQty} className="product__qty" />
-                <button className="btn btn--lg btn--rust product__add" onClick={addToCart} ref={addRef}>
-                  Add to cart
+                <QuantityControl value={full ? 0 : qty} onChange={setQty} max={Math.max(1, room)} min={full ? 0 : 1} className="product__qty" />
+                <button className="btn btn--lg btn--rust product__add" onClick={addToCart} ref={addRef} disabled={full}>
+                  {full ? '10 in your cart' : 'Add to cart'}
                 </button>
               </div>
+              {/* Say the limit before the tap, not after */}
+              {inCartNow > 0 && (
+                <p className="product__room">
+                  {full
+                    ? `You have the maximum of 10 in ${color} in your cart.`
+                    : `${inCartNow} already in your cart. You can add up to ${room} more in ${color}.`}
+                </p>
+              )}
             </div>
 
             <button className="btn btn--lg btn--outline btn--block product__buy" onClick={buyNow}>
               {/* Buy now checks out the whole cart, so say so when the cart already has bags */}
-              {cartCount > 0 ? `Add and check out (${cartCount} in cart)` : 'Buy now'}
+              {full ? `Check out (${cartCount} in cart)` : cartCount > 0 ? `Add and check out (${cartCount} in cart)` : 'Buy now'}
             </button>
 
             {added && (
@@ -359,10 +379,10 @@ export default function Product() {
         <button
           type="button"
           className="btn btn--rust add-bar__btn"
-          onClick={barAdded ? () => navigate('/cart') : addToCart}
+          onClick={barAdded || full ? () => navigate('/cart') : addToCart}
           tabIndex={showBar ? 0 : -1}
         >
-          {barAdded ? (capped ? 'Max 10 in cart · View cart' : 'Added · View cart') : 'Add to cart'}
+          {full && !barAdded ? '10 in cart · View cart' : barAdded ? (capped ? 'Max 10 in cart · View cart' : 'Added · View cart') : 'Add to cart'}
         </button>
       </div>
     </div>

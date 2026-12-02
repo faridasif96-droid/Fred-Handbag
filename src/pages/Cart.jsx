@@ -135,9 +135,12 @@ export default function Cart() {
       <div className="cart__backrow desktop-only">
         <BackPill fallback="/collection" />
       </div>
-      <h1 className="cart__title" data-reveal>
-        My cart
-      </h1>
+      {/* Empty: the card's own heading is the page heading, so it isn't said twice */}
+      {lines.length > 0 && (
+        <h1 className="cart__title" data-reveal>
+          My cart
+        </h1>
+      )}
       {lines.length > 0 && (
         <p className="cart__count mobile-only">
           {count} {count === 1 ? 'item' : 'items'}
@@ -150,7 +153,7 @@ export default function Cart() {
             <span className="cart-empty__icon">
               <BagIcon />
             </span>
-            <h2 id="cart-empty-title">Your cart is empty</h2>
+            <h1 id="cart-empty-title">Your cart is empty</h1>
             <p>
               {removed
                 ? 'You’ve removed the last bag. Changed your mind? Undo is just below.'

@@ -354,7 +354,7 @@
 }
 .cart-undo button {
   flex: none;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: 10px;
   background: #fbf6f01f;
@@ -1012,7 +1012,7 @@
   background: #c4622d1f;
   color: var(--rust);
 }
-.cart-empty h2 {
+.cart-empty h1 {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
@@ -1063,7 +1063,7 @@
   .cart-empty {
     padding: 32px 22px 28px;
   }
-  .cart-empty h2 {
+  .cart-empty h1 {
     font-size: 26px;
     line-height: 32px;
   }

@@ -317,6 +317,15 @@ h1.chapter__title {
   font-size: 18px;
   opacity: 0.9;
 }
+.about-cta__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .about-cta__btn {
   flex-shrink: 0;
   padding: 20px 40px;

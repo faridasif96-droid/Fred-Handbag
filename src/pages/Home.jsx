@@ -34,9 +34,10 @@ export default function Home() {
             </Link>
           </div>
           <ul className="hero__trust" data-reveal="fade" style={delay(340)}>
+            {/* Different from the studio band's facts below, so nothing is said twice */}
             <li>Made in Florence</li>
-            <li>Full-grain leather</li>
-            <li>2-year warranty</li>
+            <li>Free express shipping</li>
+            <li>30-day returns</li>
           </ul>
         </div>
       </section>

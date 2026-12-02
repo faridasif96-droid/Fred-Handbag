@@ -115,6 +115,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  max-width: 300px; /* two balanced rows: three links, then two */
+  margin-inline: auto;
   gap: 0 24px; /* each link is 44px tall, so rows need no extra gap */
 }
 .mobile-footer__links a {
