@@ -42,11 +42,16 @@ export function applyTheme(choice, { fade = false } = {}) {
   // Browsers without view transitions, and reduced motion, switch instantly.
   if (fade && document.startViewTransition && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
     // Elements' own colour transitions are switched off for the swap, so the new snapshot is final at once
+    // Counted, so overlapping switches keep transitions paused until the last cross-fade ends
+    applyTheme.running = (applyTheme.running || 0) + 1;
     root.classList.add('theme-switching');
     const vt = document.startViewTransition(swap);
     // An interrupted cross-fade (tab hidden, a second switch) rejects `ready`; the theme still applies
     vt.ready.catch(() => {});
-    vt.finished.finally(() => root.classList.remove('theme-switching'));
+    vt.finished.finally(() => {
+      applyTheme.running -= 1;
+      if (!applyTheme.running) root.classList.remove('theme-switching');
+    });
   } else {
     swap();
   }

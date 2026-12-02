@@ -84,11 +84,12 @@ export const products = [
     gallery: [
       { src: img('feature-soho-tote-1.png'), alt: 'Close-up of black pebble-grain leather' },
     ],
-    size: { cm: [40, 30, 15], note: 'Handle drop 24 cm · shoulder-carry friendly' },
+    // Short rolled top handles in every photo: carried by hand or on the arm, not the shoulder
+    size: { cm: [40, 30, 15], note: 'Handle drop 14 cm · hand or arm carry' },
     specs: [['Exterior', 'Pebble-grain Italian leather'], ['Hardware', 'Brushed gold'], ['Interior', 'Suede lining, zip pocket'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Pebble-grain Italian leather, brushed-gold hardware, suede-lined interior with zip pocket.',
-      dimensions: '40 × 30 × 15 cm. Handle drop 24 cm. Shoulder-carry friendly.',
+      dimensions: '40 × 30 × 15 cm. Handle drop 14 cm. Carried by hand or on the arm.',
       care: 'Wipe with a soft dry cloth. Avoid prolonged exposure to water. Stuff with paper when stored.',
     },
   },
@@ -194,7 +195,7 @@ export const products = [
     personality: {
       persona: 'Parisian Chic',
       tagline: 'Effortless, from café to soirée.',
-      story: 'A delicate gold chain and smooth tan leather — the little bag that goes everywhere you do, and always looks like it belongs.',
+      story: 'A gold curb chain and smooth tan leather — the little bag that goes everywhere you do, and always looks like it belongs.',
       tint: '#F7EEE8',
       accent: '#986D2D',
       label: '#8E6328',
@@ -210,9 +211,10 @@ export const products = [
     image: img('1F7B6VGESPX7JDFGKNR31ZW4FC.png'),
     cardImage: img('1F7B6VGESPX7JDFGKNR31ZW4FC.png'),
     description:
-      'Smooth full-grain tan leather, cut and stitched by hand in our Florence studio, on a fine gold chain. The Paris Crossbody holds a phone, keys and cards, and sits close to the body from morning to evening.',
+      'Smooth full-grain tan leather, cut and stitched by hand in our Florence studio, on a gold curb chain. The Paris Crossbody holds a phone, keys and cards, and sits close to the body from morning to evening.',
     colors: [
-      { name: 'Tan', hex: '#C4622D' },
+      // Sampled from the tan photo: this bag is a lighter camel than the other bags' rust tan
+      { name: 'Tan', hex: '#AF7242' },
       { name: 'Black', hex: '#141414', image: img('variant-paris-crossbody-black.png') },
       { name: 'Blush', hex: '#E5C8BF', image: img('variant-paris-crossbody-blush.png') },
     ],

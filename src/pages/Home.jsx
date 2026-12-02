@@ -20,7 +20,7 @@ export default function Home() {
       {/* ---------- Hero (all screen sizes) ---------- */}
       <section className="hero">
         <div className="hero__media">
-          <img src={images.homeHero} alt="A cream croc-embossed Fred handbag on a stone plinth" fetchpriority="high" />
+          <img src={images.homeHero} alt="A cream pebbled-leather Fred handbag with a croc-embossed flap and handle on a stone plinth" fetchpriority="high" />
         </div>
         <div className="hero__content">
           <h1 data-reveal style={delay(80)}>

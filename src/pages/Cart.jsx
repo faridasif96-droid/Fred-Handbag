@@ -128,7 +128,10 @@ export default function Cart() {
   const removeLine = (l, index) => {
     const el = document.querySelector(`.cart-line[data-line="${l.id}"]`);
     if (el?.dataset.leaving) return; // already collapsing: ignore a double click
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
       setRemoved({
         item: { id: l.id, slug: l.product.slug, color: l.color, qty: l.qty },
         index,
@@ -157,6 +160,8 @@ export default function Cart() {
       // The site's --ease-out curve (global.css), written out because WAAPI can't read CSS variables
       { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' },
     ).finished.then(finish, finish);
+    // Backstop: remove anyway if the animation never runs (a background tab doesn't draw frames)
+    setTimeout(finish, 400);
   };
   // Empty-cart picks: the bestsellers, minus a bag just removed (Undo already brings that one back)
   const recs = [...EMPTY_RECS, ...products]
