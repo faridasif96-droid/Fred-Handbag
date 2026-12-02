@@ -432,7 +432,7 @@ export default function Checkout() {
             {!declined && (
               <>
                 {' '}
-                <Link to="/help" className="nowrap">
+                <Link to="/help" className="nowrap pay-card__faq-link">
                   Help &amp; FAQ
                 </Link>
               </>

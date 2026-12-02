@@ -456,7 +456,8 @@ input {
   .saved-card__name,
   .confirm__item a,
   .cart-rec__meta a,
-  .pay-card__help-link {
+  .pay-card__help-link,
+  .pay-card__faq-link {
     position: relative;
   }
   .cart-line__qty button::before,
@@ -471,7 +472,8 @@ input {
   .saved-card__name::before,
   .confirm__item a::before,
   .cart-rec__meta a::before,
-  .pay-card__help-link::before {
+  .pay-card__help-link::before,
+  .pay-card__faq-link::before {
     content: '';
     position: absolute;
     left: 50%;

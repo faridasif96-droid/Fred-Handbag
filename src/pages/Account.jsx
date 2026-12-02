@@ -397,9 +397,11 @@ function Saved() {
     toggle(p.slug);
     setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
   };
+  // Rendered first in both branches below, so removing the last bag keeps the same bar (its message is announced, not remounted)
   const undo = (
     <UndoToast
       removed={removed}
+      keep={!bags.length}
       onDone={() => setRemoved(null)}
       onUndo={() => {
         restore(removed.slug, removed.index);
@@ -411,12 +413,12 @@ function Saved() {
   if (!bags.length) {
     return (
       <>
+        {undo}
         <div className="profile-card profile-card--empty" data-reveal>
           <p>
             Tap the heart on any bag to keep it here. <Link to="/collection">Browse the collection</Link>
           </p>
         </div>
-        {undo}
       </>
     );
   }
@@ -425,6 +427,7 @@ function Saved() {
   const missing = bags.filter((p) => !inCart(p));
   return (
     <>
+    {undo}
     {bags.length > 1 && (
       <div className="saved-all">
         <p>
@@ -460,7 +463,6 @@ function Saved() {
         <SavedCard key={p.slug} p={p} remove={() => removeBag(p)} />
       ))}
     </ul>
-    {undo}
     </>
   );
 }
@@ -642,14 +644,17 @@ function useSavedNote() {
   return [note, show, () => setNote(null)];
 }
 
-/** "Removed X. Undo" bar, like the cart's: stays while hovered or focused, else fades after 8s. */
-function UndoToast({ removed, onUndo, onDone }) {
+/**
+ * "Removed X. Undo" bar, like the cart's: stays while hovered or focused, else fades after 8s.
+ * `keep` holds it for the visit (as the cart does when it's emptied), for when it's the only way back.
+ */
+function UndoToast({ removed, onUndo, onDone, keep = false }) {
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (!removed || paused) return undefined;
+    if (!removed || paused || keep) return undefined;
     const t = setTimeout(onDone, 8000);
     return () => clearTimeout(t);
-  }, [removed, paused]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [removed, paused, keep]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div
       className="undo-toast"
@@ -662,7 +667,8 @@ function UndoToast({ removed, onUndo, onDone }) {
       {removed && (
         <>
           <span>Removed {removed.label}.</span>
-          <button type="button" onClick={onUndo}>
+          {/* Named, so focus landing here says what Undo brings back */}
+          <button type="button" onClick={onUndo} aria-label={`Undo: put back ${removed.label}`}>
             Undo
           </button>
         </>
