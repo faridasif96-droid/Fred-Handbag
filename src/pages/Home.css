@@ -476,7 +476,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #1a0f0ad9 0%, #1a0f0a99 38%, #1a0f0a00 72%);
+  /* Strong under the whole text column (it is capped at ~half the frame), fading out over the open grain */
+  background: linear-gradient(90deg, #1a0f0ae6 0%, #1a0f0ad1 42%, #1a0f0a8c 60%, #1a0f0a00 86%);
   pointer-events: none;
 }
 .material__text {
@@ -484,12 +485,13 @@
   z-index: 1;
   left: 64px;
   bottom: 56px;
-  max-width: 520px;
+  max-width: min(520px, 46%); /* stays over the darkest part of the shade at every width */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
   color: #fbf6f0;
+  text-shadow: 0 1px 14px #1a0f0a8c; /* a soft backstop where the grain is brightest */
 }
 .material__text h2 {
   margin: 0;
@@ -503,7 +505,7 @@
   margin: 0;
   font-size: 18px;
   line-height: 29px;
-  color: #fbf6f0e0;
+  color: #fbf6f0;
 }
 .material__link {
   display: inline-flex;
@@ -549,6 +551,7 @@
     left: 24px;
     right: 24px;
     bottom: 24px;
+    max-width: none; /* full width over the bottom-up shade */
     gap: 12px;
   }
   .material__text h2 {

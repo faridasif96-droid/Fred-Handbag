@@ -28,7 +28,7 @@ export const products = [
     mobileImage: img('2ZTHCGCYX0YN13EV7HVSSXGVBT.png'),
     mobileCardImage: img('5RMZKDA14KG9GH17YYHQE8PPGS.png'),
     description:
-      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is built for travel: a structured shape, a reinforced base and brushed-gold hardware. The leather ages into a rich, personal patina.',
+      'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is built for travel: a structured shape, a reinforced base and brushed-silver hardware. The leather ages into a rich, personal patina.',
     colors: [
       { name: 'Tan', hex: '#C4622D', image: img('variant-artisan-carryall-tan-studio.png') },
       { name: 'Espresso', hex: '#2D1409', image: img('variant-artisan-carryall-espresso-studio.png') },
@@ -42,9 +42,9 @@ export const products = [
     ],
     cutoutZoom: 1,
     size: { cm: [34, 26, 14], note: 'Handle drop 11 cm · fits a 13" laptop' },
-    specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed gold'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Florence, Italy']],
+    specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed silver'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Florence, Italy']],
     details: {
-      materials: 'Full-grain Tuscan calfskin, brushed-gold hardware, cotton-twill lining. Hand-stitched edges.',
+      materials: 'Full-grain Tuscan calfskin, brushed-silver hardware, cotton-twill lining. Hand-stitched edges.',
       dimensions: '34 × 26 × 14 cm. Handle drop 11 cm. Fits a 13" laptop.',
       care: 'Wipe with a soft dry cloth. Condition every 6 months. Store in the dust bag away from direct sunlight.',
     },
@@ -83,7 +83,6 @@ export const products = [
     spin: spinFrames('soho-tote'),
     // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
     gallery: [
-      { src: img('feature-soho-tote-3.png'), alt: 'Brushed-gold hardware on a black Soho Tote' },
       { src: img('feature-soho-tote-1.png'), alt: 'Close-up of black pebble-grain leather' },
     ],
     size: { cm: [40, 30, 15], note: 'Handle drop 24 cm · shoulder-carry friendly' },
@@ -220,7 +219,7 @@ export const products = [
     spin: spinFrames('paris-crossbody'),
     // No Up close photos yet: the only candidate showed a laced edge this bag doesn't have (add the bag's own when shot)
     size: { cm: [22, 16, 7], note: 'Gold-tone chain strap · 55 cm drop' },
-    specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain'], ['Closure', 'Magnetic flap, gold push-lock'], ['Made in', 'Florence, Italy']],
+    specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain and push-lock'], ['Closure', 'Magnetic flap, gold push-lock'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Smooth full-grain leather, gold-tone chain strap, magnetic flap with a gold push-lock.',
       dimensions: '22 × 16 × 7 cm. Strap drop 55 cm.',

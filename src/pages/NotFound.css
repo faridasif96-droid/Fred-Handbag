@@ -41,6 +41,9 @@
   gap: 20px;
 }
 .notfound__home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* a full-size tap target: it's a standalone link */
   font-weight: 700;
   color: var(--accent-text);
   text-decoration: underline;

@@ -262,9 +262,24 @@ h1.chapter__title {
   box-shadow: 0 16px 32px -12px #3d1f0d4d;
   transition: transform 0.3s var(--ease-out, ease), box-shadow 0.3s ease;
 }
+/* Like every other clickable card: the photo zooms 103% inside its frame (see .cart-line__img) */
+.about-icon__img {
+  position: relative;
+  overflow: hidden;
+}
+.about-icon__img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  transition: transform 0.8s var(--ease-out, ease);
+}
 .about-icon:hover .about-icon__img {
-  transform: translateY(-4px);
   box-shadow: 0 22px 40px -14px #3d1f0d66;
+}
+.about-icon:hover .about-icon__img::before {
+  transform: scale(1.03);
 }
 .about-icon h3 {
   margin: 0;

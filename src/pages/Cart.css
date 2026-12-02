@@ -88,9 +88,25 @@
   border-radius: 10px;
   transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
 }
+/* Like every other clickable card: the photo zooms 103% inside its frame (a copy of the frame's own
+   background on ::before, so the photo can zoom while the rounded frame stays put) */
+.cart-line__img {
+  position: relative;
+  overflow: hidden;
+}
+.cart-line__img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  transition: transform 0.8s var(--ease-out);
+}
 .cart-line__img:hover {
-  transform: scale(1.02);
   box-shadow: 0 10px 20px #0000001f;
+}
+.cart-line__img:hover::before {
+  transform: scale(1.03);
 }
 .cart-line__info {
   min-width: 0;
