@@ -430,6 +430,10 @@
 .saved__option.is-disabled {
   cursor: not-allowed;
 }
+/* An expired card can't be picked, so it gets no hover tint either */
+.saved__option.is-disabled:hover {
+  background: none;
+}
 /* Only the card name and its radio fade; the expiry reason and "Update the date" stay at full contrast */
 .saved__option.is-disabled strong,
 .saved__option.is-disabled input {
@@ -556,9 +560,6 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.saved__option.is-disabled {
-  cursor: default;
 }
 .saved__option.is-disabled a {
   pointer-events: auto;
