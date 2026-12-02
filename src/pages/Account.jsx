@@ -84,8 +84,11 @@ function ProfileCard({ profile, setProfile }) {
   const setDraft = (fn) =>
     setDraftState((d) => {
       const next = fn(d);
+      // Typed back to what's saved: nothing to keep
+      const changed = Object.keys(next).some((k) => (next[k] ?? '') !== (profile[k] ?? ''));
       try {
-        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+        if (changed) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+        else sessionStorage.removeItem(DRAFT_KEY);
       } catch {}
       return next;
     });
@@ -121,6 +124,13 @@ function ProfileCard({ profile, setProfile }) {
     if (!draft.firstName?.trim()) next.firstName = 'Enter your first name.';
     if (!draft.email?.trim()) next.email = 'Enter your email address. Receipts are sent here.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) next.email = 'Enter an email like name@example.com.';
+    // Date of birth is optional, but if given it has to be a real past date
+    const dob = draft.dob?.trim();
+    if (dob) {
+      const when = new Date(dob);
+      const year = when.getFullYear();
+      if (Number.isNaN(when.getTime()) || year < 1900 || when > new Date()) next.dob = 'Enter a date like May 14, 1992.';
+    }
     setErrors(next);
     if (Object.keys(next).length) {
       setMsg(null);
@@ -372,9 +382,37 @@ const REQUIRED = { name: 'recipient name', address: 'street address', city: 'cit
 /** Countries whose addresses need a state or province */
 const NEEDS_REGION = { 'United States': 'state', Canada: 'province', Australia: 'state or territory' };
 
+// sessionStorage: the address being edited ({ id, isNew, draft }), so switching tabs or pages keeps it
+const ADDR_DRAFT_KEY = 'fred-address-draft';
+const readAddrDraft = () => {
+  try {
+    return JSON.parse(sessionStorage.getItem(ADDR_DRAFT_KEY));
+  } catch {
+    return null;
+  }
+};
+const writeAddrDraft = (value) => {
+  try {
+    if (value) sessionStorage.setItem(ADDR_DRAFT_KEY, JSON.stringify(value));
+    else sessionStorage.removeItem(ADDR_DRAFT_KEY);
+  } catch {}
+};
+
 function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
   // Recipient defaults to the member; change it to send to someone else
-  const [draft, setDraft] = useState({ ...address, name: address.name || defaultName });
+  const [original] = useState(() => ({ ...address, name: address.name || defaultName }));
+  const [draft, setDraftState] = useState(() => {
+    const kept = readAddrDraft();
+    return kept?.id === address.id ? { ...original, ...kept.draft } : original;
+  });
+  const setDraft = (fn) =>
+    setDraftState((d) => {
+      const next = fn(d);
+      const changed = Object.keys(next).some((k) => (next[k] ?? '') !== (original[k] ?? ''));
+      writeAddrDraft(changed ? { id: address.id, isNew: !!isNew, draft: next } : null);
+      return next;
+    });
+  const dirty = Object.keys(draft).some((k) => (draft[k] ?? '') !== (original[k] ?? ''));
   const missing = Object.keys(REQUIRED).filter((k) => (k !== 'region' || NEEDS_REGION[draft.country]) && !String(draft[k] || '').trim());
   const [tried, setTried] = useState(false);
   const save = (e) => {
@@ -384,6 +422,7 @@ function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
       document.getElementById(`${address.id}-${missing[0]}`)?.focus();
       return;
     }
+    writeAddrDraft(null);
     onSave(draft);
   };
   const named = missing.map((k) => (k === 'region' ? NEEDS_REGION[draft.country] : REQUIRED[k]));
@@ -460,12 +499,20 @@ function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
           Add the {named.length > 1 ? `${named.slice(0, -1).join(', ')} and ${named[named.length - 1]}` : named[0]} to save this address.
         </p>
       )}
+      {dirty && <p className="profile-msg profile-msg--pending">Unsaved changes are kept until you save or discard them.</p>}
       <div className="list-card__actions">
         <button type="submit" className="profile-save">
           Save address
         </button>
-        <button type="button" className="list-card__link" onClick={onCancel}>
-          Cancel
+        <button
+          type="button"
+          className="list-card__link"
+          onClick={() => {
+            writeAddrDraft(null);
+            onCancel();
+          }}
+        >
+          {dirty ? 'Discard changes' : 'Cancel'}
         </button>
       </div>
     </form>
@@ -514,11 +561,14 @@ function UndoToast({ removed, onUndo, onDone }) {
 
 function Addresses({ profile }) {
   const [wallet, act] = useWallet();
-  const [editing, setEditing] = useState(null);
+  // Reopen an edit that was left unsaved (kept in sessionStorage)
+  const [kept] = useState(readAddrDraft);
+  const [editing, setEditing] = useState(kept && !kept.isNew && wallet.addresses.some((a) => a.id === kept.id) ? kept.id : null);
   const [note, showNote, clearNote] = useSavedNote();
   const [removed, setRemoved] = useState(null); // { item, index, label } for Undo
-  const [adding, setAdding] = useState(false);
-  const blank = { id: `addr-${Date.now().toString(36)}`, label: '', address: '', address2: '', city: '', region: '', postcode: '', country: 'United States' };
+  const [adding, setAdding] = useState(!!kept?.isNew);
+  const fresh = () => ({ id: `addr-${Date.now().toString(36)}`, label: '', address: '', address2: '', city: '', region: '', postcode: '', country: 'United States' });
+  const [blank, setBlank] = useState(() => (kept?.isNew ? { ...kept.draft } : fresh()));
   return (
     <>
     <ul className="list-cards" data-reveal style={delay(100)}>
@@ -588,11 +638,15 @@ function Addresses({ profile }) {
               defaultName={`${profile.firstName} ${profile.lastName}`.trim()}
               isNew
               address={blank}
-              onCancel={() => setAdding(false)}
+              onCancel={() => {
+                setAdding(false);
+                setBlank(fresh());
+              }}
               onSave={(fields) => {
                 const added = { ...fields, label: fields.label.trim() || 'Other' };
                 act.addAddress(added);
                 setAdding(false);
+                setBlank(fresh()); // the next new address gets its own id
                 showNote(added.id, 'Address added. You can choose it at checkout.');
               }}
             />

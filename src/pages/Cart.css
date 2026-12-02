@@ -790,7 +790,8 @@
     height: 12px;
   }
   .cart-line__qty span {
-    min-width: 14px;
+    min-width: 22px; /* keeps the − and + touch areas from overlapping */
+    text-align: center;
     font-size: 15px;
     font-weight: 600;
   }

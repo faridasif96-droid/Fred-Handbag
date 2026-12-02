@@ -5,7 +5,6 @@ import BackPill from '../components/BackPill.jsx';
 import Spin360 from '../components/Spin360.jsx';
 import SaveButton from '../components/SaveButton.jsx';
 import { BackArrow, TruckIcon } from '../components/Icons.jsx';
-import { MobileSignoff } from '../components/Footer.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { formatPrice, fullName, getProduct, POLICY, products } from '../data/products.js';
 import NotFound from './NotFound.jsx';
@@ -33,7 +32,7 @@ export default function Product() {
   const { slug } = useParams();
   const product = getProduct(slug);
   const navigate = useNavigate();
-  const { add, count: cartCount } = useCart();
+  const { add, count: cartCount, lines } = useCart();
 
   const [color, setColor] = useState(product?.colors[0].name);
   const [qty, setQty] = useState(1);
@@ -42,6 +41,7 @@ export default function Product() {
   const [added, setAdded] = useState(false); // false, or the colour that was added
   const [capped, setCapped] = useState(false); // hit the 10-per-bag limit
   const [addedQty, setAddedQty] = useState(0); // the quantity that was added with `added`
+  const [cappedAdded, setCappedAdded] = useState(0); // at the limit: how many of this tap actually went in
   // The phone bar only says "Added" for the exact colour and quantity on screen; change either and it adds again
   const barAdded = added === color && addedQty === qty;
 
@@ -93,8 +93,16 @@ export default function Product() {
   const start = products.findIndex((p) => p.slug === product.slug);
   const recommended = [1, 2, 3].map((n) => products[(start + n) % products.length]);
 
+  // Adds, and remembers how many really went in when the 10-per-bag limit cut it short
+  const addCounted = () => {
+    const before = lines.find((l) => l.slug === product.slug && l.color === color)?.qty ?? 0;
+    const result = add(product.slug, color, qty);
+    setCappedAdded(result.qty - before);
+    return result;
+  };
+
   const addToCart = () => {
-    const { capped } = add(product.slug, color, qty);
+    const { capped } = addCounted();
     setAdded(false);
     setCapped(capped);
     setAddedQty(qty);
@@ -120,7 +128,7 @@ export default function Product() {
     : undefined;
 
   const buyNow = () => {
-    const { capped } = add(product.slug, color, qty);
+    const { capped } = addCounted();
     // At the 10-per-bag limit, say so here instead of silently checking out
     if (capped) {
       setAdded(false);
@@ -216,7 +224,11 @@ export default function Product() {
                     <path d="m5 12 5 5 9-10" />
                   </svg>
                 )}
-                <span>{capped ? 'You have the maximum of 10 of this bag in your cart.' : `${fullName(product)} in ${added} is in your cart.`}</span>
+                <span>{capped
+                    ? cappedAdded > 0
+                      ? `Added ${cappedAdded}. You now have the maximum of 10 of this bag in your cart.`
+                      : 'You already have the maximum of 10 of this bag in your cart.'
+                    : `${fullName(product)} in ${added} is in your cart.`}</span>
                 <Link to={capped ? '/checkout' : '/cart'}>{capped ? 'Check out' : 'View cart'}</Link>
               </p>
             )}
@@ -334,7 +346,6 @@ export default function Product() {
           ))}
         </div>
       </section>
-      <MobileSignoff />
 
       <div className={`add-bar mobile-only${showBar ? ' is-shown' : ''}`} aria-hidden={!showBar}>
         <span>

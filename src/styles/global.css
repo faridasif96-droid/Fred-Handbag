@@ -452,7 +452,13 @@ input {
   .m-story__cta,
   .pd-delivery__more,
   .recs__all,
-  .help__sizes tbody th a {
+  .help__sizes tbody th a,
+  .cart-empty__home,
+  .about-icons__more,
+  .cart-line__info h2 a,
+  .saved-card__name,
+  .confirm__item a,
+  .cart-rec__meta a {
     position: relative;
   }
   .cart-line__qty button::before,
@@ -464,7 +470,13 @@ input {
   .m-story__cta::before,
   .pd-delivery__more::before,
   .recs__all::before,
-  .help__sizes tbody th a::before {
+  .help__sizes tbody th a::before,
+  .cart-empty__home::before,
+  .about-icons__more::before,
+  .cart-line__info h2 a::before,
+  .saved-card__name::before,
+  .confirm__item a::before,
+  .cart-rec__meta a::before {
     content: '';
     position: absolute;
     left: 50%;

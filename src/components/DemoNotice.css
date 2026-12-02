@@ -19,8 +19,9 @@
 }
 .demo-notice button {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
+  margin: -4px -4px -4px 0; /* full-size tap target without making the notice taller */
   display: grid;
   place-items: center;
   border-radius: 50%;

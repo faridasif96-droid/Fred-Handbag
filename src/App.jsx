@@ -70,9 +70,8 @@ function OpenMobileView() {
 function SiteFooter() {
   const { pathname } = useLocation();
   if (pathname === '/about') return <BrandFooter />;
-  // Product and cart pages end with a small sign-off on mobile instead of the full footer.
-  const compactOnMobile = pathname === '/cart' || pathname.startsWith('/product/');
-  return <CopyrightFooter mobile={!compactOnMobile} />;
+  // Every page, on desktop and phone, ends with the full footer
+  return <CopyrightFooter />;
 }
 
 export default function App() {

@@ -28,8 +28,7 @@ const openMobile = (e) => {
 
 /**
  * Slim dark footer from the Collection / Features designs, used site-wide on desktop.
- * `mobile` controls whether the full mobile footer shows on phones
- * (product and cart pages use a small sign-off instead).
+ * `mobile` controls whether the full mobile footer shows on phones (on by default, on every page).
  */
 export function CopyrightFooter({ mobile = true }) {
   return (
@@ -139,7 +138,3 @@ export function MobileFooter() {
   );
 }
 
-/** Small "EST. 2024" sign-off at the bottom of mobile product and cart pages. */
-export function MobileSignoff() {
-  return <p className="mobile-signoff mobile-only">EST. 2024 • FRED HANDBAG</p>;
-}

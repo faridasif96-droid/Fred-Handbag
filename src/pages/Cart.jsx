@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import { BackArrow, BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
-import { MobileSignoff } from '../components/Footer.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, formatPrice, fullName, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
@@ -40,8 +39,8 @@ const BagIcon = () => (
 );
 
 /** One recommended bag; its add button shares the Shop page's quick add and wording. */
-function CartRec({ p }) {
-  const { label, quickAdd } = useQuickAdd(p);
+function CartRec({ p, onAdded }) {
+  const { color, label, quickAdd } = useQuickAdd(p);
   return (
     <li className="cart-rec">
       <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={fullName(p)} />
@@ -49,7 +48,13 @@ function CartRec({ p }) {
         <Link to={`/product/${p.slug}`}>{fullName(p)}</Link>
         <span>{formatPrice(p.price)}</span>
       </div>
-      <button className="cart-rec__add" onClick={quickAdd}>
+      <button
+        className="cart-rec__add"
+        onClick={() => {
+          quickAdd();
+          onAdded?.(p, color);
+        }}
+      >
         <span className="cart-rec__add-text" aria-live="polite">
           {label}
           <span className="visually-hidden">: {fullName(p)}</span>
@@ -61,7 +66,7 @@ function CartRec({ p }) {
 }
 
 /** "Recommended for you" row on the empty cart. */
-function CartRecs({ recs, title, className = '' }) {
+function CartRecs({ recs, title, className = '', onAdded }) {
   return (
     <section className={`cart-recs ${className}`} aria-labelledby="cart-recs-title" data-reveal style={delay(180)}>
       <div className="cart-recs__head">
@@ -75,7 +80,7 @@ function CartRecs({ recs, title, className = '' }) {
       </div>
       <ul className="cart-recs__row">
         {recs.map((p) => (
-          <CartRec key={p.slug} p={p} />
+          <CartRec key={p.slug} p={p} onAdded={onAdded} />
         ))}
       </ul>
     </section>
@@ -159,7 +164,16 @@ export default function Cart() {
               </Link>
             </div>
           </section>
-          <CartRecs recs={EMPTY_RECS} title="Recommended for you" className="cart-recs--empty" />
+          <CartRecs
+            recs={EMPTY_RECS}
+            title="Recommended for you"
+            className="cart-recs--empty"
+            onAdded={(p, color) => {
+              // The empty view (and this button) goes away: say what was added, and put focus on the new bag
+              setNotice(`Added ${fullName(p)} in ${color} to your cart.`);
+              setTimeout(() => document.querySelector(`[data-line="${p.slug}__${color}"] a`)?.focus(), 80);
+            }}
+          />
         </div>
       ) : (
         <div className="cart__layout">
@@ -275,7 +289,6 @@ export default function Cart() {
           {/* A full cart stays focused on checking out; suggestions appear only when it's empty */}
         </div>
       )}
-      <MobileSignoff />
       <div
         className="cart-undo"
         role="status"
