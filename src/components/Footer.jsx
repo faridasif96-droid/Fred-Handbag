@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { CopyrightIcon } from './Icons.jsx';
 import { inMobileFrame, openDesktopSite, openMobileSite } from '../utils/mobileView.js';
 import './Footer.css';
 
@@ -46,13 +45,12 @@ export function CopyrightFooter({ mobile = true }) {
           </Link>
         </nav>
         <p className="copyright-footer__legal">
-          <span>Demo site: nothing is sold</span>
+          {/* Same wording as the About and phone footers */}
+          <span>Demo site: nothing is sold or charged</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
           <span>Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
-          <span>Copyright</span>
-          <CopyrightIcon />
-          <span>2026 Farid Asif</span>
+          <span>© 2026 Farid Asif</span>
           <span className="copyright-footer__rule" aria-hidden="true" />
           <span>All rights reserved</span>
         </p>
@@ -82,7 +80,7 @@ export function BrandFooter() {
         </nav>
       </div>
       <div className="brand-footer__row desktop-only">
-        <span className="brand-footer__legal">© 2026 Farid Asif. All rights reserved. Demo site: nothing is sold.</span>
+        <span className="brand-footer__legal">© 2026 Farid Asif. All rights reserved. Demo site: nothing is sold or charged.</span>
         <span className="brand-footer__est">Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
       </div>
       <MobileFooter />

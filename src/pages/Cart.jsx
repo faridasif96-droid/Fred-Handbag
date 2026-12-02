@@ -200,7 +200,7 @@ export default function Cart() {
               <Link to="/collection" className="pill pill--orange">
                 Browse the collection
               </Link>
-              {/* The back arrow above already goes back; no second link for it */}
+              {/* "← Back" above already goes back; no second link for it */}
             </div>
           </section>
           <CartRecs

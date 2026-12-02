@@ -112,13 +112,6 @@ export const ReturnIcon = (p) => (
   </svg>
 );
 
-export const CopyrightIcon = (p) => (
-  <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" {...p}>
-    <circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" strokeWidth="0.6" />
-    <path d="M11.4 10.8a3 3 0 1 1 0-3.6" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
-  </svg>
-);
-
 export const EnvelopeIcon = (p) => (
   <svg viewBox="0 0 88 88" width="74" height="74" aria-hidden="true" {...p}>
     <rect x="4" y="16" width="80" height="58" rx="8" fill="var(--orange)" />

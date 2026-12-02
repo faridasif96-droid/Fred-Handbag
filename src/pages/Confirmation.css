@@ -530,3 +530,12 @@
     flex-basis: 100%;
   }
 }
+
+/* Phone, order page: same 24px gutter and no top padding as cart and checkout, so "← Back" lines up across all three */
+@media (max-width: 768px) {
+  .order-page.confirm {
+    justify-content: flex-start;
+    padding-top: 0;
+    padding-inline: 24px;
+  }
+}

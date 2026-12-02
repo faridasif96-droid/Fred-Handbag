@@ -58,12 +58,13 @@ export default function Order() {
 
   return (
     <div className="confirm order-page">
-      <div className="order-page__back">
+      {/* Same wrapper as cart and checkout, so "← Back" sits in the same place on phones */}
+      <div className="order-page__back phone-backrow">
         <BackPill fallback="/account" phone />
       </div>
       <div className="confirm__message order-page__head" data-reveal>
         <span className="confirm__number">Placed {orderDate(order)}</span>
-        <h1>Order {order.number}</h1>
+        <h1>Order <span className="nowrap">{order.number}</span></h1>
         {returnStarted && <span className="status status--return-started order-page__status">Return started</span>}
         {isCancelled && <span className="status status--cancelled order-page__status">Cancelled</span>}
         <p id="order-state" tabIndex={-1} aria-live="polite">
