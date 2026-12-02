@@ -504,9 +504,22 @@ h1.chapter__title {
   .about-icons__more {
     margin-left: 24px;
   }
+  /* Phone: the three bags in a swipeable row instead of three tall stacked cards */
   .about-icons__grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 16px;
     padding-inline: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  .about-icons__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .about-icon {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
   }
 
   .about-cta {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { images } from '../data/images.js';
+import { images, img } from '../data/images.js';
 import { formatPrice, fullName, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './About.css';
@@ -26,8 +26,8 @@ function ChapterBlock({ side = 'left', as: Tag = 'h2', children, ...rest }) {
 }
 
 export default function About() {
-  // Same product photos as the shop (Paper's Learn More page uses them too)
-  const icons = products.slice(0, 3);
+  // Three bags the home page doesn't feature, so About shows different pieces
+  const icons = ['artisan-carryall', 'milano-satchel', 'monaco-hobo'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
   return (
     <div className="about">
@@ -47,9 +47,9 @@ export default function About() {
         </div>
         <div
           className="about-circle about-hero__photo bg-cover"
-          style={{ backgroundImage: `url(${images.featureQuality})`, ...delay(200) }}
+          style={{ backgroundImage: `url(${img('feature-milano-satchel-2.png')})`, ...delay(200) }}
           role="img"
-          aria-label="A woman carrying a tan suede Fred bucket bag"
+          aria-label="Hands stitching black leather with a curved needle at a studio bench"
           data-reveal="zoom"
         />
       </section>

@@ -7,12 +7,6 @@ import './Features.css';
  * how each one works and what it covers. The story of the studio and how a bag is made lives on About.
  */
 
-const FACTS = [
-  { value: '30 days', label: 'to return any bag' },
-  { value: '2 years', label: 'warranty on materials and hardware' },
-  { value: 'For life', label: 'free repairs to our stitching' },
-];
-
 const PROMISES = [
   {
     id: 'returns',
@@ -20,22 +14,15 @@ const PROMISES = [
     title: 'Free returns',
     text: 'Changed your mind? Send any unused bag back within 30 days of delivery and we refund it to the card you paid with.',
     steps: ['Open the order in My orders and choose Start a return', 'We email a prepaid label within one business day', 'Your refund goes back to your card once the bag reaches the studio'],
-    action: { to: '/account', label: 'Start a return' },
+    action: { to: '/account', label: 'Choose an order to return' },
   },
   {
-    id: 'warranty',
-    value: '2 years',
-    title: 'Warranty on materials and hardware',
-    text: 'If a clasp won’t close, a zip splits or a strap fitting gives way within two years of delivery, we repair or replace it at no cost.',
-    steps: ['Open Care & repairs in your account', 'Choose the bag and tell us what happened', 'We send a prepaid label, then repair or replace it, free'],
-    action: { to: '/account?tab=care', label: 'Request a repair' },
-  },
-  {
+    // Warranty and stitch repairs work the same way, so they are one promise with two terms
     id: 'repairs',
-    value: 'For life',
-    title: 'Free stitch repairs',
-    text: 'Our stitching is done by hand, and we stand behind it for as long as you own the bag. If a stitch ever loosens, we re-stitch it.',
-    steps: ['Request a repair from Care & repairs', 'Send the bag with the prepaid label we email you', 'We re-stitch it by hand in Florence and send it back'],
+    value: 'Free repairs',
+    title: 'Stitching for life, hardware for two years',
+    text: 'If a stitch ever loosens, we re-stitch it for as long as you own the bag. If a clasp, zip or strap fitting fails in the first two years, we repair or replace it.',
+    steps: ['Open Care & repairs in your account and choose the bag', 'Send it with the prepaid label we email you', 'We repair it by hand in Florence and send it back, free'],
     action: { to: '/account?tab=care', label: 'Request a repair' },
   },
 ];
@@ -52,7 +39,7 @@ const NOT_COVERED = ['Scratches, scuffs and the patina leather gains with use', 
 const MATERIALS = [
   { title: 'Full-grain leather only', text: 'The strongest layer of the hide. Never split or bonded leather.' },
   { title: 'Eco-certified Tuscan tanneries', text: 'Every hide is traceable to the tannery it came from.' },
-  { title: 'Made in our own studio', text: 'Cut and stitched on Via de’ Tornabuoni, never outsourced.' },
+  { title: 'Mended by the hands that made it', text: 'Repairs go back to the same studio and the same people, never to another workshop.' },
 ];
 
 export default function Features() {
@@ -64,15 +51,10 @@ export default function Features() {
           <h1 id="promise-title">
             Leather handbags made to last, <i>and backed if they don’t</i>
           </h1>
-          <p>What we promise once a Fred bag is yours: returns, warranty and repairs, in plain words, with how to use each one.</p>
-          <ul className="promise-facts">
-            {FACTS.map((f) => (
-              <li key={f.value}>
-                <strong>{f.value}</strong>
-                <span>{f.label}</span>
-              </li>
-            ))}
-          </ul>
+          <p>What we promise once a Fred bag is yours: returns and repairs, in plain words, with how to use each one.</p>
+          <a href="#returns" className="pill pill--orange">
+            See the promises
+          </a>
         </div>
         <div className="promise-hero__photo" data-reveal="zoom">
           <img src={images.homeLifestyleMobile} alt="A woman carrying the tan Artisan Carryall down a Florence street" />
@@ -82,7 +64,7 @@ export default function Features() {
       {/* ---------- The three promises, and how to use each ---------- */}
       <section className="promise-cards" aria-labelledby="promise-cards-title">
         <h2 id="promise-cards-title" data-reveal>
-          Three promises, and how to use them
+          Two promises, and how to use them
         </h2>
         <div className="promise-cards__grid">
           {PROMISES.map((p, i) => (

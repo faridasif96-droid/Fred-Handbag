@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BackArrow } from '../components/Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -53,6 +53,21 @@ export default function Checkout() {
   const [declined, setDeclined] = useState(null); // the card the bank turned down
   const errorRef = useRef(null);
   const payRef = useRef(null);
+  // Phone: the sticky Pay bar steps aside while the main Pay button is on screen, so there's only one Pay in view
+  const [mainPayVisible, setMainPayVisible] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const r = payRef.current?.getBoundingClientRect();
+      setMainPayVisible(!!r && r.top < window.innerHeight - 80 && r.bottom > 0);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, []);
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId);
@@ -382,7 +397,7 @@ export default function Checkout() {
       </div>
 
       {/* Phone: total and Pay stay in reach at the bottom (the tab bar is hidden on checkout) */}
-      <div className="pay-sticky mobile-only">
+      <div className={`pay-sticky mobile-only${mainPayVisible ? ' is-hidden' : ''}`}>
         <span>
           <small>Total</small>
           <strong>{formatPrice(total)}</strong>

@@ -17,8 +17,8 @@ const arrow = (d) => () => (
     {d.map((path) => <path key={path} d={path} />)}
   </svg>
 );
+// Shipping is already stated under the buy buttons, so it isn't repeated here
 const DELIVERY = [
-  { text: POLICY.shipping, d: ['M3 7h11v9H3z', 'M14 10h4l3 3v3h-7', 'M5.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0', 'M15.4 18a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0'] },
   { text: POLICY.returns, d: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'] },
   { text: POLICY.warranty, d: ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z', 'm9 12 2 2 4-4'] },
 ];
@@ -225,8 +225,8 @@ export default function Product() {
                   {full ? '10 in your cart' : 'Add to cart'}
                 </button>
               </div>
-              {/* Say the limit before the tap, not after */}
-              {inCartNow > 0 && (
+              {/* Say the limit before the tap, not after (one message at a time: hidden while the add status shows) */}
+              {inCartNow > 0 && !added && (
                 <p className="product__room">
                   {full
                     ? `You have the maximum of 10 in ${color} in your cart.`
@@ -237,7 +237,7 @@ export default function Product() {
 
             <button className="btn btn--lg btn--outline btn--block product__buy" onClick={buyNow}>
               {/* Buy now checks out the whole cart, so say so when the cart already has bags */}
-              {full ? `Check out (${cartCount} in cart)` : cartCount > 0 ? `Add and check out (${cartCount} in cart)` : 'Buy now'}
+              {full ? 'Check out' : cartCount > 0 ? 'Add and check out' : 'Buy now'}
             </button>
 
             {added && (
