@@ -86,7 +86,7 @@
   width: 220px;
   height: 200px;
   border-radius: 10px;
-  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  transition: box-shadow 0.4s var(--ease-out);
 }
 /* Like every other clickable card: the photo zooms 103% inside its frame (a copy of the frame's own
    background on ::before, so the photo can zoom while the rounded frame stays put) */
@@ -426,10 +426,22 @@
 .cart-rec__img {
   height: 220px;
   border-radius: 12px;
-  transition: transform 0.4s var(--ease-out);
 }
-.cart-rec__img:hover {
-  transform: translateY(-3px);
+/* Recommendation photos zoom 103% inside their frame too (same ::before copy as .cart-line__img) */
+.cart-rec__img {
+  position: relative;
+  overflow: hidden;
+}
+.cart-rec__img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  transition: transform 0.8s var(--ease-out);
+}
+.cart-rec__img:hover::before {
+  transform: scale(1.03);
 }
 .cart-rec__meta {
   display: flex;

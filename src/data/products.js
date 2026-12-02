@@ -116,7 +116,6 @@ export const products = [
     price: 890,
     image: img('3QY9WQ9TZ6XPC8YJJHSG1VX98G.png'),
     cardImage: img('variant-riviera-clutch-cream.png'),
-    mobileCardImage: img('5T87WCYQM5HJHY5TE0EWKCV52B.png'),
     // Whole-clutch shot for the homepage's tall cards (the card photo is a close-up)
     pickImage: img('riviera-clutch-wide-studio.png'),
     description:
@@ -128,7 +127,8 @@ export const products = [
     ],
     cutout: img('cutout-riviera-clutch.png'),
     spin: spinFrames('riviera-clutch'),
-    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
+    // Up close: this bag's own detail and in-use photos (checked: no other maker's marks; the "AZURE" stamp on the
+    // Riviera's product photos was retouched out of every frame)
     gallery: [
       { src: img('feature-riviera-clutch-1.png'), alt: 'Folds of cream silk-satin' },
       { src: img('feature-riviera-clutch-2.png'), alt: 'Cream satin being stitched by hand at a lamp-lit bench' },
@@ -137,7 +137,7 @@ export const products = [
     size: { cm: [26, 14, 5], note: 'Detachable 110 cm chain' },
     specs: [['Exterior', 'Silk-satin over a leather frame'], ['Clasp', 'Polished signature clasp'], ['Interior', 'Leather lining'], ['Made in', 'Florence, Italy']],
     details: {
-      materials: 'Silk-satin over a structured leather frame, polished silver clasp, leather lining.',
+      materials: 'Silk-satin over a structured leather frame, polished gold clasp, leather lining.',
       dimensions: '26 × 14 × 5 cm. Detachable 110 cm chain.',
       care: 'Spot clean only. Keep away from perfume and moisture. Store flat in the dust bag.',
     },
@@ -219,7 +219,7 @@ export const products = [
     spin: spinFrames('paris-crossbody'),
     // No Up close photos yet: the only candidate showed a laced edge this bag doesn't have (add the bag's own when shot)
     size: { cm: [22, 16, 7], note: 'Gold-tone chain strap · 55 cm drop' },
-    specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain and push-lock'], ['Closure', 'Magnetic flap, gold push-lock'], ['Made in', 'Florence, Italy']],
+    specs: [['Exterior', 'Smooth full-grain leather'], ['Hardware', 'Gold-tone chain and push-lock'], ['Closure', 'Magnetic flap'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Smooth full-grain leather, gold-tone chain strap, magnetic flap with a gold push-lock.',
       dimensions: '22 × 16 × 7 cm. Strap drop 55 cm.',

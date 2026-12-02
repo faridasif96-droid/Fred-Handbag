@@ -260,7 +260,7 @@ h1.chapter__title {
   margin-bottom: 14px;
   border-radius: 8px;
   box-shadow: 0 16px 32px -12px #3d1f0d4d;
-  transition: transform 0.3s var(--ease-out, ease), box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease;
 }
 /* Like every other clickable card: the photo zooms 103% inside its frame (see .cart-line__img) */
 .about-icon__img {

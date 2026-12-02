@@ -68,10 +68,22 @@
 .notfound__img {
   aspect-ratio: 1;
   border-radius: 16px;
-  transition: transform 0.6s var(--ease-out);
 }
-.notfound__card:hover .notfound__img {
-  transform: translateY(-3px);
+/* The photo zooms 103% inside its frame, like every other clickable card */
+.notfound__img {
+  position: relative;
+  overflow: hidden;
+}
+.notfound__img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  transition: transform 0.8s var(--ease-out);
+}
+.notfound__card:hover .notfound__img::before {
+  transform: scale(1.03);
 }
 .notfound__name {
   margin-top: 8px;
