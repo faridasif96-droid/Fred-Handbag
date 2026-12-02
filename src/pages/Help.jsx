@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fullName, POLICY, products } from '../data/products.js';
 import './Help.css';
@@ -135,6 +135,7 @@ function highlight(text, allWords) {
 export default function Help() {
   const { hash } = useLocation();
   const navigate = useNavigate();
+  const chipJump = useRef(null); // a topic chip already opened and scrolled to this answer
   const [q, setQ] = useState('');
   const [opened, setOpened] = useState(() => new Set([SECTIONS[0].id])); // answers open while not searching
   const query = q.trim().toLowerCase();
@@ -148,6 +149,11 @@ export default function Help() {
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
     if (!el) return;
+    // The chip's own click handler did the scrolling; don't scroll a second time
+    if (chipJump.current === el.id) {
+      chipJump.current = null;
+      return;
+    }
     el.open = true;
     setOpened((prev) => new Set(prev).add(el.id));
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
@@ -173,8 +179,10 @@ export default function Help() {
                   setQ('');
                   setOpened((prev) => new Set(prev).add(s.id));
                   // Through the router, so its idea of the address matches the address bar
-                  navigate({ hash: `#${s.id}` }, { replace: true, preventScrollReset: true });
+                  chipJump.current = s.id;
+                  navigate({ hash: `#${s.id}` }, { replace: true });
                   setTimeout(() => {
+                    chipJump.current = null; // done; later hash links scroll as normal
                     const answer = document.getElementById(s.id);
                     if (answer) answer.open = true;
                     answer?.scrollIntoView({ block: 'start' });

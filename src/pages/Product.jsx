@@ -74,7 +74,10 @@ export default function Product() {
       // Hide it again once the footer comes up, so it never covers the footer and leaves no gap below it
       const footer = document.querySelector('footer.copyright-footer, footer.brand-footer')?.getBoundingClientRect();
       const footerInView = !!footer && footer.top < window.innerHeight - 140;
-      setShowBar(window.innerWidth <= 768 && !!r && r.bottom < 0 && !footerInView);
+      // Show it whenever the main button is out of sight: scrolled past it, or not reached yet (below the
+      // bottom nav and bar on a first look at the photos)
+      const offScreen = !!r && (r.bottom < 0 || r.top > window.innerHeight - 140);
+      setShowBar(window.innerWidth <= 768 && offScreen && !footerInView);
     };
     check();
     window.addEventListener('scroll', check, { passive: true });

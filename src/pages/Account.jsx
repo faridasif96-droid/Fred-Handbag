@@ -690,7 +690,11 @@ function Addresses({ profile }) {
                   Edit
                 </button>
                 {i > 0 && (
-                  <button type="button" className="list-card__link" onClick={() => act.makeDefaultAddress(a.id)} aria-label={`Make ${a.label} your default address`}>
+                  <button type="button" className="list-card__link" onClick={() => {
+                    // Like every other action here: say what changed and keep focus on the item as it moves to the top
+                    act.makeDefaultAddress(a.id);
+                    showNote(a.id, `${a.label} is now your default address. Checkout will use it first.`);
+                  }} aria-label={`Make ${a.label} your default address`}>
                     Make default
                   </button>
                 )}
@@ -967,7 +971,10 @@ function Cards() {
                     </button>
                   ) : (
                     c.id !== defaultId && (
-                      <button type="button" className="list-card__link" onClick={() => act.makeDefaultCard(c.id)} aria-label={`Make ${cardLabel(c)} your default card`}>
+                      <button type="button" className="list-card__link" onClick={() => {
+                        act.makeDefaultCard(c.id);
+                        showNote(c.id, `${cardLabel(c)} is now your default card. Checkout will use it first.`);
+                      }} aria-label={`Make ${cardLabel(c)} your default card`}>
                         Make default
                       </button>
                     )

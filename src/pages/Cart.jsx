@@ -115,7 +115,8 @@ export default function Cart() {
     setNotice(null);
     remove(l.id);
     // Keyboard users land on Undo (focus keeps the bar open)
-    setTimeout(() => document.querySelector('.cart-undo button')?.focus(), 60);
+    // Focus Undo: in the floating bar, or inside the empty-cart card when that was the last bag
+    setTimeout(() => document.querySelector('.cart-undo button, .cart-empty__undo')?.focus(), 60);
   };
   const undoRemove = () => {
     const id = removed.item.id;
@@ -155,9 +156,17 @@ export default function Cart() {
             </span>
             <h1 id="cart-empty-title">Your cart is empty</h1>
             <p>
-              {removed
-                ? 'You’ve removed the last bag. Changed your mind? Undo is just below.'
-                : 'Nothing here yet. Explore the collection: six bags, each cut and stitched by hand in Florence.'}
+              {/* With the cart empty, Undo sits right here instead of a floating bar over the recommendations */}
+              {removed ? (
+                <>
+                  You’ve removed the last bag.{' '}
+                  <button type="button" className="cart-empty__undo" onClick={undoRemove}>
+                    Undo
+                  </button>
+                </>
+              ) : (
+                'Nothing here yet. Explore the collection: six bags, each cut and stitched by hand in Florence.'
+              )}
             </p>
             <div className="cart-empty__actions">
               <Link to="/collection" className="pill pill--orange">
@@ -299,7 +308,7 @@ export default function Cart() {
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        {removed ? (
+        {removed && lines.length > 0 ? (
           <>
             <span>
               Removed {removed.name} ({removed.color}).
