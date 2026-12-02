@@ -69,8 +69,8 @@ export function BrandFooter() {
     <footer className="brand-footer">
       <div className="brand-footer__row desktop-only">
         <span className="brand-footer__name">FRED HANDBAG</span>
+        {/* Same links as every other page's footer (the logo in the header goes home) */}
         <nav className="brand-footer__links" aria-label="Footer">
-          <Link to="/">Home</Link>
           <Link to="/collection">Shop</Link>
           <Link to="/promise">Our Promise</Link>
           <Link to="/about">About</Link>

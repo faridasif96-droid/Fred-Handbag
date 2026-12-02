@@ -933,6 +933,8 @@ function Cards() {
   const [adding, setAdding] = useState(false);
   // A card that always declines (the demo Visa 0002) doesn't count as working
   const working = wallet.cards.filter((c) => !isExpired(c.expiry) && !c.declines);
+  // The default is the first card that hasn't expired: the same one checkout picks
+  const defaultId = wallet.cards.find((c) => !isExpired(c.expiry))?.id;
   return (
     <>
     <ul className="list-cards" data-reveal style={delay(100)}>
@@ -943,7 +945,7 @@ function Cards() {
         return (
           <li key={c.id} className={`list-card${expired ? ' is-expired' : ''}`} data-item={c.id}>
             <h2 tabIndex={-1}>
-              {cardLabel(c)} {i === 0 && !expired && <span className="list-card__tag">Default</span>}
+              {cardLabel(c)} {c.id === defaultId && <span className="list-card__tag">Default</span>}
             </h2>
             {editing === c.id ? (
               <ExpiryEditor
@@ -964,7 +966,7 @@ function Cards() {
                       Update expiry date
                     </button>
                   ) : (
-                    i > 0 && (
+                    c.id !== defaultId && (
                       <button type="button" className="list-card__link" onClick={() => act.makeDefaultCard(c.id)} aria-label={`Make ${cardLabel(c)} your default card`}>
                         Make default
                       </button>

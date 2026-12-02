@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fullName, POLICY, products } from '../data/products.js';
 import './Help.css';
 
@@ -134,6 +134,7 @@ function highlight(text, allWords) {
 
 export default function Help() {
   const { hash } = useLocation();
+  const navigate = useNavigate();
   const [q, setQ] = useState('');
   const [opened, setOpened] = useState(() => new Set([SECTIONS[0].id])); // answers open while not searching
   const query = q.trim().toLowerCase();
@@ -171,7 +172,8 @@ export default function Help() {
                   e.preventDefault();
                   setQ('');
                   setOpened((prev) => new Set(prev).add(s.id));
-                  window.history.replaceState(null, '', `#${s.id}`);
+                  // Through the router, so its idea of the address matches the address bar
+                  navigate({ hash: `#${s.id}` }, { replace: true, preventScrollReset: true });
                   setTimeout(() => {
                     const answer = document.getElementById(s.id);
                     if (answer) answer.open = true;
