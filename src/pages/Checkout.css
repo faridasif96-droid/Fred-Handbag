@@ -471,6 +471,7 @@
   color: var(--ink);
 }
 .pay-card__declined {
+  scroll-margin-top: calc(var(--header-h) + 16px); /* never lands under the fixed header */
   padding: 14px 16px;
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
@@ -635,4 +636,22 @@
 .saved__declined {
   color: var(--danger);
   font-weight: 600;
+}
+
+/* After a decline: retrying the same card is a quiet text link, not a second big button */
+.pay-card__retry-link {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pay-card__retry-link:disabled {
+  opacity: 0.6;
 }

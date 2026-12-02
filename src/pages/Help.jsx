@@ -68,7 +68,7 @@ const SECTIONS = [
           Every bag has a {POLICY.warranty.charAt(0).toLowerCase() + POLICY.warranty.slice(1)}, and {POLICY.repairs.charAt(0).toLowerCase() + POLICY.repairs.slice(1)}.
         </p>
         <p>
-          To start a repair, open <Link to="/account?tab=care">Care &amp; Repairs</Link> in your account and choose the bag. We email a
+          To start a repair, open <Link to="/account?tab=care">Care &amp; repairs</Link> in your account and choose the bag. We email a
           prepaid label within one business day. <Link to="/promise">Read our promise</Link> for what’s covered.
         </p>
       </>
@@ -117,29 +117,31 @@ const KEYWORDS = {
   sizing: 'size sizing dimensions measurements fit laptop strap drop handle cm inches width height depth',
   shipping: 'shipping delivery courier express track tracking country countries duties customs tax gift wrap box',
   returns: 'return returns refund exchange money back 30 days label',
-  repairs: 'warranty repair repairs stitch broken clasp zip strap hardware fix guarantee',
+  repairs: 'warranty repair repairs stitch broken clasp zip strap hardware fix guarantee edge edges paint peeling cracking',
   care: 'care clean cleaning leather condition patina water sun storage dust bag',
   payment: 'payment pay card visa mastercard amex american express declined charged billing address',
 };
 
-/** Marks the searched word in a title. */
-function highlight(text, query) {
-  const i = query ? text.toLowerCase().indexOf(query) : -1;
-  if (i < 0) return text;
-  return (
-    <>
-      {text.slice(0, i)}
-      <mark>{text.slice(i, i + query.length)}</mark>
-      {text.slice(i + query.length)}
-    </>
-  );
+/** Marks every searched word that appears in a title. */
+function highlight(text, allWords) {
+  const words = allWords.filter((w) => w.length > 1); // single letters would mark half the title
+  if (!words.length) return text;
+  const escaped = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const parts = text.split(new RegExp(`(${escaped.join('|')})`, 'gi'));
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
 }
 
 export default function Help() {
   const { hash } = useLocation();
   const [q, setQ] = useState('');
   const query = q.trim().toLowerCase();
-  const shown = SECTIONS.filter((s) => !query || `${s.title} ${KEYWORDS[s.id] || ''}`.toLowerCase().includes(query));
+  // Every word has to match somewhere, so "edge paint" or "return label" work, not just exact phrases
+  const words = query.split(/\s+/).filter(Boolean);
+  const shown = SECTIONS.filter((s) => {
+    const hay = `${s.title} ${KEYWORDS[s.id] || ''}`.toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
   // Links like /help#repairs open that answer and bring it into view
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
@@ -154,9 +156,9 @@ export default function Help() {
         <h1>Help &amp; FAQ</h1>
         <p>Sizing, delivery, returns and repairs, in one place.</p>
         <nav className="help__toc" aria-label="On this page">
-          {/* While searching, list only the topics that match, so no link points at a hidden answer */}
-          {shown.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
+          {/* While searching, list only the topics that match. With no match, list them all and clear the search on tap */}
+          {(shown.length ? shown : SECTIONS).map((s) => (
+            <a key={s.id} href={`#${s.id}`} onClick={shown.length ? undefined : () => setQ('')}>
               {s.title.split(':')[0]}
             </a>
           ))}
@@ -165,18 +167,36 @@ export default function Help() {
       <div className="help__search">
         <label htmlFor="help-q">Search help</label>
         <input id="help-q" type="search" placeholder="Try “returns”, “laptop” or “declined”" value={q} onChange={(e) => setQ(e.target.value)} />
+        {/* Always on the page, so screen readers announce the count as soon as it appears */}
+        <p role="status" className="help__status">
         {query && (
-          <p role="status">
-            {shown.length ? `${shown.length} ${shown.length === 1 ? 'answer' : 'answers'} for “${q.trim()}”` : `Nothing for “${q.trim()}”. Try another word, or browse the topics above.`}
-          </p>
+          <>
+            {shown.length ? `${shown.length} ${shown.length === 1 ? 'answer' : 'answers'} for “${q.trim()}”.` : `Nothing for “${q.trim()}”. Try another word, or pick a topic above.`}{' '}
+            <button
+              type="button"
+              className="help__clear"
+              onClick={() => {
+                setQ('');
+                document.getElementById('help-q')?.focus();
+              }}
+            >
+              Clear search
+            </button>
+          </>
         )}
+        </p>
       </div>
       <div className="help__list">
         {shown.map((s, i) => (
           <details key={s.id} id={s.id} className="help__item" open={query ? true : i === 0} data-reveal>
             <summary>
               {/* One wrapper so a highlighted word stays inside the question, not spread across the row */}
-              <span className="help__q">{highlight(s.title, query)}</span>
+              <span className="help__q">{highlight(s.title, words)}</span>
+              {/* Matched on a word that isn't in the title: say which, so it's clear why it's here */}
+              {(() => {
+                const extra = words.filter((w) => w.length > 1 && !s.title.toLowerCase().includes(w));
+                return extra.length ? <span className="help__match">Matches “{extra.join(' ')}”</span> : null;
+              })()}
             </summary>
             <div className="help__body">{s.body}</div>
           </details>

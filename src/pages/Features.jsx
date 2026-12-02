@@ -12,14 +12,14 @@ const PROMISES = [
     id: 'returns',
     value: '30 days',
     title: 'Free returns',
-    text: 'Changed your mind? Send any unused bag back within 30 days of delivery and we refund it to the card you paid with.',
+    text: 'Counted from the day it arrives. Send any unused bag back and we refund it to the card you paid with.',
     steps: ['Open the order in My orders and choose Start a return', 'We email a prepaid label within one business day', 'Your refund goes back to your card once the bag reaches the studio'],
     action: { to: '/account', label: 'Choose an order to return' },
   },
   {
     // Warranty and stitch repairs work the same way, so they are one promise with two terms
     id: 'repairs',
-    value: 'For life',
+    value: 'Stitching for life',
     title: 'Free repairs',
     text: 'Our stitching for as long as you own the bag; clasps, zips, strap fittings and edge paint for two years. Tell us, and we put it right at no cost.',
     steps: ['Open Care & repairs in your account and choose the bag', 'Send it with the prepaid label we email you', 'We repair it by hand in Florence and send it back, free'],
@@ -27,11 +27,10 @@ const PROMISES = [
   },
 ];
 
+// Grouped by how long each is covered, so the period is said once per group
 const COVERED = [
-  ['Loose or broken stitching', 'For life'],
-  ['A clasp, turn-lock or zip that fails', '2 years'],
-  ['Strap fittings or rings coming away', '2 years'],
-  ['Edge paint cracking or peeling', '2 years'],
+  { period: 'Covered for life', items: ['Loose or broken stitching'] },
+  { period: 'Covered for 2 years', items: ['A clasp, turn-lock or zip that fails', 'Strap fittings or rings coming away', 'Edge paint cracking or peeling'] },
 ];
 
 const NOT_COVERED = ['Scratches, scuffs and the patina leather gains with use', 'Water, heat or stain damage', 'Loss or theft', 'Repairs made by another workshop'];
@@ -92,15 +91,18 @@ export default function Features() {
         </div>
         <div className="promise-cover__text" data-reveal style={{ '--reveal-delay': '120ms' }}>
           <h2 id="cover-title">What’s covered, and what isn’t</h2>
-          <h3>Covered</h3>
-          <ul className="promise-cover__list">
-            {COVERED.map(([what, how]) => (
-              <li key={what}>
-                <span>{what}</span>
-                <strong>{how}</strong>
-              </li>
-            ))}
-          </ul>
+          {COVERED.map((g) => (
+            <div key={g.period}>
+              <h3>{g.period}</h3>
+              <ul className="promise-cover__list">
+                {g.items.map((what) => (
+                  <li key={what}>
+                    <span>{what}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <h3>Not covered</h3>
           <ul className="promise-cover__list promise-cover__list--not">
             {NOT_COVERED.map((what) => (

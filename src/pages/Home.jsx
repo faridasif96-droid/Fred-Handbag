@@ -8,6 +8,10 @@ import './Home.css';
 const FEATURED_SLUGS = ['riviera-clutch', 'paris-crossbody', 'soho-tote'];
 const FEATURED = FEATURED_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
+// The range size in words, read from the catalogue so the hero never goes stale
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const RANGE = WORDS[products.length] || String(products.length);
+
 export default function Home() {
   const featured = FEATURED;
 
@@ -23,7 +27,7 @@ export default function Home() {
             Leather handbags, <em>made by hand in Florence.</em>
           </h1>
           <p data-reveal style={delay(160)}>
-            Full-grain Tuscan leather, cut and stitched in our studio on Via de’ Tornabuoni, and made to be carried for years.
+            {RANGE} bags in full-grain Tuscan leather, each made to be carried for years.
           </p>
           <div className="hero__actions" data-reveal style={delay(240)}>
             <Link to="/collection" className="pill pill--orange">
@@ -35,8 +39,8 @@ export default function Home() {
           </div>
           <ul className="hero__trust" data-reveal="fade" style={delay(340)}>
             {/* Different from the studio band's facts below, so nothing is said twice */}
-            <li>Made in Florence</li>
-            <li>Free express shipping</li>
+            <li>Gift-wrapped as standard</li>
+            <li>Complimentary express shipping</li>
             <li>30-day returns</li>
           </ul>
         </div>
@@ -93,8 +97,7 @@ export default function Home() {
             One studio on Via de’ Tornabuoni. Every stitch by hand.
           </h2>
           <p>
-            Each Fred bag is cut from a single full-grain hide, stitched and edge-finished by hand in our Florence studio, then checked
-            before it is wrapped. If a stitch ever loosens, we mend it, free, for as long as you own the bag.
+            Each bag is cut from a single hide, then stitched, edge-finished and checked by the same small team before it is wrapped.
           </p>
           <ul className="studio__facts">
             <li>{POLICY.leather}</li>

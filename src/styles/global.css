@@ -201,7 +201,8 @@ input {
   background: var(--orange);
 }
 .btn--rust {
-  background: var(--rust);
+  /* The darker orange: white text on it passes 4.5:1 (the lighter --rust did not) */
+  background: var(--orange);
 }
 /* Secondary action: outlined, so the filled button stays the clear default */
 .btn--outline {

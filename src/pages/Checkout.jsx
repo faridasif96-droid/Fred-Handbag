@@ -61,7 +61,8 @@ export default function Checkout() {
       const r = el?.getBoundingClientRect();
       return !!r && r.height > 0 && r.top < window.innerHeight - 80 && r.bottom > 0;
     };
-    const check = () => setMainPayVisible(inView(payRef.current) || inView(errorRef.current));
+    // Step aside only while a real Pay button is on screen: the main one, or the decline box's own Pay
+    const check = () => setMainPayVisible(inView(payRef.current) || inView(document.querySelector('.pay-card__declined-actions')));
     check();
     const later = setTimeout(check, 400); // after the decline box appears and scrolls into place
     window.addEventListener('scroll', check, { passive: true });
@@ -71,7 +72,7 @@ export default function Checkout() {
       window.removeEventListener('scroll', check);
       window.removeEventListener('resize', check);
     };
-  }, [declined]);
+  }, [declined, cardId]);
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId);
@@ -119,10 +120,10 @@ export default function Checkout() {
         paying.current = false;
         setSubmitting(false);
         setDeclined(using);
-        // Announce the message, and keep both it and the Pay button on screen
+        // Announce the message and bring the whole box (with its Pay button) into view, clear of the fixed header
         setTimeout(() => {
           errorRef.current?.focus({ preventScroll: true });
-          payRef.current?.scrollIntoView({ block: 'center' });
+          errorRef.current?.scrollIntoView({ block: 'start' });
         }, 0);
         return;
       }
@@ -250,8 +251,8 @@ export default function Checkout() {
                           checked={c.id === cardId}
                           disabled={expired}
                           onChange={() => {
-                            setCardId(c.id); // stays open to compare; Done closes it
-                            setDeclined(null);
+                            // Stays open to compare; Done closes it. The decline notice stays, and now points at this card
+                            setCardId(c.id);
                           }}
                         />
                         <span>
@@ -279,7 +280,7 @@ export default function Checkout() {
                   {/* After a decline, say so here too, so this line agrees with the Pay buttons */}
                   {retrying ? (
                     <span className="saved__declined">
-                      Declined just now{alternatives[0] ? ` · Pay below with your ${cardLabel(alternatives[0])}` : ''}
+                      Declined just now
                     </span>
                   ) : (
                     <span className="saved__muted">Expires {card.expiry}</span>
@@ -330,7 +331,9 @@ export default function Checkout() {
             <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
               <p>
                 <strong>Your bank declined {cardLabel(declined)}.</strong> Nothing was charged, and your order is still here.
-                {alternatives.length > 0 ? (
+                {!retrying ? (
+                  ` Pay below with your ${cardLabel(card)}.`
+                ) : alternatives.length > 0 ? (
                   ' Pay with another saved card:'
                 ) : (
                   <>
@@ -338,7 +341,8 @@ export default function Checkout() {
                   </>
                 )}
               </p>
-              {alternatives.length > 0 && (
+              {/* Only while the declined card is still chosen; once another card is picked, the main Pay button does it */}
+              {retrying && alternatives.length > 0 && (
                 <div className="pay-card__declined-actions">
                   {/* One clear way forward; other cards are one tap away in the card list */}
                   <button
@@ -356,8 +360,14 @@ export default function Checkout() {
                       type="button"
                       className="pay-card__declined-other"
                       onClick={() => {
+                        // Open the list with the suggested card already chosen, so it agrees with the Pay buttons
+                        setCardId(alternatives[0].id);
                         setChanging('card');
-                        setTimeout(() => document.getElementById('pay-title')?.scrollIntoView({ block: 'center' }), 60);
+                        // Bring the list into view and put focus on the chosen card
+                        setTimeout(() => {
+                          document.getElementById('pay-title')?.scrollIntoView({ block: 'center' });
+                          document.querySelector('.saved__options input[name="card"]:checked')?.focus({ preventScroll: true });
+                        }, 60);
                       }}
                     >
                       Choose another card
@@ -370,21 +380,30 @@ export default function Checkout() {
               </p>
             </div>
           )}
-          <p className="pay-card__charge">
-            {retrying ? 'Trying again will charge' : 'You’ll be charged'} <strong>{formatPrice(total)}</strong> on your {cardLabel(card)}.
-            <span className="pay-card__demo">Demo site: no card is really charged.</span>
-          </p>
-          {/* After a decline the recovery above is the main action; this one only retries the same card */}
-          <button
-            type="button"
-            className={`pay-card__btn${retrying ? ' pay-card__btn--retry' : ''}`}
-            onClick={() => pay()}
-            disabled={unavailable > 0 || submitting}
-            ref={payRef}
-          >
-            <LockIcon />
-            {submitting ? 'Processing…' : retrying ? `Try ${cardLabel(card)} again` : `Pay ${formatPrice(total)}`}
-          </button>
+          {/* After a decline the box above already names the card and amount, so this line steps back */}
+          {!declined && (
+            <p className="pay-card__charge">
+              You’ll be charged <strong>{formatPrice(total)}</strong> on your {cardLabel(card)}.
+              <span className="pay-card__demo">Demo site: no card is really charged.</span>
+            </p>
+          )}
+          {/* After a decline the recovery above is the main action, so retrying the same card is only a quiet link */}
+          {retrying && alternatives.length > 0 ? (
+            <button type="button" className="pay-card__retry-link" onClick={() => pay()} disabled={unavailable > 0 || submitting} ref={payRef}>
+              {submitting ? 'Processing…' : `Try ${cardLabel(card)} again`}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={`pay-card__btn${retrying ? ' pay-card__btn--retry' : ''}`}
+              onClick={() => pay()}
+              disabled={unavailable > 0 || submitting}
+              ref={payRef}
+            >
+              <LockIcon />
+              {submitting ? 'Processing…' : retrying ? `Try ${cardLabel(card)} again` : `Pay ${formatPrice(total)}`}
+            </button>
+          )}
           <p className="pay-card__assure">
             Secure encrypted payment · {POLICY.returns} · <Link to="/help">Help &amp; FAQ</Link>
           </p>

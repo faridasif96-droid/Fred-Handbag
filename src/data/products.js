@@ -1,14 +1,7 @@
 import { img } from './images.js';
 
-const FEATURE_COPY = [
-  { title: 'Premium Leather', text: 'Sourced from eco-certified Tuscan tanneries.' },
-  { title: 'Quality Guarantee', text: 'Free stitch repairs for as long as you own the bag.' },
-  { title: 'Warranty Details', text: 'Two years of cover on materials and hardware.' },
-];
-
 // 360° view: photos every 45°, turning the bag so its right side comes forward first
 const spinFrames = (slug) => ['000', '045', '090', '135', '180', '225', '270', '315'].map((deg) => img(`spin-${slug}-${deg}.png`));
-const withFeatures = (files) => FEATURE_COPY.map((f, i) => ({ ...f, image: img(files[i]) }));
 
 export const products = [
   {
@@ -41,11 +34,6 @@ export const products = [
       { name: 'Espresso', hex: '#2D1409', image: img('variant-artisan-carryall-espresso-studio.png') },
       { name: 'Black', hex: '#141414', image: img('variant-artisan-carryall-black-studio.png') },
     ],
-    features: withFeatures([
-      'feature-artisan-carryall-1.png',
-      'feature-artisan-carryall-2.png',
-      'feature-artisan-carryall-3.png',
-    ]),
     cutout: img('cutout-artisan-carryall.png'),
     spin: spinFrames('artisan-carryall'),
     cutoutZoom: 1,
@@ -87,11 +75,6 @@ export const products = [
       { name: 'Espresso', hex: '#4A2C1D', image: img('variant-soho-tote-espresso.png') },
       { name: 'Tan', hex: '#C4622D', image: img('variant-soho-tote-tan.png') },
     ],
-    features: withFeatures([
-      'feature-soho-tote-1.png',
-      'feature-soho-tote-2.png',
-      'feature-soho-tote-3.png',
-    ]),
     cutout: img('cutout-soho-tote.png'),
     spin: spinFrames('soho-tote'),
     size: { cm: [40, 30, 15], note: 'Handle drop 24 cm · shoulder-carry friendly' },
@@ -135,11 +118,6 @@ export const products = [
       { name: 'Blush', hex: '#E9B7B7', image: img('variant-riviera-clutch-blush.png') },
       { name: 'Gold', hex: '#D4AF37', image: img('variant-riviera-clutch-gold.png') },
     ],
-    features: withFeatures([
-      'feature-riviera-clutch-1.png',
-      'feature-riviera-clutch-2.png',
-      'feature-riviera-clutch-3.png',
-    ]),
     cutout: img('cutout-riviera-clutch.png'),
     spin: spinFrames('riviera-clutch'),
     cutoutZoom: 1,
@@ -181,11 +159,6 @@ export const products = [
       { name: 'Navy', hex: '#001F3F', image: img('variant-milano-satchel-navy.png') },
       { name: 'Burgundy', hex: '#4B0011', image: img('variant-milano-satchel-burgundy.png') },
     ],
-    features: withFeatures([
-      'feature-milano-satchel-1.png',
-      'feature-milano-satchel-2.png',
-      '7PFW20TRKBA3MZWSSC2P55666H.png',
-    ]),
     cutout: img('cutout-milano-satchel.png'),
     spin: spinFrames('milano-satchel'),
     size: { cm: [28, 21, 11], note: 'Handle drop 9 cm · adjustable shoulder strap' },
@@ -224,11 +197,6 @@ export const products = [
       { name: 'Black', hex: '#141414', image: img('variant-paris-crossbody-black.png') },
       { name: 'Blush', hex: '#E5C8BF', image: img('variant-paris-crossbody-blush.png') },
     ],
-    features: withFeatures([
-      '4TWW09A1J3QJGN57TR9PF7PX1S.png',
-      'feature-paris-crossbody-2.png',
-      'feature-paris-crossbody-3.png',
-    ]),
     cutout: img('cutout-paris-crossbody.png'),
     spin: spinFrames('paris-crossbody'),
     size: { cm: [22, 16, 7], note: 'Gold-tone chain strap · 55 cm drop' },
@@ -267,11 +235,6 @@ export const products = [
       { name: 'Black', hex: '#141414', image: img('variant-monaco-hobo-black.png') },
       { name: 'Tan', hex: '#C4622D', image: img('variant-monaco-hobo-tan.png') },
     ],
-    features: withFeatures([
-      'feature-monaco-hobo-1.png',
-      '6WS6N0EY45ETST9WAJHXGEVFJV.png',
-      'feature-monaco-hobo-3.png',
-    ]),
     cutout: img('cutout-monaco-hobo.png'),
     spin: spinFrames('monaco-hobo'),
     size: { cm: [36, 30, 12], note: 'Strap drop 24 cm · shoulder carry' },

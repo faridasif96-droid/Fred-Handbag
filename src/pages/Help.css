@@ -236,3 +236,37 @@
   flex: 1;
   min-width: 0;
 }
+
+/* "Clear search": a quiet text button after the result count */
+.help__clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* "Matches 'laptop'": why an answer showed up when the word isn't in its title */
+.help__match {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+@media (max-width: 768px) {
+  /* Phones: the note wraps onto its own line under the question */
+  .help__item summary {
+    flex-wrap: wrap;
+  }
+  .help__match {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
