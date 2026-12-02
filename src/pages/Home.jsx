@@ -4,9 +4,6 @@ import { formatPrice, fullName, POLICY, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import './Home.css';
 
-// Short facts for the phone chips; the desktop band tells the same story at length
-const STUDIO_FACTS = ['Tuscan leather', 'Stitched in Florence', 'Repairs for life'];
-
 // The three bags shown in Paper's homepage design, in that order
 const FEATURED_SLUGS = ['riviera-clutch', 'paris-crossbody', 'soho-tote'];
 const FEATURED = FEATURED_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
@@ -85,7 +82,8 @@ export default function Home() {
       </section>
 
       {/* ---------- The studio: one place, one pair of hands per bag ---------- */}
-      <section className="studio desktop-only" aria-labelledby="studio-title">
+      {/* Same on every screen size: phones get the stacked version (Home.css) */}
+      <section className="studio" aria-labelledby="studio-title">
         <div className="studio__photo" data-reveal="left">
           <img src={img('feature-soho-tote-2.png')} alt="An artisan hand-stitching black leather in the Florence studio" loading="lazy" />
         </div>
@@ -108,33 +106,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Mobile extras ---------- */}
-      <section className="m-chips mobile-only" aria-label="Why Fred">
-        {STUDIO_FACTS.map((f, i) => (
-          <Link key={f} to="/promise" className="m-chip" data-reveal="zoom" style={delay(i * 90)}>
-            {f}
-          </Link>
-        ))}
-      </section>
-
-      <section className="m-story mobile-only" data-reveal>
-        <h2>The Art of the Handbag</h2>
-        <p>
-          Founded in the heart of Florence, FRED HANDBAG represents a legacy of uncompromising quality. Each piece is a
-          dialogue between tradition and the contemporary woman, hand-sewn to last a lifetime.
-        </p>
-        <Link to="/about" className="m-story__cta">
-          Our Heritage
-        </Link>
-      </section>
-
-      <div
-        className="m-lifestyle mobile-only bg-cover"
-        style={{ backgroundImage: `url(${images.homeLifestyleMobile})` }}
-        role="img"
-        aria-label="Woman carrying a Fred handbag on a city street"
-        data-reveal="fade"
-      />
     </div>
   );
 }

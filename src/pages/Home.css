@@ -284,7 +284,7 @@
     flex-direction: column;
     align-items: stretch;
     min-height: 0;
-    padding: 0 0 48px;
+    padding: 0 0 8px;
   }
   .hero__media {
     position: relative;
@@ -309,8 +309,18 @@
   .hero p {
     font-size: 16px;
   }
+  /* The two buttons side by side, sharing the row, like desktop */
   .hero__actions {
-    gap: 12px;
+    align-self: stretch;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .hero__actions .pill {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+    justify-content: center;
+    white-space: nowrap;
   }
   .hero__trust {
     margin-top: 12px;
@@ -328,13 +338,11 @@
   .featured__head h2 {
     font-size: 28px;
   }
+  /* Same header as desktop: title left, View all right */
   .featured__head {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .featured__actions {
+    flex-direction: row;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
   }
   .featured__list {
     display: flex;
@@ -446,68 +454,50 @@
   }
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Phone: the same studio band as desktop, stacked ---------- */
 @media (max-width: 768px) {
   .home {
     background: var(--cream-mobile);
   }
+  .studio {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 56px 24px 64px;
+  }
+  .studio__photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+  }
+  .studio__text {
+    gap: 18px;
+    max-width: none;
+  }
+  .studio__text h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .studio__text p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .studio__facts li {
+    padding: 12px 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .studio__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
-.m-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  padding: 32px 24px;
-  background: #f5f2ef;
-  border-block: 1px solid var(--line);
-}
-.m-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px; /* full-size tap target */
-  padding: 0 16px;
-  border-radius: 100px;
-  background: var(--espresso);
-  color: #fbf6f0;
-  font-family: var(--font-ui);
-  font-weight: 900;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.m-story {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  padding: 80px 32px;
-  text-align: center;
-}
-.m-story h2 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 24px;
-  color: var(--ink-strong);
-}
-.m-story p {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--grey-cool);
-}
-.m-story__cta {
-  width: 160px;
-  padding: 2px 0;
-  border: 1px solid var(--orange);
-  color: var(--accent-text);
-  font-weight: 700;
-  font-size: 14px;
-  text-transform: none;
-}
-
-.m-lifestyle {
-  height: 450px;
+/* Very narrow phones: stack the two hero buttons so neither label is cut off */
+@media (max-width: 359px) {
+  .hero__actions {
+    flex-wrap: wrap;
+  }
+  .hero__actions .pill {
+    flex-basis: 100%;
+  }
 }

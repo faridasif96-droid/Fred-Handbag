@@ -1021,12 +1021,6 @@
   pointer-events: none;
   transition: transform 0.3s var(--ease-out), opacity 0.2s ease;
 }
-/* Phone: room under the footer so the add bar never covers its last line */
-@media (max-width: 768px) {
-  body:has(.add-bar) {
-    padding-bottom: calc(var(--bottom-nav-h) + 72px + env(safe-area-inset-bottom, 0px));
-  }
-}
 .add-bar.is-shown {
   transform: none;
   opacity: 1;

@@ -71,6 +71,74 @@ function Appearance() {
 
 const DRAFT_KEY = 'fred-profile-draft'; // sessionStorage: unsaved profile edits
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const THIS_YEAR = new Date().getFullYear();
+const daysIn = (m, y) => new Date(y || 2000, m + 1, 0).getDate(); // leap years allowed when no year yet
+
+/** Reads the stored date of birth ("May 14, 1992", or "partial:m-d-y" while unfinished) into parts. */
+function splitDob(value) {
+  if (!value) return { m: '', d: '', y: '', partial: false };
+  if (value.startsWith('partial:')) {
+    const [m, d, y] = value.slice(8).split('-');
+    return { m, d, y, partial: true };
+  }
+  const when = new Date(value);
+  if (Number.isNaN(when.getTime())) return { m: '', d: '', y: '', partial: false };
+  return { m: String(when.getMonth()), d: String(when.getDate()), y: String(when.getFullYear()), partial: false };
+}
+
+/** Month / Day / Year dropdowns, so only a real past date can be picked. */
+function DobField({ value, error, onChange }) {
+  const { m, d, y } = splitDob(value);
+  const set = (part, v) => {
+    const next = { m, d, y, [part]: v };
+    // Keep the day valid for the month (e.g. no February 30)
+    if (next.m !== '' && next.d !== '' && Number(next.d) > daysIn(Number(next.m), Number(next.y))) next.d = '';
+    const filled = [next.m, next.d, next.y].filter((x) => x !== '').length;
+    if (filled === 0) onChange('');
+    else if (filled === 3) onChange(`${MONTHS[next.m]} ${next.d}, ${next.y}`);
+    else onChange(`partial:${next.m}-${next.d}-${next.y}`);
+  };
+  const days = daysIn(m === '' ? 0 : Number(m), Number(y));
+  const invalid = error ? { 'aria-invalid': true, 'aria-describedby': 'dob-error' } : {};
+  return (
+    <fieldset className="pfield pfield--dob">
+      <legend>Date of birth (optional)</legend>
+      <div className="dob-row">
+        <select id="dob" aria-label="Month" autoComplete="bday-month" value={m} onChange={(e) => set('m', e.target.value)} {...invalid}>
+          <option value="">Month</option>
+          {MONTHS.map((name, i) => (
+            <option key={name} value={String(i)}>
+              {name}
+            </option>
+          ))}
+        </select>
+        <select aria-label="Day" autoComplete="bday-day" value={d} onChange={(e) => set('d', e.target.value)} {...invalid}>
+          <option value="">Day</option>
+          {Array.from({ length: days }, (_, i) => (
+            <option key={i + 1} value={String(i + 1)}>
+              {i + 1}
+            </option>
+          ))}
+        </select>
+        <select aria-label="Year" autoComplete="bday-year" value={y} onChange={(e) => set('y', e.target.value)} {...invalid}>
+          <option value="">Year</option>
+          {Array.from({ length: THIS_YEAR - 1900 + 1 }, (_, i) => THIS_YEAR - i).map((yr) => (
+            <option key={yr} value={String(yr)}>
+              {yr}
+            </option>
+          ))}
+        </select>
+      </div>
+      {error && (
+        <p className="pfield__error" id="dob-error">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
 function ProfileCard({ profile, setProfile }) {
   // Edits go into a draft; the sidebar name and checkout only change once Save succeeds.
   // The draft is kept for this tab session, so switching tabs or pages doesn't lose it.
@@ -124,13 +192,8 @@ function ProfileCard({ profile, setProfile }) {
     if (!draft.firstName?.trim()) next.firstName = 'Enter your first name.';
     if (!draft.email?.trim()) next.email = 'Enter your email address. Receipts are sent here.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) next.email = 'Enter an email like name@example.com.';
-    // Date of birth is optional, but if given it has to be a real past date
-    const dob = draft.dob?.trim();
-    if (dob) {
-      const when = new Date(dob);
-      const year = when.getFullYear();
-      if (Number.isNaN(when.getTime()) || year < 1900 || when > new Date()) next.dob = 'Enter a date like May 14, 1992.';
-    }
+    // Date of birth is optional; the dropdowns only allow real dates, so just check all three were chosen
+    if (splitDob(draft.dob).partial) next.dob = 'Choose the month, day and year, or leave all three empty.';
     setErrors(next);
     if (Object.keys(next).length) {
       setMsg(null);
@@ -149,7 +212,7 @@ function ProfileCard({ profile, setProfile }) {
         <Field label="Last name" id="lastName" autoComplete="family-name" {...field('lastName')} />
         <Field label="Email address" id="email" type="email" wide autoComplete="email" {...field('email')} />
         <Field label="Phone number" id="phone" type="tel" autoComplete="tel" {...field('phone')} />
-        <Field label="Date of birth" id="dob" placeholder="For example, May 14, 1992" autoComplete="bday" {...field('dob')} />
+        <DobField value={draft.dob} error={errors.dob} onChange={(v) => field('dob').onChange({ target: { value: v } })} />
       </div>
       {msg && (
         <p className={`profile-msg profile-msg--${msg.type}`} role="status">
@@ -382,18 +445,22 @@ const REQUIRED = { name: 'recipient name', address: 'street address', city: 'cit
 /** Countries whose addresses need a state or province */
 const NEEDS_REGION = { 'United States': 'state', Canada: 'province', Australia: 'state or territory' };
 
-// sessionStorage: the address being edited ({ id, isNew, draft }), so switching tabs or pages keeps it
-const ADDR_DRAFT_KEY = 'fred-address-draft';
-const readAddrDraft = () => {
+// sessionStorage: unsaved address edits, one per address ({ [id]: { isNew, draft } }),
+// so switching tabs, pages or to another address never overwrites them
+const ADDR_DRAFT_KEY = 'fred-address-drafts';
+const readAddrDrafts = () => {
   try {
-    return JSON.parse(sessionStorage.getItem(ADDR_DRAFT_KEY));
+    return JSON.parse(sessionStorage.getItem(ADDR_DRAFT_KEY)) || {};
   } catch {
-    return null;
+    return {};
   }
 };
-const writeAddrDraft = (value) => {
+const writeAddrDraft = (id, value) => {
   try {
-    if (value) sessionStorage.setItem(ADDR_DRAFT_KEY, JSON.stringify(value));
+    const all = readAddrDrafts();
+    if (value) all[id] = value;
+    else delete all[id];
+    if (Object.keys(all).length) sessionStorage.setItem(ADDR_DRAFT_KEY, JSON.stringify(all));
     else sessionStorage.removeItem(ADDR_DRAFT_KEY);
   } catch {}
 };
@@ -402,14 +469,14 @@ function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
   // Recipient defaults to the member; change it to send to someone else
   const [original] = useState(() => ({ ...address, name: address.name || defaultName }));
   const [draft, setDraftState] = useState(() => {
-    const kept = readAddrDraft();
-    return kept?.id === address.id ? { ...original, ...kept.draft } : original;
+    const kept = readAddrDrafts()[address.id];
+    return kept ? { ...original, ...kept.draft } : original;
   });
   const setDraft = (fn) =>
     setDraftState((d) => {
       const next = fn(d);
       const changed = Object.keys(next).some((k) => (next[k] ?? '') !== (original[k] ?? ''));
-      writeAddrDraft(changed ? { id: address.id, isNew: !!isNew, draft: next } : null);
+      writeAddrDraft(address.id, changed ? { isNew: !!isNew, draft: next } : null);
       return next;
     });
   const dirty = Object.keys(draft).some((k) => (draft[k] ?? '') !== (original[k] ?? ''));
@@ -422,7 +489,7 @@ function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
       document.getElementById(`${address.id}-${missing[0]}`)?.focus();
       return;
     }
-    writeAddrDraft(null);
+    writeAddrDraft(address.id, null);
     onSave(draft);
   };
   const named = missing.map((k) => (k === 'region' ? NEEDS_REGION[draft.country] : REQUIRED[k]));
@@ -508,8 +575,8 @@ function AddressEditor({ address, onSave, onCancel, isNew, defaultName = '' }) {
           type="button"
           className="list-card__link"
           onClick={() => {
-            writeAddrDraft(null);
-            onCancel();
+            writeAddrDraft(address.id, null);
+            onCancel(dirty);
           }}
         >
           {dirty ? 'Discard changes' : 'Cancel'}
@@ -562,13 +629,18 @@ function UndoToast({ removed, onUndo, onDone }) {
 function Addresses({ profile }) {
   const [wallet, act] = useWallet();
   // Reopen an edit that was left unsaved (kept in sessionStorage)
-  const [kept] = useState(readAddrDraft);
-  const [editing, setEditing] = useState(kept && !kept.isNew && wallet.addresses.some((a) => a.id === kept.id) ? kept.id : null);
+  const [kept] = useState(() => {
+    const all = readAddrDrafts();
+    const edit = Object.keys(all).find((id) => !all[id].isNew && wallet.addresses.some((a) => a.id === id));
+    const added = Object.keys(all).find((id) => all[id].isNew);
+    return { edit, added: added ? all[added].draft : null };
+  });
+  const [editing, setEditing] = useState(kept.edit || null);
   const [note, showNote, clearNote] = useSavedNote();
   const [removed, setRemoved] = useState(null); // { item, index, label } for Undo
-  const [adding, setAdding] = useState(!!kept?.isNew);
+  const [adding, setAdding] = useState(!!kept.added);
   const fresh = () => ({ id: `addr-${Date.now().toString(36)}`, label: '', address: '', address2: '', city: '', region: '', postcode: '', country: 'United States' });
-  const [blank, setBlank] = useState(() => (kept?.isNew ? { ...kept.draft } : fresh()));
+  const [blank, setBlank] = useState(() => (kept.added ? { ...kept.added } : fresh()));
   return (
     <>
     <ul className="list-cards" data-reveal style={delay(100)}>
@@ -581,7 +653,11 @@ function Addresses({ profile }) {
             <AddressEditor
               defaultName={`${profile.firstName} ${profile.lastName}`.trim()}
               address={a}
-              onCancel={() => setEditing(null)}
+              onCancel={(discarded) => {
+                setEditing(null);
+                // Say what happened and put focus back on this address (the form is gone)
+                showNote(a.id, discarded ? 'Changes discarded.' : 'No changes made.');
+              }}
               onSave={(fields) => {
                 act.updateAddress(a.id, fields);
                 setEditing(null);
@@ -626,6 +702,15 @@ function Addresses({ profile }) {
                   {note.text}
                 </p>
               )}
+              {/* Edits left unsaved on this address (kept while editing another one) */}
+              {readAddrDrafts()[a.id] && (
+                <p className="list-card__pending">
+                  Unsaved changes kept.{' '}
+                  <button type="button" className="list-card__link" onClick={() => setEditing(a.id)}>
+                    Continue editing
+                  </button>
+                </p>
+              )}
             </>
           )}
         </li>
@@ -641,6 +726,7 @@ function Addresses({ profile }) {
               onCancel={() => {
                 setAdding(false);
                 setBlank(fresh());
+                setTimeout(() => document.querySelector('.list-card__add')?.focus(), 60);
               }}
               onSave={(fields) => {
                 const added = { ...fields, label: fields.label.trim() || 'Other' };

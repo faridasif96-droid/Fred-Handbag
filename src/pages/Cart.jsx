@@ -55,7 +55,8 @@ function CartRec({ p, onAdded }) {
           onAdded?.(p, color);
         }}
       >
-        <span className="cart-rec__add-text" aria-live="polite">
+        {/* No live region here: the cart's status bar announces the add */}
+        <span className="cart-rec__add-text">
           {label}
           <span className="visually-hidden">: {fullName(p)}</span>
         </span>
@@ -171,7 +172,7 @@ export default function Cart() {
             onAdded={(p, color) => {
               // The empty view (and this button) goes away: say what was added, and put focus on the new bag
               setNotice(`Added ${fullName(p)} in ${color} to your cart.`);
-              setTimeout(() => document.querySelector(`[data-line="${p.slug}__${color}"] a`)?.focus(), 80);
+              setTimeout(() => document.querySelector(`[data-line="${p.slug}__${color}"] h2 a`)?.focus(), 80);
             }}
           />
         </div>

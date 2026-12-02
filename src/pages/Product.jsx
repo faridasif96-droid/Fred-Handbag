@@ -64,7 +64,10 @@ export default function Product() {
   useEffect(() => {
     const check = () => {
       const r = addRef.current?.getBoundingClientRect();
-      setShowBar(window.innerWidth <= 768 && !!r && r.bottom < 0);
+      // Hide it again once the footer comes up, so it never covers the footer and leaves no gap below it
+      const footer = document.querySelector('footer.copyright-footer, footer.brand-footer')?.getBoundingClientRect();
+      const footerInView = !!footer && footer.top < window.innerHeight - 140;
+      setShowBar(window.innerWidth <= 768 && !!r && r.bottom < 0 && !footerInView);
     };
     check();
     window.addEventListener('scroll', check, { passive: true });
@@ -226,8 +229,8 @@ export default function Product() {
                 )}
                 <span>{capped
                     ? cappedAdded > 0
-                      ? `Added ${cappedAdded}. You now have the maximum of 10 of this bag in your cart.`
-                      : 'You already have the maximum of 10 of this bag in your cart.'
+                      ? `Added ${cappedAdded} ${fullName(product)} in ${color}. You now have the maximum of 10 in your cart.`
+                      : `You already have the maximum of 10 ${fullName(product)} in ${color} in your cart.`
                     : `${fullName(product)} in ${added} is in your cart.`}</span>
                 <Link to={capped ? '/checkout' : '/cart'}>{capped ? 'Check out' : 'View cart'}</Link>
               </p>

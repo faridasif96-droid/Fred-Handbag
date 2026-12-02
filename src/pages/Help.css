@@ -134,6 +134,9 @@
   white-space: nowrap;
 }
 .help__sizes tbody th a {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* one tidy tap area even when the name wraps */
   font-weight: 600;
 }
 
