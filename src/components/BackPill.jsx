@@ -10,14 +10,16 @@ const Arrow = () => (
 
 /**
  * "← Back" (arrow + word). Desktop only by default; with `phone` it also shows on phones, at a smaller size
- * (order, cart and checkout pages). The product page keeps its round arrow over the photo instead.
+ * (order and cart pages). `compact` is one small size at every width, sitting right above a page heading
+ * (checkout: "← Back to cart"). The product page keeps its round arrow over the photo instead.
  */
-export default function BackPill({ fallback = '/', phone = false }) {
+export default function BackPill({ fallback = '/', phone = false, compact = false, label = 'Back' }) {
   const navigate = useNavigate();
+  const kind = compact ? ' back-pill--compact' : phone ? ' back-pill--phone' : ' desktop-only';
   return (
-    <button type="button" className={`back-pill${phone ? ' back-pill--phone' : ' desktop-only'}`} onClick={() => goBack(navigate, fallback)}>
+    <button type="button" className={`back-pill${kind}`} onClick={() => goBack(navigate, fallback)}>
       <Arrow />
-      Back
+      {label}
     </button>
   );
 }

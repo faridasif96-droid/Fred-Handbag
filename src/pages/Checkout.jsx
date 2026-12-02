@@ -172,11 +172,10 @@ export default function Checkout() {
 
   return (
     <div className="checkout">
-      {/* Phone "← Back": the same component and size as on the order page */}
-      <div className="phone-backrow mobile-only">
-        <BackPill fallback="/cart" phone />
+      {/* "← Back to cart" right above the heading, where the eye lands first (desktop and phone) */}
+      <div className="checkout__back">
+        <BackPill fallback="/cart" compact label="Back to cart" />
       </div>
-      {/* Desktop: the header's "Back to cart" is the one way back */}
       <header className="checkout__head" data-reveal>
         <h1>Checkout</h1>
         <p className="checkout__sub">Review your order. We’ll use the details saved on your account.</p>

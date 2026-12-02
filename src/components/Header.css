@@ -70,6 +70,23 @@
 .site-nav__cart:hover {
   transform: translateY(-2px);
 }
+/* The page you're on: the same underline the text links use, under the cart or heart icon */
+.site-nav__cart::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: -7px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #fbf6f0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-nav__cart.active::after {
+  transform: scaleX(1);
+}
 
 .site-nav__badge {
   position: absolute;

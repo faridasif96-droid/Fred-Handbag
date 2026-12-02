@@ -498,6 +498,20 @@ input {
   }
 }
 
+/* Compact "← Back to cart": one small size at every width, grouped tight above a page heading */
+.back-pill--compact {
+  height: 44px;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  color: var(--ink-strong);
+}
+.back-pill--compact svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* Keeps a short phrase on one line when its sentence wraps */
 .nowrap {
   white-space: nowrap;
@@ -520,26 +534,32 @@ input {
     --cursor-link: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0.85' y2='1'><stop offset='0' stop-color='%23c98a4f'/><stop offset='0.5' stop-color='%239a541f'/><stop offset='1' stop-color='%235e2b0c'/></linearGradient><filter id='s' x='-40%25' y='-40%25' width='180%25' height='180%25'><feDropShadow dx='0.5' dy='1.2' stdDeviation='0.9' flood-color='%231a0a03' flood-opacity='0.38'/></filter></defs><g><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='%23fff' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' filter='url(%23s)'/><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='url(%23g)' stroke='%232d1409' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.9 4.9 L22.5 12.1' stroke='%23fff' stroke-opacity='0.6' stroke-width='0.9' stroke-linecap='round'/><path d='M7 7 L21.6 13 M7 7 L13 21.6' stroke='%23fff6ea' stroke-opacity='0.9' stroke-width='0.8' stroke-dasharray='1.5 1.2' stroke-linecap='round'/></g></svg>") 3 3, pointer;
     --cursor-press: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0.85' y2='1'><stop offset='0' stop-color='%23a8652f'/><stop offset='0.5' stop-color='%2374380f'/><stop offset='1' stop-color='%23431d06'/></linearGradient><filter id='s' x='-40%25' y='-40%25' width='180%25' height='180%25'><feDropShadow dx='0.5' dy='1.2' stdDeviation='0.9' flood-color='%231a0a03' flood-opacity='0.22'/></filter></defs><g transform='translate(0.7 0.7)'><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='%23fff' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' filter='url(%23s)'/><path d='M3 3 L27.5 13 Q17 15 13 27.5 Z' fill='url(%23g)' stroke='%232d1409' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.9 4.9 L22.5 12.1' stroke='%23fff' stroke-opacity='0.6' stroke-width='0.9' stroke-linecap='round'/><path d='M7 7 L21.6 13 M7 7 L13 21.6' stroke='%23fff6ea' stroke-opacity='0.9' stroke-width='0.8' stroke-dasharray='1.5 1.2' stroke-linecap='round'/></g></svg>") 4 4, pointer;
   }
-  html {
+  html,
+  label {
+    /* Browsers give labels their own default arrow; a field's label shows the brand arrow like the rest of the page */
     cursor: var(--cursor);
   }
   a[href],
   button:not(:disabled),
   summary,
   select,
-  label[for],
   [role='button'],
   [role='tab'],
   input[type='checkbox']:not(:disabled),
-  input[type='radio']:not(:disabled) {
+  input[type='radio']:not(:disabled),
+  /* A label is only clickable when it wraps a choice; a text field's label just names the field */
+  label:has(input[type='checkbox']:not(:disabled), input[type='radio']:not(:disabled)) {
     cursor: var(--cursor-link);
   }
   a[href]:active,
   button:not(:disabled):active,
   summary:active,
-  label[for]:active,
+  select:active,
   [role='button']:active,
-  [role='tab']:active {
+  [role='tab']:active,
+  input[type='checkbox']:not(:disabled):active,
+  input[type='radio']:not(:disabled):active,
+  label:has(input[type='checkbox']:not(:disabled), input[type='radio']:not(:disabled)):active {
     cursor: var(--cursor-press);
   }
   input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']):not([type='range']),

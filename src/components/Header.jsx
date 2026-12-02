@@ -21,7 +21,11 @@ export default function Header() {
   const [saved] = useSaved();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false); // phones: tucked away while scrolling down to read
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  // The heart links to Account › Saved bags, so it's "current" only on that tab
+  const onSaved = pathname === '/account' && new URLSearchParams(search).get('tab') === 'saved';
+  // Same cap as the phone tab bar, so a big number never stretches the badge
+  const cap = (n) => (n > 99 ? '99+' : n);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -46,7 +50,7 @@ export default function Header() {
   // Re-keying the badge restarts its "pop" animation whenever the count changes.
   const badge = count > 0 && (
     <span key={count} className="site-nav__badge">
-      {count}
+      {cap(count)}
     </span>
   );
 
@@ -57,14 +61,11 @@ export default function Header() {
         <Logo size="sm" className="mobile-only" />
       </Link>
 
-      {/* Checkout keeps the page focused: just help and the way back */}
+      {/* Checkout keeps the page focused: just help (the way back sits above the page heading) */}
       {pathname === '/checkout' ? (
         <nav className="site-nav desktop-only" aria-label="Checkout">
           <NavLink to="/help" className="site-nav__link">
             Help
-          </NavLink>
-          <NavLink to="/cart" className="site-nav__link">
-            Back to cart
           </NavLink>
         </nav>
       ) : (
@@ -74,11 +75,17 @@ export default function Header() {
             {l.label}
           </NavLink>
         ))}
-        <Link to="/account?tab=saved" className="site-nav__cart site-nav__saved" aria-label={`Saved bags, ${saved.length}`} title="Saved bags">
+        <Link
+          to="/account?tab=saved"
+          className={`site-nav__cart site-nav__saved${onSaved ? ' active' : ''}`}
+          aria-current={onSaved ? 'page' : undefined}
+          aria-label={`Saved bags, ${saved.length}`}
+          title="Saved bags"
+        >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" />
           </svg>
-          {saved.length > 0 && <span className="site-nav__badge">{saved.length}</span>}
+          {saved.length > 0 && <span className="site-nav__badge">{cap(saved.length)}</span>}
         </Link>
         <NavLink to="/cart" className="site-nav__cart" aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}>
           <CartIcon />

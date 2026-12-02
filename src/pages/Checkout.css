@@ -307,10 +307,19 @@
     padding-inline: 24px; /* same 24px phone gutter as the other pages */
   }
 }
-/* Desktop back pill above the heading */
+/* "← Back to cart" above the heading: a short step down from the header, then tight to the title it belongs to */
+.checkout__back {
+  align-self: flex-start;
+  margin: 0 0 -12px -2px; /* the page's 20px gap less 12px: 8px between the link and the heading */
+}
 @media (min-width: 769px) {
   .checkout {
-    padding-top: 41px;
+    padding-top: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .checkout {
+    padding-top: 8px;
   }
 }
 
