@@ -3,8 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import { BackArrow, BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
-import { useCart } from '../context/CartContext.jsx';
-import { colorImage, formatPrice, fullName, POLICY, products, shippingLabel } from '../data/products.js';
+import { LAST_REMOVED_KEY, useCart } from '../context/CartContext.jsx';
+import { colorImage, formatPrice, fullName, getProduct, POLICY, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
 import { goBack } from '../utils/navigation.js';
@@ -29,8 +29,6 @@ const PERKS = [
 ];
 
 // Shown when the cart is empty: the bestsellers
-const LAST_REMOVED_KEY = 'fred-cart-removed'; // sessionStorage: the bag whose removal emptied the cart
-
 const EMPTY_RECS = ['artisan-carryall', 'soho-tote', 'riviera-clutch'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
 const BagIcon = () => (
@@ -98,7 +96,11 @@ export default function Cart() {
   const [removed, setRemoved] = useState(() => {
     try {
       // Only meaningful while the cart is still empty; otherwise it's stale
-      return lines.length === 0 ? JSON.parse(sessionStorage.getItem(LAST_REMOVED_KEY)) : null;
+      if (lines.length) return null;
+      const saved = JSON.parse(sessionStorage.getItem(LAST_REMOVED_KEY));
+      // Don't offer to bring back a colour that's no longer sold
+      const stillSold = saved && getProduct(saved.item.slug)?.colors.some((c) => c.name === saved.item.color);
+      return stillSold ? saved : null;
     } catch {
       return null;
     }
@@ -154,8 +156,10 @@ export default function Cart() {
 
   return (
     <div className={`cart${lines.length === 0 ? ' cart--empty' : ''}`}>
-      <button className="cart__back mobile-only" onClick={() => goBack(navigate, '/collection')} aria-label="Go back">
-        <BackArrow />
+      {/* Arrow plus the word, like the "← Back" on the order page */}
+      <button className="cart__back phone-back mobile-only" onClick={() => goBack(navigate, '/collection')}>
+        <BackArrow aria-hidden="true" />
+        Back
       </button>
       <div className="cart__backrow desktop-only">
         <BackPill fallback="/collection" />
@@ -184,7 +188,7 @@ export default function Cart() {
               {removed ? (
                 <>
                   {/* Non-breaking spaces keep "Tote (Black). Undo" together when it wraps */}
-                  You’ve removed {removed.name}{' '}({removed.color}).{' '}
+                  You’ve removed <span className="nowrap">{removed.name} ({removed.color}).</span>{' '}
                   <button type="button" className="cart-empty__undo" onClick={undoRemove} aria-label={`Undo: put ${removed.name} in ${removed.color} back in your cart`}>
                     Undo
                   </button>

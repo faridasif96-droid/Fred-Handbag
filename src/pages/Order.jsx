@@ -72,7 +72,7 @@ export default function Order() {
             : returnStarted
             ? `Return started ${shortDate(new Date(returnStarted.at))}. What happens next is in Returns, below.`
             : delivered
-            ? 'Delivered. If anything ever needs attention, our studio repairs stitching free for as long as you own the bag.'
+            ? 'If anything ever needs attention, our studio repairs stitching free for as long as you own the bag.'
             : order.status === 'Shipped'
               ? 'On its way with our express courier. Tracking details are in your order email.'
               : 'Being prepared in our Florence studio. We’ll email you as soon as it ships.'}

@@ -173,8 +173,9 @@ export default function Checkout() {
 
   return (
     <div className="checkout">
-      <button className="checkout__back mobile-only" onClick={() => goBack(navigate, '/cart')} aria-label="Go back">
-        <BackArrow />
+      <button className="checkout__back phone-back mobile-only" onClick={() => goBack(navigate, '/cart')}>
+        <BackArrow aria-hidden="true" />
+        Back
       </button>
       {/* Desktop: the header's "Back to cart" is the one way back */}
       <header className="checkout__head" data-reveal>

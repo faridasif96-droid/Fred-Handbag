@@ -6,6 +6,15 @@ const STORAGE_KEY = 'fred-cart';
 const CartContext = createContext(null);
 
 export const MAX_QTY = 10;
+
+// sessionStorage: the bag whose removal emptied the cart (the cart page's Undo).
+// Any add or clear makes it stale, wherever it happens (Buy now, Buy again, checkout), so the store forgets it here.
+export const LAST_REMOVED_KEY = 'fred-cart-removed';
+const forgetRemoval = () => {
+  try {
+    sessionStorage.removeItem(LAST_REMOVED_KEY);
+  } catch {}
+};
 const lineId = (slug, color) => `${slug}__${color}`;
 
 function reducer(items, action) {
@@ -92,6 +101,7 @@ export function CartProvider({ children }) {
       /** Adds bags; returns { capped: true } when the line was already at, or now hits, the per-bag limit. */
       add: (slug, color, qty = 1) => {
         const current = items.find((i) => i.id === lineId(slug, color))?.qty ?? 0;
+        forgetRemoval();
         dispatch({ type: 'add', slug, color, qty });
         return { capped: current + qty > MAX_QTY, qty: Math.min(current + qty, MAX_QTY) };
       },
@@ -99,7 +109,10 @@ export function CartProvider({ children }) {
       remove: (id) => dispatch({ type: 'remove', id }),
       /** Puts a removed line back at its old position (cart Undo). */
       restore: (item, index) => dispatch({ type: 'restore', item, index }),
-      clear: () => dispatch({ type: 'clear' }),
+      clear: () => {
+        forgetRemoval();
+        dispatch({ type: 'clear' });
+      },
     };
   }, [items]);
 
