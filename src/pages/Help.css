@@ -211,6 +211,9 @@
   font-size: 16px;
   color: var(--ink);
 }
+.help__search input::placeholder {
+  color: var(--placeholder);
+}
 .help__search input:focus {
   outline: none;
   border-color: var(--orange);

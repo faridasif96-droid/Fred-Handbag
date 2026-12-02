@@ -359,7 +359,7 @@ function Care({ orders, email }) {
 function SavedCard({ p, remove }) {
   const { color, label, quickAdd } = useQuickAdd(p);
   return (
-    <li className="saved-card">
+    <li className="saved-card" data-item={p.slug}>
       <Link to={`/product/${p.slug}`} className="saved-card__img">
         <img src={colorThumb(p, color).src} alt="" />
       </Link>
@@ -387,16 +387,37 @@ function SavedCard({ p, remove }) {
 }
 
 function Saved() {
-  const [saved, toggle] = useSaved();
+  const [saved, toggle, restore] = useSaved();
   const { add, lines } = useCart();
   const bags = saved.map(getProduct).filter(Boolean);
+  // Same "Removed X. Undo" bar as addresses, cards and the cart
+  const [removed, setRemoved] = useState(null); // { slug, index, label }
+  const removeBag = (p) => {
+    setRemoved({ slug: p.slug, index: saved.indexOf(p.slug), label: fullName(p) });
+    toggle(p.slug);
+    setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
+  };
+  const undo = (
+    <UndoToast
+      removed={removed}
+      onDone={() => setRemoved(null)}
+      onUndo={() => {
+        restore(removed.slug, removed.index);
+        setRemoved(null);
+        setTimeout(() => document.querySelector(`[data-item="${removed.slug}"] .saved-card__name`)?.focus(), 60);
+      }}
+    />
+  );
   if (!bags.length) {
     return (
-      <div className="profile-card profile-card--empty" data-reveal>
-        <p>
-          Tap the heart on any bag to keep it here. <Link to="/collection">Browse the collection</Link>
-        </p>
-      </div>
+      <>
+        <div className="profile-card profile-card--empty" data-reveal>
+          <p>
+            Tap the heart on any bag to keep it here. <Link to="/collection">Browse the collection</Link>
+          </p>
+        </div>
+        {undo}
+      </>
     );
   }
   // Read from the cart itself, so this stays right after bags are removed from the cart
@@ -410,7 +431,15 @@ function Saved() {
           {bags.length} saved bags · {formatPrice(bags.reduce((n, p) => n + p.price, 0))}
         </p>
         {missing.length ? (
-          <button type="button" className="saved-card__add" onClick={() => missing.forEach((p) => add(p.slug, p.colors[0].name))}>
+          <button
+            type="button"
+            className="saved-card__add"
+            onClick={() => {
+              missing.forEach((p) => add(p.slug, p.colors[0].name));
+              // The button is replaced by "View cart", so focus moves there instead of being lost
+              setTimeout(() => document.querySelector('.saved-all__cart')?.focus(), 60);
+            }}
+          >
             {missing.length === bags.length ? 'Add all to cart' : missing.length === 1 ? 'Add the other bag to cart' : `Add the other ${missing.length} to cart`}
           </button>
         ) : (
@@ -421,13 +450,17 @@ function Saved() {
             </Link>
           </>
         )}
+        <span className="visually-hidden" role="status">
+          {missing.length ? '' : 'All your saved bags are in your cart.'}
+        </span>
       </div>
     )}
     <ul className="saved-grid" data-reveal style={delay(100)}>
       {bags.map((p) => (
-        <SavedCard key={p.slug} p={p} remove={() => toggle(p.slug)} />
+        <SavedCard key={p.slug} p={p} remove={() => removeBag(p)} />
       ))}
     </ul>
+    {undo}
     </>
   );
 }

@@ -20,7 +20,7 @@
   --surface: #ffffff; /* cards, panels, inputs */
   --surface-2: #f5f2ef;
   --border: #eae3da;
-  --field-border: #d4c8bb;
+  --field-border: #958676; /* 3:1 or more on white, cream and the light panels: fields need a visible edge */
   --placeholder: #786b62; /* 5:1 on white */
   --danger: #b42318;
   --ok: #2e6b46; /* in stock, all good: calm green, 6.4:1 on white */

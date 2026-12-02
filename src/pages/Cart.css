@@ -269,59 +269,6 @@
   line-height: 30px;
   color: var(--ink);
 }
-.summary__promo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.summary__promo-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 6px 6px 16px;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 1px var(--field-border);
-  transition: box-shadow 0.2s ease;
-}
-.summary__promo-field:focus-within {
-  box-shadow: inset 0 0 0 1px var(--orange), 0 0 0 3px #b3470026;
-}
-.summary__promo input {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  border: 0;
-  background: none;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  color: var(--ink);
-}
-.summary__promo input:focus-visible {
-  outline: none; /* the field box draws the focus ring (:focus-within) */
-}
-.summary__promo input::placeholder {
-  color: var(--placeholder);
-}
-.summary__promo button {
-  flex-shrink: 0;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: 8px;
-  background: var(--cocoa);
-  color: var(--white);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: filter 0.15s ease;
-}
-.summary__promo button:hover {
-  filter: brightness(1.2);
-}
-.summary__promo-msg {
-  font-size: 13px;
-  color: #b42318;
-}
 .summary__cta {
   height: 54px;
   border-radius: 12px;
@@ -830,19 +777,6 @@
   .summary__total dd {
     font-size: 20px;
     line-height: 24px;
-  }
-  .summary__promo-field {
-    padding: 4px 4px 4px 12px;
-  }
-  .summary__promo input {
-    height: 34px;
-    font-size: 14px;
-  }
-  .summary__promo button {
-    height: 34px;
-    padding: 0 14px;
-    border-radius: 7px;
-    font-size: 12px;
   }
   .summary__cta {
     height: 50px;

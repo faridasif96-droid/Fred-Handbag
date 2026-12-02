@@ -142,11 +142,17 @@ function makeStore(key, fallback = []) {
 }
 
 const savedStore = makeStore(SAVED_KEY);
-/** Bags the member has saved (by slug), plus a toggle. */
+/** Bags the member has saved (by slug), plus a toggle, and a restore that puts an undone removal back in its place. */
 export function useSaved() {
   const saved = useSyncExternalStore(savedStore.subscribe, savedStore.get);
   const toggle = (slug) => savedStore.set(saved.includes(slug) ? saved.filter((s) => s !== slug) : [slug, ...saved]);
-  return [saved, toggle];
+  const restore = (slug, index) => {
+    if (saved.includes(slug)) return;
+    const next = [...saved];
+    next.splice(Math.min(index, next.length), 0, slug);
+    savedStore.set(next);
+  };
+  return [saved, toggle, restore];
 }
 
 const returnStore = makeStore(RETURNS_KEY);

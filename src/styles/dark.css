@@ -12,7 +12,7 @@ html[data-theme='dark'] {
   --surface-2: #2a221d;
   --border: #3a302a;
   --line: #3a302a;
-  --field-border: #6e6157;
+  --field-border: #7d6f64; /* 3:1 or more on the dark card and page */
   --placeholder: #a2978c;
   --danger: #f97066;
   --ok: #7fd4a0;
