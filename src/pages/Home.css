@@ -390,9 +390,7 @@
   object-fit: cover;
   transition: transform 0.9s var(--ease-out);
 }
-.studio__photo:hover img {
-  transform: scale(1.03);
-}
+/* Not a link, so no hover zoom: the zoom marks clickable cards */
 .studio__text {
   display: flex;
   flex-direction: column;
@@ -472,7 +470,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease-out);
 }
 /* Shade from the left so the cream type reads on any part of the grain */
 .material__frame::after {
@@ -481,11 +478,6 @@
   inset: 0;
   background: linear-gradient(90deg, #1a0f0ad9 0%, #1a0f0a99 38%, #1a0f0a00 72%);
   pointer-events: none;
-}
-@media (hover: hover) {
-  .material__frame:hover img {
-    transform: scale(1.03);
-  }
 }
 .material__text {
   position: absolute;
@@ -566,11 +558,6 @@
   .material__text p {
     font-size: 16px;
     line-height: 25px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .material__frame img {
-    transition: none;
   }
 }
 

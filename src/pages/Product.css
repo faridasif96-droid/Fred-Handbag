@@ -860,7 +860,8 @@
 }
 
 /* ---------- Up close: the bag's own detail and in-use photographs ----------
-   One wide frame, two side by side, or one tall beside two stacked. No captions; the alt text describes. */
+   One wide frame, two side by side, or one tall beside two stacked. No captions; the alt text describes.
+   The photos aren't links, so they don't zoom on hover (the zoom marks clickable cards elsewhere). */
 .pclose {
   max-width: 1440px;
   margin: 0 auto;
@@ -882,7 +883,7 @@
   gap: 16px;
 }
 .pclose__grid--1 .pclose__photo {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 2 / 1; /* wide, but not so letterboxed that a whole bag gets cropped */
 }
 .pclose__grid--2 {
   grid-template-columns: 1fr 1fr;
@@ -912,12 +913,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease-out);
-}
-@media (hover: hover) {
-  .pclose__photo:hover img {
-    transform: scale(1.03);
-  }
 }
 @media (max-width: 1100px) {
   .pclose {
@@ -958,9 +953,19 @@
     aspect-ratio: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pclose__photo img {
-    transition: none;
+/* Small phones: one photo per row, full width, so grain and hardware stay readable */
+@media (max-width: 600px) {
+  .pclose__grid--2,
+  .pclose__grid--3 {
+    grid-template-columns: 1fr;
+  }
+  .pclose__grid--3 .pclose__photo:first-child {
+    grid-column: auto;
+  }
+  .pclose__grid .pclose__photo,
+  .pclose__grid--2 .pclose__photo,
+  .pclose__grid--3 .pclose__photo:not(:first-child) {
+    aspect-ratio: 4 / 3;
   }
 }
 

@@ -39,7 +39,6 @@ export const products = [
     // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
     gallery: [
       { src: img('feature-artisan-carryall-2.png'), alt: 'A tan Artisan Carryall held up by its top handle' },
-      { src: img('feature-artisan-carryall-3.png'), alt: 'The tan Artisan Carryall resting on a stone block in low light' },
     ],
     cutoutZoom: 1,
     size: { cm: [34, 26, 14], note: 'Handle drop 11 cm · fits a 13" laptop' },
@@ -132,7 +131,6 @@ export const products = [
     spin: spinFrames('riviera-clutch'),
     // Up close: this bag's own detail and in-use photos (checked: no other maker's marks)
     gallery: [
-      { src: img('feature-riviera-clutch-3.png'), alt: 'The polished gold clasp on a cream Riviera Clutch' },
       { src: img('feature-riviera-clutch-1.png'), alt: 'Folds of cream silk-satin' },
       { src: img('feature-riviera-clutch-2.png'), alt: 'Cream satin being stitched by hand at a lamp-lit bench' },
     ],

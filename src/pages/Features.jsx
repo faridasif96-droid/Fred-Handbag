@@ -88,7 +88,7 @@ export default function Features() {
       {/* ---------- What's covered ---------- */}
       <section className="promise-cover" aria-labelledby="cover-title">
         <div className="promise-cover__photo" data-reveal="left">
-          <img src={img('feature-soho-tote-3.png')} alt="Brushed brass turn-lock on a black Soho Tote" loading="lazy" />
+          <img src={img('feature-soho-tote-3.png')} alt="Brushed-gold hardware on a black Soho Tote" loading="lazy" />
         </div>
         <div className="promise-cover__text" data-reveal style={{ '--reveal-delay': '120ms' }}>
           <h2 id="cover-title">What’s covered, and what isn’t</h2>
