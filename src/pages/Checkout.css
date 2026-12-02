@@ -443,6 +443,7 @@
 }
 .saved__option input {
   margin-top: 3px;
+  cursor: pointer; /* the radio matches its row; the more specific .is-disabled rule above keeps not-allowed */
   accent-color: var(--orange);
 }
 .saved__option strong {

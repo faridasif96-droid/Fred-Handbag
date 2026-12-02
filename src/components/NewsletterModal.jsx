@@ -24,8 +24,8 @@ function markSeen() {
 }
 
 /**
- * Newsletter card. Slides in at the bottom corner once per visitor, after they have scrolled about halfway
- * down the homepage (or move to leave the page on desktop). It doesn't block the page or take keyboard focus.
+ * Newsletter card. Slides in at the bottom corner once per visitor, after they have scrolled
+ * near the end of the homepage (or move to leave the page on desktop). It doesn't block the page or take keyboard focus.
  */
 export default function NewsletterModal() {
   const { pathname } = useLocation();
