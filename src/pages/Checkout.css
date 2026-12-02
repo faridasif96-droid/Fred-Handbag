@@ -389,6 +389,7 @@
 }
 .saved__change {
   min-height: 44px;
+  min-width: 44px;
   padding: 0 4px;
   font-weight: 700;
   font-size: 14px;
@@ -428,6 +429,10 @@
 }
 .saved__option.is-disabled {
   cursor: not-allowed;
+}
+/* Only the card name and its radio fade; the expiry reason and "Update the date" stay at full contrast */
+.saved__option.is-disabled strong,
+.saved__option.is-disabled input {
   opacity: 0.6;
 }
 .saved__option input {
@@ -560,7 +565,10 @@
 }
 .saved__manage {
   align-self: flex-start;
-  margin-top: 2px;
+  /* A link on its own line, so it gets a full 44px tap height */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 600;
   font-size: 14px;
   color: var(--accent-text);

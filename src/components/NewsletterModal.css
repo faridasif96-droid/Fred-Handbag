@@ -46,7 +46,8 @@
   color: var(--ink-soft);
 }
 .nl-close:hover {
-  background: #0000000d;
+  /* Ink-based, so the hover shows on the light and the dark card */
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .nl-card h2 {
