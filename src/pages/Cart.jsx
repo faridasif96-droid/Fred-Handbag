@@ -29,6 +29,8 @@ const PERKS = [
 ];
 
 // Shown when the cart is empty: the bestsellers
+const LAST_REMOVED_KEY = 'fred-cart-removed'; // sessionStorage: the bag whose removal emptied the cart
+
 const EMPTY_RECS = ['artisan-carryall', 'soho-tote', 'riviera-clutch'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
 const BagIcon = () => (
@@ -91,7 +93,22 @@ function CartRecs({ recs, title, className = '', onAdded }) {
 export default function Cart() {
   const { lines, count, subtotal, shipping, total, setQty, remove, restore, add, unavailable } = useCart();
   const navigate = useNavigate();
-  const [removed, setRemoved] = useState(null); // last removed line, for Undo
+  // Last removed line, for Undo. If that emptied the cart, it's kept for this visit (sessionStorage),
+  // so the shopper can leave and come back to the empty cart and still undo it.
+  const [removed, setRemoved] = useState(() => {
+    try {
+      // Only meaningful while the cart is still empty; otherwise it's stale
+      return lines.length === 0 ? JSON.parse(sessionStorage.getItem(LAST_REMOVED_KEY)) : null;
+    } catch {
+      return null;
+    }
+  });
+  useEffect(() => {
+    try {
+      if (removed && lines.length === 0) sessionStorage.setItem(LAST_REMOVED_KEY, JSON.stringify(removed));
+      else sessionStorage.removeItem(LAST_REMOVED_KEY);
+    } catch {}
+  }, [removed, lines.length]);
   const { state } = useLocation();
   const [notice, setNotice] = useState(state?.notice || null); // e.g. "Added 2 bags from order …" after Buy again
   const [paused, setPaused] = useState(false); // the bar stays while the pointer or focus is on it
@@ -330,7 +347,7 @@ export default function Cart() {
         ) : removed ? (
           // Cart now empty: Undo is in the card, so the bar stays invisible but still tells screen readers
           <span className="visually-hidden">
-            Removed {removed.name} ({removed.color}). Your cart is empty.
+            Your cart is empty.
           </span>
         ) : (
           notice && <span>{notice}</span>

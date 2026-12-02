@@ -1100,4 +1100,6 @@
   padding: 0;
   background: none;
   box-shadow: none;
+  animation: none;
+  pointer-events: none;
 }

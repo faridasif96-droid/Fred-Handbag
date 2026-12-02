@@ -495,3 +495,8 @@ input {
     height: 22px;
   }
 }
+
+/* Keeps a short phrase on one line when its sentence wraps */
+.nowrap {
+  white-space: nowrap;
+}
