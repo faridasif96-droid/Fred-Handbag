@@ -23,7 +23,7 @@ export const products = [
     name: 'The Artisan Carryall',
     shortName: 'Artisan Carryall',
     price: 1250,
-    image: img('2H3HHMW19GYXS5KS6BYRPHHFVT.jpg'),
+    image: img('variant-artisan-carryall-tan-studio.png'),
     cardImage: img('variant-artisan-carryall-tan-studio.png'),
     description:
       'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Carryall is a compact top-handle bag: a structured flap, a reinforced base and brushed-silver hardware. It holds a phone, cards and keys. The leather ages into a rich, personal patina.',
@@ -117,7 +117,7 @@ export const products = [
     // Wider studio shot for the homepage's tall cards
     pickImage: img('riviera-clutch-wide-studio.png'),
     description:
-      'Silk-satin stretched over a leather frame by hand in our Florence studio, the Riviera Clutch catches evening light and closes with a polished clasp. Sized to carry in one hand, with room for a phone, cards and a lipstick.',
+      'Silk-satin stretched over a leather frame by hand in our Florence studio, the Riviera Clutch catches evening light and closes with a polished clasp. Small enough to hold, with a detachable chain for when you need your hands.',
     colors: [
       { name: 'Cream', hex: '#F5E6DA', image: img('variant-riviera-clutch-cream.png') },
       { name: 'Blush', hex: '#E9B7B7', image: img('variant-riviera-clutch-blush.png') },
@@ -132,11 +132,12 @@ export const products = [
       { src: img('feature-riviera-clutch-2.png'), alt: 'Cream satin being stitched by hand at a lamp-lit bench' },
     ],
     cutoutZoom: 1,
-    size: { cm: [26, 14, 5], note: 'Hand-held clutch · no strap' },
+    // The chain tucks away behind the clutch in the photos (its end shows at the lower left)
+    size: { cm: [26, 14, 5], note: 'Detachable 110 cm chain' },
     specs: [['Exterior', 'Silk-satin over a leather frame'], ['Clasp', 'Polished signature clasp'], ['Interior', 'Leather lining'], ['Made in', 'Florence, Italy']],
     details: {
       materials: 'Silk-satin over a structured leather frame, polished gold clasp, leather lining.',
-      dimensions: '26 × 14 × 5 cm. Hand-held clutch, no strap.',
+      dimensions: '26 × 14 × 5 cm. Detachable 110 cm chain.',
       care: 'Spot clean only. Keep away from perfume and moisture. Store flat in the dust bag.',
     },
   },

@@ -57,7 +57,7 @@ export default function Features() {
           </a>
         </div>
         <div className="promise-hero__photo" data-reveal="zoom">
-          <img src={images.homeLifestyleMobile} alt="A woman carrying the tan Artisan Carryall down a Florence street" />
+          <img src={images.homeLifestyleMobile} alt="A woman in a long cream coat carrying a cognac croc-embossed handbag down a cobbled city street" />
         </div>
       </section>
 

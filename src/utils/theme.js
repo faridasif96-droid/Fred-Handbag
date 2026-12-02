@@ -26,11 +26,16 @@ const BAR = { light: '#752F00', dark: '#2C1205' };
 export function applyTheme(choice, { fade = false } = {}) {
   const theme = resolve(choice);
   const root = document.documentElement;
-  if (root.dataset.theme === theme) return;
+  // The latest requested theme. Compared against (not data-theme, which may still be waiting for a
+  // cross-fade), and applied by every swap: an interrupted cross-fade can run its swap late, after a
+  // newer one, so each swap applies the newest choice rather than the one it was created with.
+  if ((applyTheme.target ?? root.dataset.theme) === theme) return;
+  applyTheme.target = theme;
   const swap = () => {
-    root.dataset.theme = theme;
-    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[theme]);
+    const t = applyTheme.target;
+    root.dataset.theme = t;
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', t);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[t]);
   };
   // Cross-fade between a snapshot of the old page and the new one (see dark.css): the browser fades two
   // flat images on the compositor instead of repainting every element's colours each frame.
@@ -39,6 +44,8 @@ export function applyTheme(choice, { fade = false } = {}) {
     // Elements' own colour transitions are switched off for the swap, so the new snapshot is final at once
     root.classList.add('theme-switching');
     const vt = document.startViewTransition(swap);
+    // An interrupted cross-fade (tab hidden, a second switch) rejects `ready`; the theme still applies
+    vt.ready.catch(() => {});
     vt.finished.finally(() => root.classList.remove('theme-switching'));
   } else {
     swap();

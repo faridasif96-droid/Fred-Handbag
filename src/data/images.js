@@ -21,8 +21,4 @@ export const images = {
   featureLeather: img('1ZXS6NS2SAD442EXJN8K9S5M9G.jpg'),
   featureQuality: img('098K9MCBCR0YN32B0V1RAG0VZJ.jpg'),
   featureWarranty: img('6CDNSEP2291VBG919ACFG03HHF.jpg'),
-  orderThumbs: {
-    carryall: img('05N31WX0EMSZ57T00V8VWWSHZ2.png'),
-    hobo: img('variant-monaco-hobo-tan.png'),
-  },
 };
