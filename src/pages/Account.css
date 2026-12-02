@@ -128,9 +128,9 @@
 .account__head h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 48px;
-  line-height: 58px;
+  font-weight: var(--title-weight);
+  font-size: var(--title-size);
+  line-height: var(--title-line);
   color: var(--ink);
 }
 .account__head span {
@@ -411,10 +411,6 @@
   }
   .account__nav button.is-active::before {
     display: none;
-  }
-  .account__head h1 {
-    font-size: 36px;
-    line-height: 44px;
   }
   .profile-card {
     padding: 24px 20px;
@@ -919,6 +915,13 @@
 .pfield input,
 .pfield select {
   min-width: 0;
+}
+/* Phones: 16px fields, so iPhone Safari doesn't zoom the page when one is tapped */
+@media (max-width: 768px) {
+  .pfield input,
+  .pfield select {
+    font-size: 16px;
+  }
 }
 @media (max-width: 600px) {
   .list-card__form .profile-grid {

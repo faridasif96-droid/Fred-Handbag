@@ -39,6 +39,10 @@
   --font-sans: 'Source Sans 3', system-ui, sans-serif;
   --font-ui: var(--font-sans);
   --font-display: var(--font-serif);
+  /* One page-title size along the shopping flow (cart, checkout, confirmation, order, account) */
+  --title-size: 44px;
+  --title-line: 52px;
+  --title-weight: 600;
 
   --page-x: 80px;
   --header-h: 86px;
@@ -267,13 +271,14 @@ input {
   border-radius: 6px;
   transition: background 0.15s ease;
 }
-.qty button:hover:not(:disabled) {
+.qty button:hover:not(:disabled):not([aria-disabled='true']) {
   background: #0000000a;
 }
 .qty span {
   display: inline-block;
 }
-.qty button:disabled {
+.qty button:disabled,
+.qty button[aria-disabled='true'] {
   opacity: 0.3;
   cursor: not-allowed;
 }
@@ -301,6 +306,13 @@ input {
 }
 .skip-link:focus {
   top: 12px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --title-size: 32px;
+    --title-line: 40px;
+  }
 }
 
 /* ---------- Motion ----------
@@ -542,7 +554,7 @@ input {
     cursor: var(--cursor);
   }
   a[href],
-  button:not(:disabled),
+  button:not(:disabled):not([aria-disabled='true']),
   summary,
   select,
   [role='button'],
@@ -554,7 +566,7 @@ input {
     cursor: var(--cursor-link);
   }
   a[href]:active,
-  button:not(:disabled):active,
+  button:not(:disabled):not([aria-disabled='true']):active,
   summary:active,
   select:active,
   [role='button']:active,

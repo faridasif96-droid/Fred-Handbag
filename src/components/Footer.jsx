@@ -94,8 +94,12 @@ export function BrandFooter() {
         </nav>
       </div>
       <div className="brand-footer__row desktop-only">
-        <span className="brand-footer__legal">© 2026 Farid Asif. All rights reserved. Demo site: nothing is sold or charged.</span>
-        <span className="brand-footer__est">Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
+        {/* The same three stacked lines as every other page's footer */}
+        <p className="copyright-footer__legal brand-footer__legal">
+          <span>© 2026 Farid Asif. All rights reserved.</span>
+          <span>Demo site: nothing is sold or charged.</span>
+          <span>Est. 2024 · Via de&apos; Tornabuoni, Firenze</span>
+        </p>
       </div>
       <MobileFooter />
     </footer>

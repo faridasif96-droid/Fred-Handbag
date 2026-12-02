@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import DemoNotice from './components/DemoNotice.jsx';
 import BottomNav from './components/BottomNav.jsx';
@@ -35,11 +35,45 @@ const TITLES = {
   '/help': 'Help & FAQ — FRED HANDBAG',
 };
 
+/**
+ * Puts the window back where the visitor left it when they go back or forward (to the collection,
+ * the long phone home page...). Retries briefly while the page fills in, then stops.
+ */
+function restoreScroll(y) {
+  let tries = 0;
+  const step = () => {
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo(0, Math.min(y, Math.max(room, 0)));
+    if (room >= y || ++tries > 25) return;
+    setTimeout(step, 40);
+  };
+  step();
+}
+
 function RouteEffects() {
-  const { pathname, state } = useLocation();
+  const { pathname, state, key } = useLocation();
+  const navType = useNavigationType(); // 'POP' = back/forward
   const first = useRef(true);
+  // Scroll position of each page in this visit's history, by its history entry
+  const positions = useRef({});
+  const lastKey = useRef(key);
+  // A new location is rendering: note where the page being left was scrolled to (the window
+  // hasn't changed yet at this point), so back/forward can return there
+  if (lastKey.current !== key) {
+    positions.current[lastKey.current] = window.scrollY;
+    lastKey.current = key;
+  }
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // The site restores scroll itself (the browser's own restoration fights the page changes)
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+  }, []);
+
+  useEffect(() => {
+    // Back/forward returns to where the visitor was; a new page starts at the top
+    const saved = navType === 'POP' ? positions.current[key] : undefined;
+    if (saved) restoreScroll(saved);
+    else window.scrollTo(0, 0);
     // Product pages set their own title.
     if (!pathname.startsWith('/product/')) document.title = TITLES[pathname] || 'FRED HANDBAG';
     // On every page change after the first load, move focus to the new page's heading,

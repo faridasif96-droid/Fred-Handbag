@@ -10,9 +10,9 @@
 .checkout__head h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 40px;
-  line-height: 48px;
+  font-weight: var(--title-weight);
+  font-size: var(--title-size);
+  line-height: var(--title-line);
   color: var(--ink);
 }
 
@@ -277,10 +277,6 @@
   .checkout {
     padding: 32px 48px 48px;
     gap: 20px;
-  }
-  .checkout__head h1 {
-    font-size: 32px;
-    line-height: 40px;
   }
   .checkout__body {
     grid-template-columns: minmax(0, 1fr);

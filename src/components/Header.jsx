@@ -73,6 +73,14 @@ export default function Header() {
         {DESKTOP_LINKS.map((l) => {
           // On Saved bags the heart is the current item, so Account steps back (one "you are here" at a time)
           const yieldToHeart = l.to === '/account' && onSaved;
+          // A bag's page belongs to Shop, as on the phone tab bar
+          if (l.to === '/collection' && pathname.startsWith('/product/')) {
+            return (
+              <Link key={l.to} to={l.to} className="site-nav__link active" aria-current="page">
+                {l.label}
+              </Link>
+            );
+          }
           return (
             <NavLink
               key={l.to}

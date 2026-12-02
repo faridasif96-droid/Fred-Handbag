@@ -113,15 +113,9 @@
   font-weight: 600;
   font-size: 24px;
 }
+/* About's footer: the legal lines sit on the right, styled like every other page (copyright-footer__legal) */
 .brand-footer__legal {
-  font-size: 12px;
-  opacity: 0.5;
-}
-.brand-footer__est {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #f0904f; /* light orange: the footer is always dark */
+  margin-left: auto;
 }
 
 .mobile-footer {
