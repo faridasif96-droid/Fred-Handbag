@@ -306,13 +306,6 @@
     padding-top: 0;
     padding-inline: 24px; /* same 24px phone gutter as the other pages */
   }
-  .checkout__back {
-    display: inline-flex;
-    align-self: flex-start;
-    margin: 10px 0 -8px -12px;
-    padding: 0 12px;
-    color: var(--ink-strong);
-  }
 }
 /* Desktop back pill above the heading */
 @media (min-width: 769px) {
@@ -321,19 +314,6 @@
   }
 }
 
-/* Phone back arrow: its own row under the nav (matches Paper) */
-@media (max-width: 768px) {
-  .checkout__back {
-    height: 73px;
-    margin: 0 0 -10px -24px;
-    padding: 18px 23px;
-    align-items: flex-start;
-  }
-  .checkout__back svg {
-    width: 42px;
-    height: 37px;
-  }
-}
 
 /* Pay while the payment is processing */
 .checkout__body[aria-busy='true'] .pay-card__btn {

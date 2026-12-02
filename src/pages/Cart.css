@@ -535,12 +535,6 @@
   .cart {
     padding: 0 24px 40px; /* same 24px phone gutter as the other pages */
   }
-  .cart__back {
-    display: inline-flex;
-    margin: 10px 0 0 -12px;
-    padding: 0 12px;
-    color: var(--ink-strong);
-  }
   .cart__title {
     margin: 12px 0 24px;
     font-size: 34px;
@@ -683,15 +677,6 @@
 
 /* Phone header: arrow, then "My Cart", then the item count (matches Paper) */
 @media (max-width: 768px) {
-  .cart__back {
-    height: 32px;
-    align-items: center;
-    margin: 14px 0 0 -12px;
-  }
-  .cart__back svg {
-    width: 22px;
-    height: 20px;
-  }
   .cart__title {
     margin: 10px 0 0;
     font-size: 28px;
@@ -960,17 +945,6 @@
 
 /* Phone back arrow: its own row under the nav (matches Paper) */
 @media (max-width: 768px) {
-  .cart__back {
-    display: inline-flex;
-    height: 73px;
-    margin: 0 0 0 -24px;
-    padding: 18px 23px;
-    align-items: flex-start;
-  }
-  .cart__back svg {
-    width: 42px;
-    height: 37px;
-  }
   .cart__title {
     margin-top: 0;
   }
@@ -1102,4 +1076,11 @@
   box-shadow: none;
   animation: none;
   pointer-events: none;
+}
+.cart-empty p {
+  text-wrap: balance;
+}
+.cart-empty__undo {
+  min-width: 44px;
+  justify-content: center;
 }

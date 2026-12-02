@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BackArrow } from '../components/Icons.jsx';
+import BackPill from '../components/BackPill.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
-import { goBack } from '../utils/navigation.js';
 import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
 import './Checkout.css';
 
@@ -173,10 +172,10 @@ export default function Checkout() {
 
   return (
     <div className="checkout">
-      <button className="checkout__back phone-back mobile-only" onClick={() => goBack(navigate, '/cart')}>
-        <BackArrow aria-hidden="true" />
-        Back
-      </button>
+      {/* Phone "← Back": the same component and size as on the order page */}
+      <div className="phone-backrow mobile-only">
+        <BackPill fallback="/cart" phone />
+      </div>
       {/* Desktop: the header's "Back to cart" is the one way back */}
       <header className="checkout__head" data-reveal>
         <h1>Checkout</h1>

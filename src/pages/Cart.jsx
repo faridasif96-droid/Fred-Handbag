@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
-import { BackArrow, BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
+import { BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
 import { LAST_REMOVED_KEY, useCart } from '../context/CartContext.jsx';
 import { colorImage, formatPrice, fullName, getProduct, POLICY, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
-import { goBack } from '../utils/navigation.js';
 import './Cart.css';
 
 const ASSURANCES = [
@@ -156,11 +155,10 @@ export default function Cart() {
 
   return (
     <div className={`cart${lines.length === 0 ? ' cart--empty' : ''}`}>
-      {/* Arrow plus the word, like the "← Back" on the order page */}
-      <button className="cart__back phone-back mobile-only" onClick={() => goBack(navigate, '/collection')}>
-        <BackArrow aria-hidden="true" />
-        Back
-      </button>
+      {/* Phone "← Back": the same component and size as on the order page */}
+      <div className="phone-backrow mobile-only">
+        <BackPill fallback="/collection" phone />
+      </div>
       <div className="cart__backrow desktop-only">
         <BackPill fallback="/collection" />
       </div>
@@ -187,8 +185,9 @@ export default function Cart() {
               {/* With the cart empty, Undo sits right here instead of a floating bar over the recommendations */}
               {removed ? (
                 <>
-                  {/* Non-breaking spaces keep "Tote (Black). Undo" together when it wraps */}
-                  You’ve removed <span className="nowrap">{removed.name} ({removed.color}).</span>{' '}
+                  {/* Short enough to fit one line on a phone; the bag and colour never split, and Undo
+                      drops to its own line if space runs out */}
+                  Removed <span className="nowrap">{removed.name} ({removed.color}).</span>{' '}
                   <button type="button" className="cart-empty__undo" onClick={undoRemove} aria-label={`Undo: put ${removed.name} in ${removed.color} back in your cart`}>
                     Undo
                   </button>

@@ -43,7 +43,7 @@ const SECTIONS = [
         </p>
         <p>Outside Italy, your country’s customs may charge import duties or taxes on delivery. These are set locally, not by us.</p>
         <p>
-          Once your order ships, its page in <Link to="/account">your account</Link> shows where it is.
+          Once your order ships, its page in My orders shows where it is.
         </p>
       </>
     ),

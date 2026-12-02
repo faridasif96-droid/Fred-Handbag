@@ -8,7 +8,10 @@ const Arrow = () => (
   </svg>
 );
 
-/** Desktop "Back" link (arrow + word) shown top-left on the product, cart and checkout pages (phones use the bare arrow). */
+/**
+ * "← Back" (arrow + word). Desktop only by default; with `phone` it also shows on phones, at a smaller size
+ * (order, cart and checkout pages). The product page keeps its round arrow over the photo instead.
+ */
 export default function BackPill({ fallback = '/', phone = false }) {
   const navigate = useNavigate();
   return (
