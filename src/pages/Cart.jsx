@@ -120,6 +120,11 @@ export default function Cart() {
     // Focus Undo: in the floating bar, or inside the empty-cart card when that was the last bag
     setTimeout(() => document.querySelector('.cart-undo button, .cart-empty__undo')?.focus(), 60);
   };
+  // Empty-cart picks: the bestsellers, minus a bag just removed (Undo already brings that one back)
+  const recs = [...EMPTY_RECS, ...products]
+    .filter((p, i, all) => all.indexOf(p) === i && p.slug !== removed?.item.slug)
+    .slice(0, 3);
+
   const undoRemove = () => {
     const id = removed.item.id;
     restore(removed.item, removed.index);
@@ -161,7 +166,8 @@ export default function Cart() {
               {/* With the cart empty, Undo sits right here instead of a floating bar over the recommendations */}
               {removed ? (
                 <>
-                  You’ve removed {removed.name} ({removed.color}).{' '}
+                  {/* Non-breaking spaces keep "Tote (Black). Undo" together when it wraps */}
+                  You’ve removed {removed.name}{' '}({removed.color}).{' '}
                   <button type="button" className="cart-empty__undo" onClick={undoRemove} aria-label={`Undo: put ${removed.name} in ${removed.color} back in your cart`}>
                     Undo
                   </button>
@@ -178,11 +184,13 @@ export default function Cart() {
             </div>
           </section>
           <CartRecs
-            recs={EMPTY_RECS}
+            recs={recs}
             title="Recommended for you"
             className="cart-recs--empty"
             onAdded={(p, color) => {
-              // The empty view (and this button) goes away: say what was added, and put focus on the new bag
+              // The empty view (and this button) goes away: say what was added, and put focus on the new bag.
+              // The earlier removal is over now, so its Undo makes way for this message.
+              setRemoved(null);
               setNotice(`Added ${fullName(p)} in ${color} to your cart.`);
               setTimeout(() => document.querySelector(`[data-line="${p.slug}__${color}"] h2 a`)?.focus(), 80);
             }}
@@ -303,7 +311,7 @@ export default function Cart() {
         </div>
       )}
       <div
-        className="cart-undo"
+        className={`cart-undo${removed && lines.length === 0 ? ' cart-undo--quiet' : ''}`}
         role="status"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -319,6 +327,11 @@ export default function Cart() {
               Undo
             </button>
           </>
+        ) : removed ? (
+          // Cart now empty: Undo is in the card, so the bar stays invisible but still tells screen readers
+          <span className="visually-hidden">
+            Removed {removed.name} ({removed.color}). Your cart is empty.
+          </span>
         ) : (
           notice && <span>{notice}</span>
         )}

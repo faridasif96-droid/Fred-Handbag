@@ -1094,3 +1094,10 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* With the cart empty the removal note lives in the card; the bar only speaks to screen readers */
+.cart-undo--quiet {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}

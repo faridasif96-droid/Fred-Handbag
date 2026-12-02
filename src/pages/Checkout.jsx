@@ -422,7 +422,14 @@ export default function Checkout() {
             </button>
           )}
           <p className="pay-card__assure">
-            Secure encrypted payment · {POLICY.returns} · <Link to="/help">Help &amp; FAQ</Link>
+            Secure encrypted payment · {POLICY.returns}
+            {/* After a decline the box above already links to Payment help, so one help link is enough */}
+            {!declined && (
+              <>
+                {' · '}
+                <Link to="/help">Help &amp; FAQ</Link>
+              </>
+            )}
           </p>
           {/* Bags listed after Pay, so the total and Pay stay above the fold */}
           <ul className="pay-card__items pay-card__items--after" aria-label="Bags in this order">
