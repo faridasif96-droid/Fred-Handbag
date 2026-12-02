@@ -56,18 +56,22 @@ export default function Checkout() {
   // Phone: the sticky Pay bar steps aside while the main Pay button is on screen, so there's only one Pay in view
   const [mainPayVisible, setMainPayVisible] = useState(false);
   useEffect(() => {
-    const check = () => {
-      const r = payRef.current?.getBoundingClientRect();
-      setMainPayVisible(!!r && r.top < window.innerHeight - 80 && r.bottom > 0);
+    // Also counts the decline box, whose own "Pay with …" buttons would otherwise show twice
+    const inView = (el) => {
+      const r = el?.getBoundingClientRect();
+      return !!r && r.height > 0 && r.top < window.innerHeight - 80 && r.bottom > 0;
     };
+    const check = () => setMainPayVisible(inView(payRef.current) || inView(errorRef.current));
     check();
+    const later = setTimeout(check, 400); // after the decline box appears and scrolls into place
     window.addEventListener('scroll', check, { passive: true });
     window.addEventListener('resize', check);
     return () => {
+      clearTimeout(later);
       window.removeEventListener('scroll', check);
       window.removeEventListener('resize', check);
     };
-  }, []);
+  }, [declined]);
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId);

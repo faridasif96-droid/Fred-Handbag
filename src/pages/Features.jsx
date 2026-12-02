@@ -19,9 +19,9 @@ const PROMISES = [
   {
     // Warranty and stitch repairs work the same way, so they are one promise with two terms
     id: 'repairs',
-    value: 'Free repairs',
-    title: 'Stitching for life, hardware for two years',
-    text: 'If a stitch ever loosens, we re-stitch it for as long as you own the bag. If a clasp, zip or strap fitting fails in the first two years, we repair or replace it.',
+    value: 'For life',
+    title: 'Free repairs',
+    text: 'Our stitching for as long as you own the bag; clasps, zips and strap fittings for two years. Tell us, and we put it right at no cost.',
     steps: ['Open Care & repairs in your account and choose the bag', 'Send it with the prepaid label we email you', 'We repair it by hand in Florence and send it back, free'],
     action: { to: '/account?tab=care', label: 'Request a repair' },
   },
@@ -39,7 +39,7 @@ const NOT_COVERED = ['Scratches, scuffs and the patina leather gains with use', 
 const MATERIALS = [
   { title: 'Full-grain leather only', text: 'The strongest layer of the hide. Never split or bonded leather.' },
   { title: 'Eco-certified Tuscan tanneries', text: 'Every hide is traceable to the tannery it came from.' },
-  { title: 'Mended by the hands that made it', text: 'Repairs go back to the same studio and the same people, never to another workshop.' },
+  { title: 'Waxed linen thread', text: 'A natural thread that ages with the leather instead of fraying.' },
 ];
 
 export default function Features() {
@@ -61,10 +61,10 @@ export default function Features() {
         </div>
       </section>
 
-      {/* ---------- The three promises, and how to use each ---------- */}
+      {/* ---------- The two promises, and how to use each ---------- */}
       <section className="promise-cards" aria-labelledby="promise-cards-title">
         <h2 id="promise-cards-title" data-reveal>
-          Two promises, and how to use them
+          Returns and repairs
         </h2>
         <div className="promise-cards__grid">
           {PROMISES.map((p, i) => (
@@ -133,21 +133,6 @@ export default function Features() {
         </Link>
       </section>
 
-      {/* ---------- Close: use a promise ---------- */}
-      <section className="promise-close" aria-labelledby="promise-close-title">
-        <h2 id="promise-close-title" data-reveal>
-          Need to use one of these?
-        </h2>
-        <p data-reveal>Returns and repairs start from your orders. The studio answers every request within one business day.</p>
-        <div className="promise-close__actions" data-reveal style={{ '--reveal-delay': '120ms' }}>
-          <Link to="/account" className="pill pill--orange">
-            Go to My orders
-          </Link>
-          <Link to="/help" className="pill promise-close__story">
-            Help &amp; FAQ
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

@@ -328,7 +328,7 @@ export default function Product() {
                 ))}
               </ul>
               <Link to="/promise" className="pd-delivery__more">
-                Our promise: returns, warranty and repairs
+                Our promise: returns and repairs
               </Link>
               <Link to="/help#sizing" className="pd-delivery__more">
                 Sizing and delivery questions

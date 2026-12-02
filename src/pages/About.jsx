@@ -12,7 +12,7 @@ const CRAFT = [
   { title: 'Check', text: 'The finished bag is checked seam by seam by a second pair of hands, then wrapped in its dust bag and box.' },
 ];
 
-// About tells the story: who makes the bags, where and how. Returns, warranty and repairs live on Our Promise.
+// About tells the story: who makes the bags, where and how. Returns and repairs live on Our Promise.
 
 /**
  * Orange heading block that runs off one edge of the page, with a fine inner frame.
@@ -107,9 +107,7 @@ export default function About() {
           <ChapterBlock data-reveal="left">
             Meet the bags
           </ChapterBlock>
-          <Link to="/collection" className="about-icons__more" data-reveal="fade">
-            See the collection <span aria-hidden="true">→</span>
-          </Link>
+          {/* The one way to the full collection is the closing band below */}
         </div>
         <div className="about-icons__grid">
           {icons.map((p, i) => (
@@ -134,7 +132,7 @@ export default function About() {
         <div data-reveal>
           <h2>Find the bag you’ll keep</h2>
           <p>
-            Six handbags, each cut and stitched by hand in our Florence studio.{' '}
+            Six handbags, from the evening clutch to the everyday carryall.{' '}
             <Link to="/promise" className="about-cta__link">
               What we promise after you buy
             </Link>
