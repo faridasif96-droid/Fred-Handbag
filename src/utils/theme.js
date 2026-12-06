@@ -26,9 +26,7 @@ const BAR = { light: '#752F00', dark: '#2C1205' };
 export function applyTheme(choice, { fade = false } = {}) {
   const theme = resolve(choice);
   const root = document.documentElement;
-  // The latest requested theme. Compared against (not data-theme, which may still be waiting for a
-  // cross-fade), and applied by every swap: an interrupted cross-fade can run its swap late, after a
-  // newer one, so each swap applies the newest choice rather than the one it was created with.
+  // Every swap applies the latest choice: an interrupted cross-fade can run its swap after a newer one
   if ((applyTheme.target ?? root.dataset.theme) === theme) return;
   applyTheme.target = theme;
   const swap = () => {
@@ -41,8 +39,7 @@ export function applyTheme(choice, { fade = false } = {}) {
   // flat images on the compositor instead of repainting every element's colours each frame.
   // Browsers without view transitions, and reduced motion, switch instantly.
   if (fade && document.startViewTransition && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    // Elements' own colour transitions are switched off for the swap, so the new snapshot is final at once
-    // Counted, so overlapping switches keep transitions paused until the last cross-fade ends
+    // Element transitions pause until the last overlapping cross-fade ends, so each new snapshot is final
     applyTheme.running = (applyTheme.running || 0) + 1;
     root.classList.add('theme-switching');
     const vt = document.startViewTransition(swap);

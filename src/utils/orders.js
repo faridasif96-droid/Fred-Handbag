@@ -145,8 +145,10 @@ const savedStore = makeStore(SAVED_KEY);
 // Saved bags stored under an old slug move to the current one
 {
   const current = savedStore.get();
-  const migrated = Array.isArray(current) ? [...new Set(current.map(canonicalSlug))] : current;
-  if (Array.isArray(current) && migrated.join() !== current.join()) savedStore.set(migrated);
+  if (Array.isArray(current)) {
+    const migrated = [...new Set(current.map(canonicalSlug))];
+    if (migrated.join() !== current.join()) savedStore.set(migrated);
+  }
 }
 /** Bags the member has saved (by slug), plus a toggle, and a restore that puts an undone removal back in its place. */
 export function useSaved() {

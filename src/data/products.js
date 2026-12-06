@@ -20,7 +20,6 @@ export const products = [
       bandText: '#FBF6F0',
       bandMuted: '#E9C9A8',
     },
-    // Renamed from 'Artisan Carryall' to fit its mini size; the slug stays so links, carts and orders keep working
     name: 'The Artisan Mini',
     shortName: 'Artisan Mini',
     price: 1250,
@@ -41,7 +40,6 @@ export const products = [
       { src: img('feature-artisan-carryall-2.png'), alt: 'A tan Artisan Mini held up by its top handle' },
     ],
     cutoutZoom: 1,
-    // Sized from the photos: a mini top-handle bag that sits in one hand
     size: { cm: [21, 17, 9], note: 'Handle drop 7 cm · holds a phone, cards and keys' },
     specs: [['Exterior', 'Full-grain Tuscan calfskin'], ['Hardware', 'Brushed silver'], ['Interior', 'Cotton-twill lining'], ['Made in', 'Florence, Italy']],
     details: {
@@ -166,7 +164,6 @@ export const products = [
     shortName: 'Milano Satchel',
     price: 1100,
     image: img('43YV0MRXVAPP88PZH9AGFS4ZDR.png'),
-    // Same bag as the page photo (the old card shot showed a different satchel)
     cardImage: img('43YV0MRXVAPP88PZH9AGFS4ZDR.png'),
     description:
       'Milanese lines, made by hand in our Florence studio. The Milano Satchel is a compact structured form with a pebbled leather exterior, polished silver hardware, and a signature turn-lock closure.',
@@ -214,7 +211,7 @@ export const products = [
     description:
       'Smooth full-grain tan leather, cut and stitched by hand in our Florence studio, on a gold curb chain. The Paris Crossbody holds a phone, keys and cards, and sits close to the body from morning to evening.',
     colors: [
-      // Sampled from the tan photo: this bag is a lighter camel than the other bags' rust tan
+      // Sampled from the tan photo: lighter camel than the other bags' cognac tan
       { name: 'Tan', hex: '#AF7242' },
       { name: 'Black', hex: '#141414', image: img('variant-paris-crossbody-black.png') },
       { name: 'Blush', hex: '#E5C8BF', image: img('variant-paris-crossbody-blush.png') },

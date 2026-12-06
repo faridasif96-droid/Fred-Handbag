@@ -145,7 +145,7 @@ export default function Cart() {
       setTimeout(() => document.querySelector('.cart-undo button, .cart-empty__undo')?.focus(), 60);
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!el || reduce || !el.animate) return finish();
+    if (!el || reduce) return finish();
     // Collapse the line (fade, then shrink its height and the 20px gap below) so the lines under it
     // slide up instead of jumping. Height is the documented exception to transform-only motion.
     el.dataset.leaving = '1';

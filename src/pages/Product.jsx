@@ -64,11 +64,11 @@ export default function Product() {
     if (product) document.title = `${fullName(product)} — FRED HANDBAG`;
     // The bag's own description for search results while its page is open; the site's line comes back after
     const meta = document.querySelector('meta[name="description"]');
-    const siteLine = meta?.getAttribute('content');
-    if (product && meta) meta.setAttribute('content', product.description);
+    const siteLine = meta.content;
+    if (product) meta.content = product.description;
     return () => {
       document.title = 'FRED HANDBAG';
-      if (meta && siteLine) meta.setAttribute('content', siteLine);
+      meta.content = siteLine;
     };
   }, [product]);
 
