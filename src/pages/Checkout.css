@@ -33,14 +33,14 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 20px;
-  line-height: 26px;
+  font-size: 1.25rem;
+  line-height: 1.625rem;
   color: var(--ink);
 }
 .pay-card__delivery {
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink-soft);
 }
 /* ---------- Order row ---------- */
@@ -83,12 +83,12 @@
 .pay-item__info strong {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 20px;
-  line-height: 26px;
+  font-size: 1.25rem;
+  line-height: 1.625rem;
   color: var(--ink);
 }
 .pay-item__info span {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--grey-cool);
 }
 .pay-item__thumb--photo img {
@@ -101,7 +101,7 @@
 }
 .pay-item__price {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -111,8 +111,8 @@
 }
 .pay-card__blocked {
   margin: 0;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   color: var(--danger);
 }
 .pay-card__blocked a {
@@ -147,8 +147,8 @@
     grid-area: info;
   }
   .pay-item__info strong {
-    font-size: 18px;
-    line-height: 24px;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
   }
   .pay-item__price {
     grid-area: price;
@@ -174,8 +174,8 @@
 .pay-card__assure {
   margin: -6px 0 0;
   text-align: center;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--grey-cool);
   text-wrap: balance;
 }
@@ -200,12 +200,12 @@
   align-items: baseline;
 }
 .pay-card__totals dt {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--grey-cool);
 }
 .pay-card__totals dd {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink);
 }
 .pay-card__totals .pay-card__total {
@@ -215,12 +215,12 @@
 .pay-card__total dd {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 24px;
+  font-size: 1.5rem;
   color: var(--ink);
 }
 
 .pay-card__btn {
-  height: 56px;
+  min-height: 56px;
   border-radius: 12px;
   background: var(--orange);
   color: var(--white);
@@ -230,7 +230,7 @@
   gap: 10px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   letter-spacing: 0.04em;
   text-transform: none;
   transition: filter 0.2s ease, transform 0.2s var(--ease-out);
@@ -254,8 +254,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 2rem;
+  line-height: 2.5rem;
   color: var(--ink);
 }
 @media (max-width: 768px) {
@@ -263,8 +263,8 @@
     padding-top: 40px;
   }
   .checkout--empty .cart-empty h1 {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 1.625rem;
+    line-height: 2rem;
   }
 }
 
@@ -294,7 +294,7 @@
   }
   .pay-card__total dt,
   .pay-card__total dd {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 }
 
@@ -332,8 +332,8 @@
 /* ---------- Saved details (nothing to type) ---------- */
 .checkout__sub {
   margin: 6px 0 0;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: var(--ink-soft);
 }
 .pay-card--details {
@@ -363,28 +363,28 @@
   margin: 0 0 6px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 19px;
-  line-height: 24px;
+  font-size: 1.1875rem;
+  line-height: 1.5rem;
   color: var(--ink);
 }
 .saved__body p,
 .saved__body address {
   margin: 0;
   font-style: normal;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: var(--ink);
 }
 .saved__body .saved__note {
   margin-top: 10px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink-soft);
 }
 .saved__muted {
   display: block;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--grey-cool);
 }
 
@@ -400,15 +400,25 @@
   min-width: 44px;
   padding: 0 4px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: transform 160ms var(--ease-out);
+}
+.saved__change:active {
+  transform: scale(0.97);
 }
 .saved__line {
   display: block;
 }
 .saved__options {
+  /* Fades in when "Change" opens it instead of appearing at full size in one frame; closing stays instant */
+  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    translate: 0 -4px;
+  }
   margin: 4px 0 0;
   padding: 0;
   border: 0;
@@ -423,8 +433,8 @@
   padding: 12px 14px;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--border);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink-soft);
   cursor: var(--cursor-link, pointer);
   transition: box-shadow 0.2s ease, background 0.2s ease;
@@ -456,15 +466,15 @@
 }
 .saved__option strong {
   display: block;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink);
 }
 
 /* ---------- What Pay does, and when the bank says no ---------- */
 .pay-card__charge {
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink-soft);
 }
 .pay-card__charge strong {
@@ -476,8 +486,8 @@
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
   background: color-mix(in srgb, var(--danger) 7%, var(--surface));
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   color: var(--ink);
 }
 .pay-card__declined:focus-visible {
@@ -502,7 +512,7 @@
   border-radius: 10px;
   box-shadow: inset 0 0 0 1.5px var(--ink);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink);
 }
 
@@ -544,12 +554,12 @@
     line-height: 1.1;
   }
   .pay-sticky small {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--grey-cool);
   }
   .pay-sticky strong {
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 1.375rem;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
@@ -558,8 +568,8 @@
     height: auto;
     min-height: 48px;
     padding: 6px 14px;
-    font-size: 16px;
-    line-height: 20px;
+    font-size: 1rem;
+    line-height: 1.25rem;
     letter-spacing: 0.01em;
     white-space: normal;
     text-wrap: balance; /* a long card name (American Express) wraps neatly instead of overflowing */
@@ -579,7 +589,7 @@
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -587,7 +597,7 @@
 .pay-card__declined-help {
   /* 12px keeps the link's 44px phone tap area clear of the button above */
   margin-top: 12px !important;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 .pay-card__declined-help a {
@@ -599,7 +609,7 @@
 .pay-card__demo {
   display: block;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--grey-cool);
 }
 /* After a decline: the first other card is the filled choice, retrying the same card is secondary */
@@ -621,7 +631,7 @@
   color: var(--ink);
   box-shadow: inset 0 0 0 1.5px var(--ink);
   /* The longer "Try … again" label: a secondary action, so a calmer size that fits a phone */
-  font-size: 16px;
+  font-size: 1rem;
   letter-spacing: 0.01em;
   padding: 0 16px;
 }
@@ -640,8 +650,8 @@
 }
 .saved__declined {
   display: block; /* its own line under the card name, like "Expires …" */
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--danger);
   font-weight: 600;
 }
@@ -655,7 +665,7 @@
   min-height: 44px;
   padding: 0 8px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
   text-decoration: underline;
   text-underline-offset: 3px;

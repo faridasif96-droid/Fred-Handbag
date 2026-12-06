@@ -37,7 +37,7 @@
 .copyright-footer__links .footer-links__tools a,
 .brand-footer__links .footer-links__tools a,
 .footer-links__tools .footer-keys-link {
-  font-size: 13px;
+  font-size: 0.8125rem;
   opacity: 0.6;
 }
 .copyright-footer__links .footer-links__tools a:hover,
@@ -49,7 +49,7 @@
 .brand-footer__links a,
 .footer-keys-link {
   position: relative;
-  font-size: 14px;
+  font-size: 0.875rem;
   opacity: 0.7;
   transition: opacity 0.2s ease;
 }
@@ -89,8 +89,8 @@
   gap: 6px;
   text-align: right;
   font-weight: 400;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
 }
 .copyright-footer__legal span:not(:first-child) {
   opacity: 0.7;
@@ -114,7 +114,7 @@
 .brand-footer__name {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 /* About's footer: the legal lines sit on the right, styled like every other page (copyright-footer__legal) */
 .brand-footer__legal {
@@ -145,7 +145,7 @@
   min-height: 44px;
   min-width: 44px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 0.8125rem;
   text-transform: uppercase;
 }
 .mobile-footer__meta {
@@ -155,7 +155,7 @@
   gap: 8px;
 }
 .mobile-footer__meta small {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: #8a8a8a;
 }
 /* Last section: switch to the desktop layout */
@@ -176,7 +176,7 @@
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px #ffffff40;
   color: #fbf6f0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   transition: background 0.2s ease, transform 0.15s ease;
 }
@@ -189,7 +189,7 @@
   margin: 0;
   padding: 24px 0 40px;
   text-align: center;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--grey-cool);
 }
@@ -219,7 +219,7 @@
 .footer-keys-link {
   color: inherit;
   font: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .footer-mobile-link {
   display: inline-flex;

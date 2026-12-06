@@ -31,15 +31,15 @@
   place-items: center;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 40px;
+  font-size: 2.5rem;
   color: var(--white);
 }
 .account__user h2 {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 24px;
-  line-height: 30px;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
   color: var(--ink);
 }
 .account__tier {
@@ -47,7 +47,7 @@
   border-radius: 4px;
   background: var(--orange);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   color: var(--white);
 }
@@ -105,7 +105,7 @@
   padding: 16px 8px;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-ui);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink-soft);
   text-align: left;
   transition: color 0.2s ease;
@@ -185,7 +185,7 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24px;
+  font-size: 1.5rem;
   color: var(--ink);
 }
 .profile-grid {
@@ -203,20 +203,20 @@
 }
 .pfield label {
   font-weight: 600;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 .pfield input {
-  height: 48px;
+  min-height: 48px;
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid var(--field-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .pfield input::placeholder {
   color: var(--placeholder);
@@ -229,7 +229,7 @@
 
 .profile-msg {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .profile-msg--ok {
   color: #15803d;
@@ -242,13 +242,13 @@
 }
 
 .profile-save {
-  height: 60px;
+  min-height: 60px;
   margin-top: 8px;
   border-radius: 12px;
   background: var(--orange);
   font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   letter-spacing: 0.04em;
   text-transform: none;
   color: var(--white);
@@ -268,7 +268,7 @@
   min-height: 44px;
   padding: 0 12px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -292,15 +292,15 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 2rem;
+  line-height: 2.5rem;
   color: var(--ink);
 }
 .orders header button,
 .orders__link {
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
 }
 .orders__row {
@@ -314,13 +314,13 @@
 .orders__row--head {
   padding: 12px 0;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--grey-cool); /* solid colour, not opacity, so it passes 4.5:1 */
 }
 .orders__id {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .orders__product {
   display: flex;
@@ -328,7 +328,7 @@
   gap: 16px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--ink);
 }
 .orders__thumb {
@@ -339,7 +339,7 @@
 }
 .orders__total {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink);
 }
 .orders__status-col {
@@ -351,7 +351,7 @@
   padding: 4px 10px;
   border-radius: 99px;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 /* Completed states are outlined labels; filled orange is kept for actions */
 .status--delivered {
@@ -383,7 +383,7 @@
 /* Tablet and phone: each order becomes a small stacked card instead of a 5-column table. */
 @media (max-width: 1100px) {
   .orders h2 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .orders__row--head {
     display: none;
@@ -395,7 +395,7 @@
   .orders__product {
     grid-column: 1 / -1;
     order: -1;
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .orders__id {
     color: var(--ink-soft); /* solid colour, not opacity, so the small date keeps 4.5:1 */
@@ -427,7 +427,7 @@
     flex-shrink: 0;
     border-bottom: 2px solid transparent;
     padding: 10px 12px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .account__nav button.is-active {
     border-bottom-color: var(--orange);
@@ -455,15 +455,15 @@
   margin: 0 0 6px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24px;
-  line-height: 30px;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
   color: var(--ink);
 }
 .appearance__lead,
 .appearance__more {
   margin: 0;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   color: var(--grey);
 }
 .appearance__options {
@@ -540,12 +540,12 @@
   gap: 2px;
 }
 .appearance__text strong {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink);
 }
 .appearance__text span {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   color: var(--grey);
 }
 @media (max-width: 600px) {
@@ -567,7 +567,7 @@
 .orders__product small {
   display: block;
   font-weight: 400;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--grey-cool);
 }
 .orders__product small {
@@ -579,7 +579,7 @@
   padding: 1px 6px;
   border-radius: 10px;
   background: var(--border);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -593,8 +593,8 @@
 .atelier__intro {
   margin: 0;
   max-width: 68ch;
-  font-size: 16px;
-  line-height: 25px;
+  font-size: 1rem;
+  line-height: 1.5625rem;
   color: var(--ink-soft);
 }
 .atelier__intro a,
@@ -624,15 +624,15 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 28px;
-  line-height: 36px;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
   color: var(--ink);
 }
 .saved-empty p {
   margin: 0;
   max-width: 380px;
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
   color: var(--grey);
   text-wrap: balance;
 }
@@ -683,8 +683,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
   color: var(--ink);
 }
 .bag-card h2 span {
@@ -693,14 +693,14 @@
 }
 .bag-card__meta {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--grey-cool);
 }
 .bag-card__care {
   margin: 4px 0 6px;
   max-width: 60ch;
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 0.9375rem;
+  line-height: 1.4375rem;
   color: var(--ink-soft);
 }
 .bag-card__care strong {
@@ -712,7 +712,7 @@
   border-radius: 12px;
   box-shadow: inset 0 0 0 1.5px var(--ink);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink);
   transition: background 0.2s ease;
 }
@@ -724,8 +724,8 @@
   padding: 10px 14px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--orange) 10%, var(--surface));
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink);
 }
 
@@ -772,7 +772,7 @@
 .saved-card__name {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--ink);
 }
 .saved-card__body span {
@@ -783,7 +783,7 @@
   align-self: flex-start;
   min-height: 44px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--grey-cool);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -811,13 +811,13 @@
   gap: 10px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 1.1875rem;
   color: var(--ink);
 }
 .list-card p {
   margin: 0;
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 0.9375rem;
+  line-height: 1.4375rem;
   color: var(--ink-soft);
 }
 .list-card p span {
@@ -829,7 +829,7 @@
   background: var(--border);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--ink-soft);
 }
 
@@ -858,7 +858,7 @@
   min-width: 44px;
   justify-content: center;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -868,6 +868,12 @@
 }
 .list-card__form {
   margin-top: 8px;
+  /* Fades in when Add or Edit opens it instead of appearing at full size in one frame; closing stays instant */
+  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    translate: 0 -4px;
+  }
 }
 .list-card__form .profile-grid {
   grid-template-columns: 1fr 1fr;
@@ -899,35 +905,35 @@
   background: var(--orange);
   color: var(--white);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   transition: filter 0.2s ease;
 }
 .saved-card__add:hover {
   filter: brightness(1.08);
 }
 .list-card__form .profile-save {
-  height: 48px;
+  min-height: 48px;
   padding: 0 24px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .list-card__saved {
   margin: 10px 0 0;
   padding: 8px 12px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--orange) 10%, var(--surface));
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink);
 }
 .pfield select {
   width: 100%;
-  height: 48px;
+  min-height: 48px;
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid var(--field-border);
   background: var(--surface);
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink);
 }
 .status--cancelled,
@@ -952,13 +958,13 @@
 .list-card__add {
   min-height: 56px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--accent-text);
 }
 .pfield__error {
   margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   color: var(--danger);
 }
 /* Phone and tablet: tabs as small pills so a wrapped second row reads as one set */
@@ -990,7 +996,7 @@
 @media (max-width: 768px) {
   .pfield input,
   .pfield select {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 @media (max-width: 600px) {
@@ -1020,8 +1026,8 @@
   background: var(--espresso);
   color: #fbf6f0;
   box-shadow: 0 16px 32px -12px #00000059;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
 }
 .undo-toast button {
   flex: none;
@@ -1069,15 +1075,15 @@
     width: 44px;
     height: 44px;
     margin: 0;
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .account__user h2 {
-    font-size: 19px;
-    line-height: 24px;
+    font-size: 1.1875rem;
+    line-height: 1.5rem;
   }
   .account__tier {
     justify-self: start;
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .account__nav {
     flex-wrap: nowrap;
@@ -1109,13 +1115,13 @@
 }
 .saved-all p {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 .saved-all__done {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ok);
 }
 .saved-all__cart {
@@ -1123,7 +1129,7 @@
   align-items: center;
   min-height: 44px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1139,7 +1145,7 @@
   padding: 0 12px;
   border-radius: 10px;
   background: var(--surface-2);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
@@ -1154,7 +1160,7 @@
   margin-bottom: 8px;
   padding: 0;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1176,8 +1182,8 @@
 }
 .pfield__note {
   margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   color: var(--ink-soft);
 }
 .list-card__saved--quiet:empty {

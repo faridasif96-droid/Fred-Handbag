@@ -50,8 +50,8 @@ html[data-theme='dark'] .keys {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 1.625rem;
+  line-height: 2rem;
 }
 .keys__close {
   flex: none;
@@ -87,12 +87,12 @@ html[data-theme='dark'] .keys {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 .keys__list dd {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-align: right;
   color: var(--ink);
 }
@@ -108,12 +108,12 @@ html[data-theme='dark'] .keys {
   background: var(--surface-2);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--ink);
 }
 .keys__sub {
   margin: 4px 0 -8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -121,7 +121,7 @@ html[data-theme='dark'] .keys {
 }
 .keys__note {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 

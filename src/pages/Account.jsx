@@ -4,6 +4,7 @@ import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useTheme } from '../utils/theme.js';
+import { plural } from '../utils/plural.js';
 import { colorThumb, formatPrice, fullName, getProduct, POLICY } from '../data/products.js';
 import {
   addressLines,
@@ -412,9 +413,25 @@ function Saved() {
     }
   }, [removed, bags.length]);
   const removeBag = (p) => {
-    setRemoved({ slug: p.slug, index: saved.indexOf(p.slug), label: fullName(p) });
-    toggle(p.slug);
-    setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
+    const el = document.querySelector(`.saved-card[data-item="${p.slug}"]`);
+    if (el?.dataset.leaving) return; // already fading: ignore a double click
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      setRemoved({ slug: p.slug, index: saved.indexOf(p.slug), label: fullName(p) });
+      toggle(p.slug);
+      setTimeout(() => document.querySelector('.undo-toast button')?.focus(), 60);
+    };
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+    // Fades and shrinks a touch before leaving, like a cart line, so the card doesn't just vanish
+    el.dataset.leaving = '1';
+    el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.97)' }], {
+      duration: 150,
+      easing: 'cubic-bezier(0.23, 1, 0.32, 1)', // the site's --ease-out (WAAPI can't read CSS variables)
+      fill: 'forwards',
+    }).finished.then(finish, finish);
+    setTimeout(finish, 400); // backstop: remove anyway if the animation never runs (a background tab)
   };
   // Rendered first in both branches below, so removing the last bag keeps the same bar (its message is announced, not remounted)
   const undo = (
@@ -470,7 +487,7 @@ function Saved() {
               setTimeout(() => document.querySelector('.saved-all__cart')?.focus(), 60);
             }}
           >
-            {missing.length === bags.length ? 'Add all to cart' : missing.length === 1 ? 'Add the other bag to cart' : `Add the other ${missing.length} to cart`}
+            {missing.length === bags.length ? 'Add all to cart' : plural(missing.length, { one: 'Add the other bag to cart', other: `Add the other ${missing.length} to cart` })}
           </button>
         ) : (
           <>

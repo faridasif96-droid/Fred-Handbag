@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fullName, POLICY, products } from '../data/products.js';
 import './Help.css';
+import { plural } from '../utils/plural.js';
 
 // Answers people need before and after buying, built from the same data and policies the rest of the site uses.
 const SECTIONS = [
@@ -202,7 +203,7 @@ export default function Help() {
           <p role="status" className="help__status">
             {query &&
               (shown.length
-                ? `${shown.length} ${shown.length === 1 ? 'answer' : 'answers'} for “${q.trim()}”.`
+                ? `${shown.length} ${plural(shown.length, { one: 'answer', other: 'answers' })} for “${q.trim()}”.`
                 : `Nothing for “${q.trim()}”. Try another word, or pick a topic above.`)}
           </p>
           {/* Outside the live region, so screen readers hear only the count */}
@@ -220,7 +221,8 @@ export default function Help() {
           )}
         </div>
       </div>
-      <div className="help__list">
+      {/* While searching every match opens at once: no animation then (see Help.css) */}
+      <div className={`help__list${query ? ' is-searching' : ''}`}>
         {shown.map((s, i) => (
           <details
             key={s.id}

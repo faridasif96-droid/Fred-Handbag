@@ -7,6 +7,7 @@ import { LAST_REMOVED_KEY, useCart } from '../context/CartContext.jsx';
 import { colorImage, formatPrice, fullName, getProduct, POLICY, products, shippingLabel } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
+import { plural } from '../utils/plural.js';
 import './Cart.css';
 
 const ASSURANCES = [
@@ -195,7 +196,7 @@ export default function Cart() {
       )}
       {lines.length > 0 && (
         <p className="cart__count mobile-only">
-          {count} {count === 1 ? 'item' : 'items'}
+          {count} {plural(count, { one: 'item', other: 'items' })}
         </p>
       )}
 
@@ -320,7 +321,7 @@ export default function Cart() {
               </dl>
               {unavailable > 0 && (
                 <p className="summary__blocked" role="alert">
-                  Remove {unavailable === 1 ? 'the bag' : `the ${unavailable} bags`} marked “No longer available” to check out.
+                  Remove {plural(unavailable, { one: 'the bag', other: `the ${unavailable} bags` })} marked “No longer available” to check out.
                 </p>
               )}
               <button

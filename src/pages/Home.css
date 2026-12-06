@@ -54,7 +54,7 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(44px, 5vw, 72px);
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
   line-height: 1.04;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -67,7 +67,7 @@
 .hero p {
   margin: 0;
   max-width: 440px;
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -102,7 +102,7 @@
 .featured__all {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -129,7 +129,7 @@
   border-top: 1px solid #1118271a;
   list-style: none;
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--ink-soft); /* darker than --grey so it stays above 4.5:1 where it meets the photo */
 }
 .hero__trust li {
@@ -161,7 +161,7 @@
   margin: 8px 0 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(30px, 3.2vw, 44px);
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
   line-height: 1.1;
   color: var(--ink);
 }
@@ -233,7 +233,7 @@
   background: #ffffffe6;
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--espresso);
@@ -248,21 +248,21 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.25;
 }
 .pick-card__price {
   flex-shrink: 0;
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--chestnut);
 }
 .pick-card__cta {
   margin-top: -8px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
 }
 
@@ -284,16 +284,16 @@
     max-width: 380px;
   }
   .hero h1 {
-    font-size: 46px;
+    font-size: 2.875rem;
   }
   .hero p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .featured__list {
     gap: 20px;
   }
   .pick-card h3 {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 }
 
@@ -323,10 +323,10 @@
     gap: 16px;
   }
   .hero h1 {
-    font-size: 40px;
+    font-size: 2.5rem;
   }
   .hero p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   /* The two buttons side by side, sharing the row, like desktop */
   .hero__actions {
@@ -344,7 +344,7 @@
   .hero__trust {
     margin-top: 12px;
     gap: 8px 16px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 
   .featured {
@@ -355,7 +355,7 @@
     margin-bottom: 24px;
   }
   .featured__head h2 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   /* Same header as desktop: title left, View all right */
   .featured__head {
@@ -381,10 +381,10 @@
     gap: 12px;
   }
   .pick-card h3 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .pick-card__price {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }
 
@@ -420,8 +420,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 44px;
-  line-height: 52px;
+  font-size: 2.75rem;
+  line-height: 3.25rem;
   color: #fbf6f0;
 }
 .studio__text h2 i {
@@ -430,8 +430,8 @@
 }
 .studio__text p {
   margin: 0;
-  font-size: 18px;
-  line-height: 29px;
+  font-size: 1.125rem;
+  line-height: 1.8125rem;
   color: #fbf6f0d9;
 }
 .studio__facts {
@@ -445,8 +445,8 @@
 .studio__facts li {
   padding: 14px 0;
   border-top: 1px solid #fbf6f026;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
   color: #fbf6f0;
 }
 .studio__facts li:last-child {
@@ -454,7 +454,7 @@
 }
 .studio__link {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   color: #f0c9a6;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -465,8 +465,8 @@
     padding: 72px 48px;
   }
   .studio__text h2 {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
   }
 }
 
@@ -516,14 +516,14 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 44px;
-  line-height: 52px;
+  font-size: 2.75rem;
+  line-height: 3.25rem;
   color: #fbf6f0;
 }
 .material__text p {
   margin: 0;
-  font-size: 18px;
-  line-height: 29px;
+  font-size: 1.125rem;
+  line-height: 1.8125rem;
   color: #fbf6f0;
 }
 .material__link {
@@ -532,7 +532,7 @@
   gap: 6px;
   min-height: 44px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #f0c9a6;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -549,8 +549,8 @@
     bottom: 40px;
   }
   .material__text h2 {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
   }
 }
 @media (max-width: 768px) {
@@ -574,12 +574,12 @@
     gap: 12px;
   }
   .material__text h2 {
-    font-size: 30px;
-    line-height: 36px;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
   }
   .material__text p {
-    font-size: 16px;
-    line-height: 25px;
+    font-size: 1rem;
+    line-height: 1.5625rem;
   }
 }
 
@@ -602,17 +602,17 @@
     max-width: none;
   }
   .studio__text h2 {
-    font-size: 30px;
-    line-height: 36px;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
   }
   .studio__text p {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 1rem;
+    line-height: 1.625rem;
   }
   .studio__facts li {
     padding: 12px 0;
-    font-size: 15px;
-    line-height: 22px;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
   }
   .studio__link {
     display: inline-flex;

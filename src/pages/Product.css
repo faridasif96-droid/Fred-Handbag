@@ -66,8 +66,8 @@
   color: var(--pt-label, var(--accent-text));
   font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -75,8 +75,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 56px;
-  line-height: 68px;
+  font-size: 3.5rem;
+  line-height: 4.25rem;
   color: var(--ink);
 }
 .product__pricerow {
@@ -87,15 +87,15 @@
 .product__price {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 2rem;
+  line-height: 2.5rem;
   color: var(--espresso);
 }
 
 .product__desc {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -120,7 +120,7 @@
   margin-bottom: 12px;
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -136,13 +136,17 @@
   background: var(--swatch);
   /* Edge in the text colour, so dark swatches (Black) stay visible on a dark page too */
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 160ms var(--ease-out), box-shadow 0.15s ease;
 }
 /* Mouse only: a tap on a phone would leave it stuck mid-hover */
 @media (hover: hover) and (pointer: fine) {
   .swatch:hover {
     transform: scale(1.08);
   }
+}
+/* Press feedback, on touch too; after the hover rule so a press wins over the lift */
+.swatch:active {
+  transform: scale(0.97);
 }
 .swatch.is-active {
   /* Offset ring in the text colour: reads on light and dark grounds alike */
@@ -176,8 +180,8 @@
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--border), 0 8px 20px -12px #3d1f0d40;
   font-family: var(--font-ui);
-  font-size: 15px;
-  line-height: 21px;
+  font-size: 0.9375rem;
+  line-height: 1.3125rem;
   color: var(--ink);
   animation: added-in 0.4s var(--ease-out);
 }
@@ -202,7 +206,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
@@ -250,15 +254,15 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
   color: var(--white);
 }
 .f-card__body p {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   color: #f5e6da;
   opacity: 0.8;
 }
@@ -295,8 +299,8 @@
     flex-basis: 440px;
   }
   .product__titleblock h1 {
-    font-size: 44px;
-    line-height: 54px;
+    font-size: 2.75rem;
+    line-height: 3.375rem;
   }
   .product__features {
     padding-inline: 48px;
@@ -318,21 +322,21 @@
     gap: 28px;
   }
   .product__titleblock h1 {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
   }
   .product__price {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .product__desc {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .product__buyrow {
     gap: 12px;
   }
   .product .btn--lg {
-    height: 56px;
-    font-size: 19px;
+    min-height: 56px;
+    font-size: 1.1875rem;
   }
   .product__features {
     padding: 40px 32px 0;
@@ -345,7 +349,7 @@
     padding: 18px;
   }
   .f-card__body h2 {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 }
 
@@ -386,19 +390,19 @@
     gap: 8px;
   }
   .product__titleblock h1 {
-    font-size: 32px;
-    line-height: 38px;
+    font-size: 2rem;
+    line-height: 2.375rem;
     letter-spacing: -0.01em;
   }
   .product__price {
     font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 22px;
+    font-size: 1.375rem;
     color: var(--espresso);
   }
   .product__desc {
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--grey-cool);
   }
@@ -444,9 +448,9 @@
   }
   .product__add,
   .product__buy {
-    height: 56px;
+    min-height: 56px;
     border-radius: 28px;
-    font-size: 18px;
+    font-size: 1.125rem;
     letter-spacing: 0;
     filter: drop-shadow(0 4px 4px #0000001a);
   }
@@ -474,7 +478,7 @@
     padding: 16px 0;
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 16px;
+    font-size: 1rem;
     text-transform: uppercase;
     color: var(--ink-strong);
     text-align: left;
@@ -487,7 +491,7 @@
     transform: rotate(180deg);
   }
   .acc__body {
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--grey-cool);
   }
@@ -513,15 +517,15 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 40px;
-  line-height: 48px;
+  font-size: 2.5rem;
+  line-height: 3rem;
   color: var(--ink);
 }
 .recs__all {
   flex-shrink: 0;
   white-space: nowrap;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--ink);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
@@ -567,18 +571,18 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
   color: var(--ink);
 }
 .rec-card__body span {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--cocoa);
 }
 .rec-card__cta {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
   transition: transform 0.25s var(--ease-out);
 }
@@ -597,8 +601,8 @@
     gap: 24px;
   }
   .recs__head h2 {
-    font-size: 34px;
-    line-height: 42px;
+    font-size: 2.125rem;
+    line-height: 2.625rem;
   }
 }
 
@@ -613,11 +617,11 @@
   }
 
   .recs__head h2 {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 1.625rem;
+    line-height: 2rem;
   }
   .recs__all {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .recs__list {
     display: flex;
@@ -636,11 +640,11 @@
     scroll-snap-align: start;
   }
   .rec-card__body h3 {
-    font-size: 19px;
-    line-height: 24px;
+    font-size: 1.1875rem;
+    line-height: 1.5rem;
   }
   .rec-card__body span {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }
 
@@ -675,8 +679,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 40px;
-  line-height: 48px;
+  font-size: 2.5rem;
+  line-height: 3rem;
   color: var(--ink);
 }
 .pdetails__grid {
@@ -697,8 +701,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
   color: var(--ink);
 }
 .pd-size__img {
@@ -727,13 +731,13 @@
   color: var(--accent-text);
 }
 .pd-size__stats dt {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--grey-cool);
 }
 .pd-size__stats dd {
   margin: 0;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--ink);
 }
 .pd-size__note {
@@ -741,7 +745,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--border);
   text-align: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 .pd-specs dl {
@@ -753,8 +757,8 @@
   gap: 16px;
   padding-block: 12px;
   border-bottom: 1px solid var(--border);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 .pd-specs dt {
   flex-shrink: 0;
@@ -768,7 +772,7 @@
 }
 .pd-specs p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -779,8 +783,8 @@
     padding-inline: 48px;
   }
   .pdetails__head h2 {
-    font-size: 34px;
-    line-height: 42px;
+    font-size: 2.125rem;
+    line-height: 2.625rem;
   }
 }
 
@@ -797,8 +801,8 @@
   }
 
   .pdetails__head h2 {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 1.625rem;
+    line-height: 2rem;
   }
   .pdetails__grid {
     grid-template-columns: 1fr;
@@ -825,7 +829,7 @@
 }
 .pd-delivery__title {
   font-weight: 700;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--grey-cool);
@@ -842,8 +846,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
   color: var(--ink);
 }
 .pd-delivery svg {
@@ -856,7 +860,7 @@
   align-items: center;
   min-height: 44px; /* each link its own full tap area, so stacked links never overlap */
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -877,8 +881,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 40px;
-  line-height: 48px;
+  font-size: 2.5rem;
+  line-height: 3rem;
   color: var(--ink);
 }
 .pclose__grid {
@@ -922,8 +926,8 @@
     padding-inline: 48px;
   }
   .pclose h2 {
-    font-size: 34px;
-    line-height: 42px;
+    font-size: 2.125rem;
+    line-height: 2.625rem;
   }
 }
 @media (max-width: 768px) {
@@ -932,8 +936,8 @@
     gap: 20px;
   }
   .pclose h2 {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 1.625rem;
+    line-height: 2rem;
   }
   .pclose__grid {
     gap: 12px;
@@ -1028,8 +1032,8 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 1.5rem;
+  line-height: 2rem;
   color: var(--pt-tagline);
 }
 
@@ -1045,8 +1049,8 @@
 .story-band__persona {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: 0.8125rem;
+  line-height: 1rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--pt-band-muted);
@@ -1057,8 +1061,8 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 34px;
-  line-height: 46px;
+  font-size: 2.125rem;
+  line-height: 2.875rem;
   color: var(--pt-band-text);
 }
 .story-band__rule {
@@ -1075,8 +1079,8 @@
     padding: 56px 48px;
   }
   .story-band__quote {
-    font-size: 28px;
-    line-height: 38px;
+    font-size: 1.75rem;
+    line-height: 2.375rem;
   }
 }
 
@@ -1093,20 +1097,20 @@
   }
   .product__tagline {
     margin: 0;
-    font-size: 19px;
-    line-height: 26px;
+    font-size: 1.1875rem;
+    line-height: 1.625rem;
   }
   .story-band {
     gap: 14px;
     padding: 40px 28px;
   }
   .story-band__persona {
-    font-size: 11px;
-    line-height: 14px;
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
   }
   .story-band__quote {
-    font-size: 21px;
-    line-height: 30px;
+    font-size: 1.3125rem;
+    line-height: 1.875rem;
   }
   .story-band__rule {
     width: 40px;
@@ -1182,19 +1186,19 @@
 }
 .add-bar strong {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .add-bar small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--grey-cool);
 }
 .add-bar__btn {
   flex: 1;
-  height: 48px;
+  min-height: 48px;
   border-radius: 24px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 @media (max-width: 768px) {
   .add-bar {
@@ -1210,8 +1214,8 @@
 /* How many more of this colour fit under the 10-per-bag limit */
 .product__room {
   margin: 10px 0 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--ink-soft);
 }
 .product__add:disabled {

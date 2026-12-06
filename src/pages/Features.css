@@ -24,8 +24,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 64px;
-  line-height: 72px;
+  font-size: 4rem;
+  line-height: 4.5rem;
   color: var(--ink);
 }
 .promise-hero h1 i,
@@ -35,8 +35,8 @@
 .promise-hero p {
   margin: 0;
   max-width: 540px;
-  font-size: 20px;
-  line-height: 30px;
+  font-size: 1.25rem;
+  line-height: 1.875rem;
   color: var(--ink-soft);
 }
 .promise-facts {
@@ -57,13 +57,13 @@
 .promise-facts strong {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 30px;
-  line-height: 36px;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
   color: var(--ink);
 }
 .promise-facts span {
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   color: var(--ink-soft);
 }
 .promise-hero__photo {
@@ -89,8 +89,8 @@
   margin: 0 0 48px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 44px;
-  line-height: 52px;
+  font-size: 2.75rem;
+  line-height: 3.25rem;
   color: var(--ink);
 }
 .promise-cards__grid {
@@ -111,22 +111,22 @@
 .promise-card__value {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 40px;
-  line-height: 44px;
+  font-size: 2.5rem;
+  line-height: 2.75rem;
   color: var(--accent-text);
 }
 .promise-card h3 {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24px;
-  line-height: 30px;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
   color: var(--ink);
 }
 .promise-card > p {
   margin: 0;
-  font-size: 16px;
-  line-height: 25px;
+  font-size: 1rem;
+  line-height: 1.5625rem;
   color: var(--ink-soft);
 }
 .promise-card__steps {
@@ -144,8 +144,8 @@
   gap: 12px;
   padding: 12px 0;
   border-top: 1px solid var(--border);
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   color: var(--ink);
 }
 .promise-card__steps li::before {
@@ -159,7 +159,7 @@
   background: var(--orange);
   color: var(--white);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .promise-card__action {
   display: inline-flex;
@@ -167,7 +167,7 @@
   gap: 8px;
   min-height: 44px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -201,13 +201,13 @@
   margin: 0 0 28px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 40px;
-  line-height: 48px;
+  font-size: 2.5rem;
+  line-height: 3rem;
   color: var(--ink);
 }
 .promise-cover__text h3 {
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -225,13 +225,13 @@
   gap: 16px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: var(--ink);
 }
 .promise-cover__list strong {
   flex: none;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--ok);
 }
 .promise-cover__list--not li {
@@ -239,8 +239,8 @@
 }
 .promise-cover__note {
   margin: 0;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
   color: var(--ink-soft);
 }
 .promise-cover__note a {
@@ -271,14 +271,14 @@
   margin: 0 0 8px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
   color: var(--ink);
 }
 .promise-materials__list p {
   margin: 0;
-  font-size: 16px;
-  line-height: 25px;
+  font-size: 1rem;
+  line-height: 1.5625rem;
   color: var(--ink-soft);
 }
 .promise-materials__more {
@@ -305,8 +305,8 @@
 .promise-close > p {
   margin: -12px 0 0;
   max-width: 560px;
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
   color: #fbf6f0cc;
 }
 .promise-close h2 {
@@ -314,8 +314,8 @@
   max-width: 760px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 52px;
-  line-height: 60px;
+  font-size: 3.25rem;
+  line-height: 3.75rem;
   color: #fbf6f0;
 }
 .promise-close__actions {
@@ -345,8 +345,8 @@
     min-height: 0;
   }
   .promise-hero h1 {
-    font-size: 48px;
-    line-height: 56px;
+    font-size: 3rem;
+    line-height: 3.5rem;
   }
   .promise-cards,
   .promise-cover,
@@ -362,15 +362,15 @@
   .promise-cards > h2,
   .promise-materials > h2,
   .promise-cover__text h2 {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
   }
   .promise-close {
     padding: 96px 48px;
   }
   .promise-close h2 {
-    font-size: 42px;
-    line-height: 50px;
+    font-size: 2.625rem;
+    line-height: 3.125rem;
   }
 }
 
@@ -391,8 +391,8 @@
   }
   /* Smaller figures on phones so "Stitching for life" stays on one line */
   .promise-card__value {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: 1.75rem;
+    line-height: 2.125rem;
   }
   .promise-cover__photo {
     aspect-ratio: 4 / 3;
@@ -402,12 +402,12 @@
     gap: 24px;
   }
   .promise-hero h1 {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
   }
   .promise-hero p {
-    font-size: 17px;
-    line-height: 26px;
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
   }
   .promise-facts {
     grid-template-columns: 1fr;
@@ -420,8 +420,8 @@
   }
   .promise-facts strong {
     flex: 0 0 96px;
-    font-size: 24px;
-    line-height: 30px;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
   }
   .promise-hero__photo {
     aspect-ratio: 4 / 5;
@@ -430,15 +430,15 @@
   .promise-materials > h2,
   .promise-cover__text h2 {
     margin-bottom: 28px;
-    font-size: 30px;
-    line-height: 38px;
+    font-size: 1.875rem;
+    line-height: 2.375rem;
   }
   .promise-close {
     padding: 72px 24px 80px;
   }
   .promise-close h2 {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: 2rem;
+    line-height: 2.5rem;
   }
   .promise-close__actions {
     flex-direction: column;

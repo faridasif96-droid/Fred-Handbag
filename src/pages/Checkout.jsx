@@ -4,6 +4,7 @@ import BackPill from '../components/BackPill.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
 import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
+import { plural } from '../utils/plural.js';
 import './Checkout.css';
 
 // Review and pay: the member's saved address and card are used, so there is nothing to type.
@@ -342,7 +343,7 @@ export default function Checkout() {
 
           {unavailable > 0 && (
             <p className="pay-card__blocked" role="alert">
-              {unavailable === 1 ? 'One bag in your order is' : `${unavailable} bags in your order are`} no longer available.{' '}
+              {plural(unavailable, { one: 'One bag in your order is', other: `${unavailable} bags in your order are` })} no longer available.{' '}
               <Link to="/cart">Update your cart</Link> to continue.
             </p>
           )}

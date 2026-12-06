@@ -40,8 +40,8 @@
   --font-ui: var(--font-sans);
   --font-display: var(--font-serif);
   /* One page-title size along the shopping flow (cart, checkout, confirmation, order, account) */
-  --title-size: 44px;
-  --title-line: 52px;
+  --title-size: 2.75rem;
+  --title-line: 3.25rem;
   --title-weight: 600;
 
   --page-x: 80px;
@@ -215,13 +215,13 @@ input {
   cursor: not-allowed;
 }
 .btn--lg {
-  height: 65px;
-  font-size: 24px;
+  min-height: 65px;
+  font-size: 1.5rem;
   padding-inline: 32px;
 }
 .btn--md {
-  height: 47px;
-  font-size: 16px;
+  min-height: 47px;
+  font-size: 1rem;
   padding-inline: 24px;
 }
 .btn--orange {
@@ -249,12 +249,12 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
+  min-height: 56px;
   padding-inline: 28px;
   border-radius: 999px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   position: relative;
   transition: filter 0.2s ease, transform 0.25s var(--ease-out);
 }
@@ -310,7 +310,11 @@ input {
   place-items: center;
   color: var(--ink);
   border-radius: 6px;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 160ms var(--ease-out);
+}
+/* Press feedback that touch screens see too (the custom cursor only answers a mouse) */
+.qty button:not([aria-disabled='true']):active {
+  transform: scale(0.97);
 }
 .qty button:hover:not(:disabled):not([aria-disabled='true']) {
   background: #0000000a;
@@ -329,7 +333,7 @@ input {
   font-variant-numeric: tabular-nums;
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* ---------- Accessibility ---------- */
@@ -353,8 +357,8 @@ input {
 
 @media (max-width: 768px) {
   :root {
-    --title-size: 32px;
-    --title-line: 40px;
+    --title-size: 2rem;
+    --title-line: 2.5rem;
   }
 }
 
@@ -505,13 +509,13 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 44px;
+  min-height: 44px;
   padding: 0;
   background: none;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
   letter-spacing: 0.02em;
   color: var(--ink);
   transition: color 0.2s ease, transform 0.2s var(--ease-out);
@@ -582,17 +586,17 @@ input {
 @media (max-width: 768px) {
   /* Phone: one Back size on every page (cart, order and checkout's "Back to cart") */
   .back-pill--compact {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .back-pill--compact svg {
     width: 22px;
     height: 22px;
   }
   .back-pill--phone {
-    height: 44px;
+    min-height: 44px;
     margin-top: 8px;
-    font-size: 16px;
-    line-height: 20px;
+    font-size: 1rem;
+    line-height: 1.25rem;
     color: var(--ink-strong);
   }
   .back-pill--phone svg {

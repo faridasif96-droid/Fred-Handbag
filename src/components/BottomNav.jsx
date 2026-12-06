@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
+import { plural } from '../utils/plural.js';
 import './BottomNav.css';
 
 const icon = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
@@ -57,7 +58,7 @@ export default function BottomNav() {
           to={to}
           className={`bottom-nav__item${on ? ' is-active' : ''}`}
           aria-current={on ? 'page' : undefined}
-          aria-label={to === '/cart' && count ? `Cart, ${count} item${count === 1 ? '' : 's'}` : undefined}
+          aria-label={to === '/cart' && count ? `Cart, ${count} ${plural(count, { one: 'item', other: 'items' })}` : undefined}
         >
           <span className="bottom-nav__icon">
             <Icon />

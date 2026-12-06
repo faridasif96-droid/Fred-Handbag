@@ -46,12 +46,12 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 56px;
-  line-height: 64px;
+  font-size: 3.5rem;
+  line-height: 4rem;
   letter-spacing: -0.01em;
 }
 h1.chapter__title {
-  font-size: clamp(48px, 4.4vw, 64px);
+  font-size: clamp(3rem, 4.4vw, 4rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -98,7 +98,7 @@ h1.chapter__title {
 .about-hero__intro p {
   margin: 0;
   max-width: 600px;
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -135,8 +135,8 @@ h1.chapter__title {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 52px;
-  line-height: 62px;
+  font-size: 3.25rem;
+  line-height: 3.875rem;
   letter-spacing: -0.01em;
 }
 .about-pillars {
@@ -170,12 +170,12 @@ h1.chapter__title {
   margin: 0 0 8px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 1.625rem;
+  line-height: 2rem;
 }
 .about-pillar p {
   margin: 0;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: #ffffffd9;
 }
@@ -200,7 +200,7 @@ h1.chapter__title {
   max-width: 960px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 42px;
+  font-size: 2.625rem;
   line-height: 1.4;
   color: var(--white);
 }
@@ -210,8 +210,8 @@ h1.chapter__title {
   box-shadow: 0 12px 24px -8px #00000066;
   font-style: normal;
   font-weight: 700;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--white);
@@ -235,7 +235,7 @@ h1.chapter__title {
   flex-shrink: 0;
   padding-bottom: 4px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   letter-spacing: 0.04em;
   color: var(--ink);
   border-bottom: 1px solid transparent;
@@ -289,13 +289,13 @@ h1.chapter__title {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24px;
-  line-height: 30px;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
   color: var(--ink);
 }
 .about-icon__price {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--accent-text);
 }
 /* "Shop now →", same as the homepage's handpicked cards */
@@ -303,7 +303,7 @@ h1.chapter__title {
   margin-top: 6px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-text);
 }
 .about-icon__cta span {
@@ -331,12 +331,12 @@ h1.chapter__title {
   margin: 0 0 12px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 48px;
-  line-height: 58px;
+  font-size: 3rem;
+  line-height: 3.625rem;
 }
 .about-cta p {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   opacity: 0.9;
 }
 .about-cta__link {
@@ -356,7 +356,7 @@ h1.chapter__title {
   box-shadow: 5px 4px 4px #00000040, 0 4px 4px #00000040;
   color: var(--accent-text);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   transition: transform 0.15s ease;
 }
 /* Mouse only: a tap on a phone would leave it stuck mid-hover */
@@ -376,7 +376,7 @@ h1.chapter__title {
     padding-left: 48px;
   }
   .about-hero__intro p {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .about-hero__photo {
     width: 340px;
@@ -389,11 +389,11 @@ h1.chapter__title {
     padding-right: 48px;
   }
   .chapter__title {
-    font-size: 44px;
-    line-height: 52px;
+    font-size: 2.75rem;
+    line-height: 3.25rem;
   }
   h1.chapter__title {
-    font-size: 48px;
+    font-size: 3rem;
   }
   .about-craft__body {
     padding-inline: 48px;
@@ -403,8 +403,8 @@ h1.chapter__title {
     width: 340px;
   }
   .about-craft__headline {
-    font-size: 40px;
-    line-height: 48px;
+    font-size: 2.5rem;
+    line-height: 3rem;
   }
   .about-icons__head {
     padding-right: 48px;
@@ -448,15 +448,15 @@ h1.chapter__title {
 
   .chapter__title,
   h1.chapter__title {
-    font-size: 34px;
-    line-height: 40px;
+    font-size: 2.125rem;
+    line-height: 2.5rem;
   }
   .about-hero__intro {
     padding-inline: 24px;
     gap: 20px;
   }
   .about-hero__intro p {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .about-hero__photo {
     width: min(300px, 80vw);
@@ -481,8 +481,8 @@ h1.chapter__title {
     gap: 24px;
   }
   .about-craft__headline {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: 2rem;
+    line-height: 2.5rem;
   }
   .about-pillar {
     gap: 18px;
@@ -497,11 +497,11 @@ h1.chapter__title {
     height: 22px;
   }
   .about-pillar h4 {
-    font-size: 21px;
-    line-height: 28px;
+    font-size: 1.3125rem;
+    line-height: 1.75rem;
   }
   .about-pillar p {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .about-quote {
@@ -509,10 +509,10 @@ h1.chapter__title {
     gap: 28px;
   }
   .about-quote blockquote {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .about-quote cite {
-    font-size: 12px;
+    font-size: 0.75rem;
     padding: 12px 18px;
   }
 
@@ -553,8 +553,8 @@ h1.chapter__title {
     padding: 56px 24px;
   }
   .about-cta h2 {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: 2rem;
+    line-height: 2.5rem;
   }
 }
 
@@ -580,8 +580,8 @@ h1.chapter__title {
     padding: 36px 72px 44px 120px;
   }
   .about-hero h1.chapter__title {
-    font-size: 72px;
-    line-height: 80px;
+    font-size: 4.5rem;
+    line-height: 5rem;
     color: #f5f0ebf7;
   }
   .about-hero__photo {
@@ -600,10 +600,10 @@ h1.chapter__title {
   box-shadow: inset 0 0 0 1.5px #f0c9a6;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: #f0c9a6;
 }
 .about-steps .about-pillar h4 {
-  font-size: 24px;
-  line-height: 30px;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
 }

@@ -7,6 +7,7 @@ import { formatPrice, shippingLabel } from '../data/products.js';
 import { addressLines, cardLabel, findOrder, orderDate, useCancellations, useReturns } from '../utils/orders.js';
 import { shortDate } from '../components/OrderTracker.jsx';
 import './Confirmation.css';
+import { plural } from '../utils/plural.js';
 
 /** After a change, move focus to what changed so keyboard and screen-reader users keep their place. */
 const focusSoon = (selector) => setTimeout(() => document.querySelector(selector)?.focus(), 60);
@@ -157,11 +158,11 @@ export default function Order() {
             onClick={() => {
               order.lines.forEach((l) => add(l.id.split('__')[0], l.color, l.qty));
               navigate('/cart', {
-                state: { notice: `Added ${bagCount === 1 ? 'the bag' : `${bagCount} bags`} from order ${order.number} to your cart.` },
+                state: { notice: `Added ${plural(bagCount, { one: 'the bag', other: `${bagCount} bags` })} from order ${order.number} to your cart.` },
               });
             }}
           >
-            {isCancelled ? (bagCount === 1 ? 'Add it back to cart' : 'Add these back to cart') : 'Buy again'}
+            {isCancelled ? plural(bagCount, { one: 'Add it back to cart', other: 'Add these back to cart' }) : 'Buy again'}
           </button>
         )}
         {!delivered && !isCancelled && (
@@ -204,7 +205,7 @@ export default function Order() {
           ) : canReturn ? (
             confirmReturn ? (
               <div className="order-return__confirm">
-                <p>Return {bagCount === 1 ? 'this bag' : `these ${bagCount} bags`} for a full refund? It needs to be unused and in its dust bag.</p>
+                <p>Return {plural(bagCount, { one: 'this bag', other: `these ${bagCount} bags` })} for a full refund? It needs to be unused and in its dust bag.</p>
                 <button
                   type="button"
                   className="confirm__btn confirm__btn--primary"

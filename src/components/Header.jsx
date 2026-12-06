@@ -4,6 +4,7 @@ import Logo from './Logo.jsx';
 import { CartIcon } from './Icons.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useSaved } from '../utils/orders.js';
+import { plural } from '../utils/plural.js';
 import './Header.css';
 
 const DESKTOP_LINKS = [
@@ -105,7 +106,7 @@ export default function Header() {
           </svg>
           {saved.length > 0 && <span className="site-nav__badge">{cap(saved.length)}</span>}
         </Link>
-        <NavLink to="/cart" className="site-nav__cart" aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}>
+        <NavLink to="/cart" className="site-nav__cart" aria-label={`Cart, ${count} ${plural(count, { one: 'item', other: 'items' })}`}>
           <CartIcon />
           {badge}
         </NavLink>

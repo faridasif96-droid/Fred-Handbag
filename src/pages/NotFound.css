@@ -19,8 +19,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 44px;
-  line-height: 52px;
+  font-size: 2.75rem;
+  line-height: 3.25rem;
   color: var(--ink);
 }
 /* The italic answer starts its own line, so "wandered off." never splits across the break */
@@ -30,8 +30,8 @@
 }
 .notfound__head p {
   margin: 0;
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 1.125rem;
+  line-height: 1.6875rem;
   color: var(--ink-soft);
 }
 .notfound__actions {
@@ -94,7 +94,7 @@
   margin-top: 8px;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 .notfound__price {
   font-variant-numeric: tabular-nums;
@@ -107,21 +107,21 @@
     gap: 32px;
   }
   .notfound__head h1 {
-    font-size: 30px;
-    line-height: 38px;
+    font-size: 1.875rem;
+    line-height: 2.375rem;
   }
   .notfound__head p {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
   .notfound__picks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
   .notfound__name {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .notfound__price {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 }

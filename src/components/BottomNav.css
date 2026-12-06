@@ -67,8 +67,8 @@
 .bottom-nav__label {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 11px;
-  line-height: 13px;
+  font-size: 0.6875rem;
+  line-height: 0.8125rem;
   letter-spacing: 0.02em;
 }
 
@@ -84,9 +84,9 @@
   box-shadow: 0 0 0 2px var(--surface);
   color: var(--white);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 1.125rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
   animation: badge-pop 0.35s var(--ease-out);

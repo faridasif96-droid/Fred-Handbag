@@ -17,8 +17,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 56px;
-  line-height: 64px;
+  font-size: 3.5rem;
+  line-height: 4rem;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -30,7 +30,7 @@
 .collection__head p {
   margin: 0;
   max-width: 560px;
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.5;
   color: var(--grey-cool);
 }
@@ -101,8 +101,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 24px;
-  line-height: 30px;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
   color: var(--ink);
 }
 .c-card__meta {
@@ -112,8 +112,8 @@
 }
 .c-card__price {
   font-weight: 600;
-  font-size: 18px;
-  line-height: 22px;
+  font-size: 1.125rem;
+  line-height: 1.375rem;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -122,8 +122,8 @@
   border: 1px solid currentColor;
   border-radius: 4px;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-text);
@@ -139,11 +139,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
+  min-height: 48px;
   border-radius: 24px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   white-space: nowrap;
   transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out), filter 0.2s ease;
 }
@@ -191,8 +191,8 @@
     gap: 48px 28px;
   }
   .collection__head h1 {
-    font-size: 46px;
-    line-height: 54px;
+    font-size: 2.875rem;
+    line-height: 3.375rem;
   }
 }
 
@@ -202,14 +202,14 @@
     gap: 12px;
   }
   .collection__head h1 {
-    font-size: 34px;
-    line-height: 40px;
+    font-size: 2.125rem;
+    line-height: 2.5rem;
   }
   .collection__rule {
     width: 60px;
   }
   .collection__head p {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .collection__grid {
     grid-template-columns: 1fr;
@@ -217,10 +217,10 @@
     padding: 0 24px 60px;
   }
   .c-card__body h2 {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .c-card__price {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .c-card:hover,
   .c-card:hover .c-card__img {
@@ -228,7 +228,7 @@
   }
   .c-card__cta,
   .c-card__add {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 

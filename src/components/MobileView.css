@@ -40,7 +40,7 @@ html.in-mobile-frame::-webkit-scrollbar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
   background: var(--surface);
@@ -48,7 +48,7 @@ html.in-mobile-frame::-webkit-scrollbar {
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 0.9375rem;
   transition: transform 0.15s ease;
 }
 /* Hover shadow on a layer that fades in, not an animated box-shadow */
