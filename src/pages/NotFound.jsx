@@ -4,7 +4,7 @@ import { formatPrice, fullName, products } from '../data/products.js';
 import './NotFound.css';
 
 // A wrong turn still ends somewhere useful: three bags and the way back.
-const PICKS = ['artisan-carryall', 'riviera-clutch', 'monaco-hobo'].map((s) => products.find((p) => p.slug === s)).filter(Boolean);
+const PICKS = ['artisan-mini', 'riviera-clutch', 'monaco-hobo'].map((s) => products.find((p) => p.slug === s)).filter(Boolean);
 
 export default function NotFound() {
   useEffect(() => {

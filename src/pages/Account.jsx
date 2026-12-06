@@ -433,11 +433,19 @@ function Saved() {
     return (
       <>
         {undo}
-        <div className="profile-card profile-card--empty" data-reveal>
-          <p>
-            Tap the heart on any bag to keep it here. <Link to="/collection">Browse the collection</Link>
-          </p>
-        </div>
+        {/* Same empty-state pattern as the cart: icon, heading, one line, one action */}
+        <section className="saved-empty" data-reveal aria-labelledby="saved-empty-title">
+          <span className="saved-empty__icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" />
+            </svg>
+          </span>
+          <h2 id="saved-empty-title">No saved bags yet</h2>
+          <p>Tap the heart on any bag to keep it here.</p>
+          <Link to="/collection" className="pill pill--orange saved-empty__cta">
+            Browse the collection
+          </Link>
+        </section>
       </>
     );
   }
@@ -486,14 +494,15 @@ function Saved() {
   );
 }
 
+// Country comes before the address lines: it decides whether a state is asked for and how
 const ADDRESS_FIELDS = [
   ['name', 'Recipient name', 'name'],
+  ['country', 'Country', 'country-name'],
   ['address', 'Street address', 'address-line1'],
   ['address2', 'Apt / suite (optional)', 'address-line2'],
   ['city', 'City', 'address-level2'],
   ['region', 'State / province', 'address-level1'],
   ['postcode', 'ZIP / postcode', 'postal-code'],
-  ['country', 'Country', 'country-name'],
 ];
 
 // US states (and DC), offered as a list so the state can't be mistyped
@@ -507,7 +516,7 @@ const US_STATES = Object.entries({
   VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 }).sort((a, b) => a[1].localeCompare(b[1]));
 
-const REQUIRED = { name: 'recipient name', address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode', country: 'country' };
+const REQUIRED = { name: 'recipient name', country: 'country', address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode' };
 /** Countries whose addresses need a state or province */
 const NEEDS_REGION = { 'United States': 'state', Canada: 'province', Australia: 'state or territory' };
 

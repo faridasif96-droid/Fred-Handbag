@@ -28,7 +28,7 @@ const PERKS = [
 ];
 
 // Shown when the cart is empty: the bestsellers
-const EMPTY_RECS = ['artisan-carryall', 'soho-tote', 'riviera-clutch'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
+const EMPTY_RECS = ['artisan-mini', 'soho-tote', 'riviera-clutch'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
 const BagIcon = () => (
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -23,7 +23,9 @@
   line-height: 52px;
   color: var(--ink);
 }
+/* The italic answer starts its own line, so "wandered off." never splits across the break */
 .notfound__head h1 i {
+  display: block;
   font-weight: 400;
 }
 .notfound__head p {

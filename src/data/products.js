@@ -5,7 +5,7 @@ const spinFrames = (slug) => ['000', '045', '090', '135', '180', '225', '270', '
 
 export const products = [
   {
-    slug: 'artisan-carryall',
+    slug: 'artisan-mini',
     // Page personality: colour mood, tagline and story band on the product page
     personality: {
       persona: 'The Heritage Classic',
@@ -29,7 +29,8 @@ export const products = [
     description:
       'Cut from full-grain Tuscan calfskin and stitched by hand in our Florence studio, the Artisan Mini is a compact top-handle bag: a structured flap, a reinforced base and brushed-silver hardware. It holds a phone, cards and keys. The leather ages into a rich, personal patina.',
     colors: [
-      { name: 'Tan', hex: '#C4622D', image: img('variant-artisan-carryall-tan-studio.png') },
+      // Tan swatches (Artisan, Soho, Monaco) are the cognac sampled from their tan photos; Paris has its own camel
+      { name: 'Tan', hex: '#A95C2D', image: img('variant-artisan-carryall-tan-studio.png') },
       { name: 'Espresso', hex: '#2D1409', image: img('variant-artisan-carryall-espresso-studio.png') },
       { name: 'Black', hex: '#141414', image: img('variant-artisan-carryall-black-studio.png') },
     ],
@@ -76,7 +77,7 @@ export const products = [
     colors: [
       { name: 'Black', hex: '#141414', image: img('variant-soho-tote-black.png') },
       { name: 'Espresso', hex: '#4A2C1D', image: img('variant-soho-tote-espresso.png') },
-      { name: 'Tan', hex: '#C4622D', image: img('variant-soho-tote-tan.png') },
+      { name: 'Tan', hex: '#A95C2D', image: img('variant-soho-tote-tan.png') },
     ],
     cutout: img('cutout-soho-tote.png'),
     spin: spinFrames('soho-tote'),
@@ -255,7 +256,7 @@ export const products = [
     colors: [
       { name: 'Brown', hex: '#5A3420' },
       { name: 'Black', hex: '#141414', image: img('variant-monaco-hobo-black.png') },
-      { name: 'Tan', hex: '#C4622D', image: img('variant-monaco-hobo-tan.png') },
+      { name: 'Tan', hex: '#A95C2D', image: img('variant-monaco-hobo-tan.png') },
     ],
     cutout: img('cutout-monaco-hobo.png'),
     spin: spinFrames('monaco-hobo'),
@@ -273,7 +274,11 @@ export const products = [
   },
 ];
 
-export const getProduct = (slug) => products.find((p) => p.slug === slug);
+// Old slugs that still resolve: bags renamed since a visitor saved, carted or bookmarked them.
+// The URL itself redirects (vercel.json, and a route in App.jsx); stored carts and saved bags are mapped on load.
+export const SLUG_ALIASES = { 'artisan-carryall': 'artisan-mini' };
+export const canonicalSlug = (slug) => SLUG_ALIASES[slug] ?? slug;
+export const getProduct = (slug) => products.find((p) => p.slug === canonicalSlug(slug));
 
 /** The photo for one colour of a product (falls back to the main product photo). */
 export const colorImage = (product, color) =>

@@ -217,7 +217,7 @@
 .help__search input:focus {
   outline: none;
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px #b3470026;
+  box-shadow: 0 0 0 3px #b3470059; /* strong enough to read as a focus ring on the cream page */
 }
 .help__search p {
   margin: 0;

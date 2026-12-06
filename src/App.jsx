@@ -135,6 +135,9 @@ export default function App() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/collection" element={<Collection />} />
+            {/* Renamed bag: the old address (bookmarks, links inside this app) lands on the new one.
+                vercel.json redirects it on the server too. */}
+            <Route path="/product/artisan-carryall" element={<Navigate to="/product/artisan-mini" replace />} />
             <Route path="/product/:slug" element={<Product />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />

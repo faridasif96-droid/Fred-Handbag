@@ -27,7 +27,7 @@ function ChapterBlock({ side = 'left', as: Tag = 'h2', children, ...rest }) {
 
 export default function About() {
   // Three bags the home page doesn't feature, so About shows different pieces
-  const icons = ['artisan-carryall', 'milano-satchel', 'monaco-hobo'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
+  const icons = ['artisan-mini', 'milano-satchel', 'monaco-hobo'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
   return (
     <div className="about">

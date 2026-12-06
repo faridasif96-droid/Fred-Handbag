@@ -136,11 +136,14 @@ input {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
-/* Dark grounds (the top bar and both footers) get a white focus outline instead of ink */
+/* Dark grounds (the top bar, both footers and the home page's leather and studio bands) get a white
+   focus outline instead of ink, which would vanish against them */
 .site-header :focus-visible,
 .copyright-footer :focus-visible,
 .brand-footer :focus-visible,
-.mobile-footer :focus-visible {
+.mobile-footer :focus-visible,
+.material__frame :focus-visible,
+.studio :focus-visible {
   outline-color: var(--white);
 }
 

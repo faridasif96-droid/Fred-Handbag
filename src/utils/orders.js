@@ -1,7 +1,7 @@
 // The signed-in member's orders, profile, saved bags and repair requests, kept in this browser
 // (front-end demo: no server).
 import { useSyncExternalStore } from 'react';
-import { colorThumb, formatPrice, fullName, getProduct } from '../data/products.js';
+import { canonicalSlug, colorThumb, formatPrice, fullName, getProduct } from '../data/products.js';
 
 const LAST_KEY = 'fred-last-order'; // this tab: lets a refreshed confirmation page still show the order
 const ORDERS_KEY = 'fred-orders'; // every order placed in this browser, newest first
@@ -90,7 +90,7 @@ const SAMPLE_ORDERS = [
     number: 'FD-2026-9182',
     placedAt: Date.now() - 12 * DAY,
     status: 'Delivered',
-    lines: [line('artisan-carryall', 'Espresso')],
+    lines: [line('artisan-mini', 'Espresso')],
   },
 ].map((o) => {
   const subtotal = o.lines.reduce((n, l) => n + l.price, 0);
@@ -142,6 +142,12 @@ function makeStore(key, fallback = []) {
 }
 
 const savedStore = makeStore(SAVED_KEY);
+// Saved bags stored under an old slug move to the current one
+{
+  const current = savedStore.get();
+  const migrated = Array.isArray(current) ? [...new Set(current.map(canonicalSlug))] : current;
+  if (Array.isArray(current) && migrated.join() !== current.join()) savedStore.set(migrated);
+}
 /** Bags the member has saved (by slug), plus a toggle, and a restore that puts an undone removal back in its place. */
 export function useSaved() {
   const saved = useSyncExternalStore(savedStore.subscribe, savedStore.get);

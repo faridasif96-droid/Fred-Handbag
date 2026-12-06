@@ -1,3 +1,6 @@
 {
+  "redirects": [
+    { "source": "/product/artisan-carryall", "destination": "/product/artisan-mini", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

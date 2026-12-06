@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
-import { getProduct, SHIPPING } from '../data/products.js';
+import { canonicalSlug, getProduct, SHIPPING } from '../data/products.js';
 import { cartFixture, isFixture } from '../dev/cartFixtures.js';
 
 const STORAGE_KEY = 'fred-cart';
@@ -63,7 +63,17 @@ function loadCart() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((i) => getProduct(i.slug)) : [];
+    if (!Array.isArray(parsed)) return [];
+    // Lines saved under a bag's old slug move to its current one (merged if both exist)
+    const lines = [];
+    parsed.filter((i) => getProduct(i.slug)).forEach((i) => {
+      const slug = canonicalSlug(i.slug);
+      const id = lineId(slug, i.color);
+      const same = lines.find((l) => l.id === id);
+      if (same) same.qty = Math.min(same.qty + i.qty, MAX_QTY);
+      else lines.push({ ...i, id, slug });
+    });
+    return lines;
   } catch {
     return [];
   }

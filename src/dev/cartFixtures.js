@@ -13,7 +13,7 @@ export const isFixture = (id) => FIXTURE_IDS.includes(id);
 export function cartFixture(id) {
   // Plausible future catalogue entries: the catalogue has no name or colour-name limit anywhere.
   const WEEKENDER = {
-    ...bySlug('artisan-carryall'),
+    ...bySlug('artisan-mini'),
     slug: 'florentine-weekender-duffle',
     name: 'The Florentine Weekender Duffle',
     shortName: 'Florentine Weekender Duffle',
@@ -38,7 +38,7 @@ export function cartFixture(id) {
     line(BEA, 'Ivory', 1), // one-word name
     line(bySlug('milano-satchel'), 'Black', 7), // colour with no photo: falls back
     line(bySlug('paris-crossbody'), 'Saddle', 2), // colour since discontinued
-    line(bySlug('artisan-carryall'), 'Espresso', 10),
+    line(bySlug('artisan-mini'), 'Espresso', 10),
     line(bySlug('soho-tote'), 'Tan', 10),
     line(bySlug('riviera-clutch'), 'Gold', 10),
     line(bySlug('monaco-hobo'), 'Brown', 10),

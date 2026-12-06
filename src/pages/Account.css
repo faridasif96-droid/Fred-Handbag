@@ -224,7 +224,7 @@
 .pfield input:focus {
   outline: none;
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px #b3470026;
+  box-shadow: 0 0 0 3px #b3470059; /* strong enough to read as a focus ring on the cream page */
 }
 
 .profile-msg {
@@ -598,6 +598,47 @@
   color: var(--ink-soft);
 }
 .atelier__intro a,
+/* Saved bags, empty: mirrors the cart's empty state (Cart.css .cart-empty) inside the account panel */
+.saved-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 32px 36px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), 0 16px 32px -20px #3d1f0d40;
+  text-align: center;
+}
+.saved-empty__icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #c4622d1f;
+  color: var(--rust);
+}
+.saved-empty h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--ink);
+}
+.saved-empty p {
+  margin: 0;
+  max-width: 380px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--grey);
+  text-wrap: balance;
+}
+.saved-empty__cta {
+  margin-top: 12px;
+}
 .profile-card--empty a {
   color: var(--accent-text);
   font-weight: 700;

@@ -365,9 +365,11 @@
     align-self: stretch;
     border-radius: 0;
   }
+  /* Near-square on phones, and taller on wider screens in this layout (up to 640px), so a square bag
+     photo is never cut to a strip: a fixed 400px height cropped off the handles at tablet widths */
   .product__image {
     aspect-ratio: auto;
-    height: 400px;
+    height: max(400px, min(100vw, 640px));
     border-radius: 0;
   }
   .product__back {
