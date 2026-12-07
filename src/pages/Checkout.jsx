@@ -151,8 +151,12 @@ export default function Checkout() {
         return;
       }
       const saved = saveOrder(order);
-      clear();
-      morphToReceipt(pressed, () => navigate('/confirmation', { state: { order: saved } }));
+      // The cart empties with the page change, so the morph starts from the checkout and its Pay button,
+      // never from the empty-cart state
+      morphToReceipt(pressed, () => {
+        clear();
+        navigate('/confirmation', { state: { order: saved } });
+      });
     }, 900);
   };
 

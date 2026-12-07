@@ -749,6 +749,14 @@ html.bag-lift::view-transition-group(site-header) {
   animation-duration: 480ms;
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
+/* The new page's header shows at once instead of cross-fading: where the two differ (the current-page
+   underline, the cart count, checkout's own bar) a cross-fade leaves a ghost of the old one */
+html.bag-lift::view-transition-old(site-header) {
+  display: none;
+}
+html.bag-lift::view-transition-new(site-header) {
+  animation: none;
+}
 /* The photo frame's colour-change underlay would show a second copy of the bag behind the moving one */
 html.bag-lift .product__media {
   background-image: none;
@@ -759,7 +767,7 @@ html.bag-lift .page-fade {
 }
 
 /* Add to cart (utils/flyToCart.js): the cart count holds its pop until the flying bag lands */
-html.cart-incoming .site-nav__cart .site-nav__badge,
+html.cart-incoming .site-nav__cart[href="/cart"] .site-nav__badge,
 html.cart-incoming .bottom-nav__badge {
   animation-play-state: paused;
 }
@@ -769,6 +777,7 @@ html.cart-incoming .bottom-nav__badge {
 .roll {
   display: inline-flex;
   font-variant-numeric: tabular-nums;
+  user-select: none; /* a copied price comes from the plain figure beside it, not the ten-digit strips */
 }
 .roll__cell {
   display: inline-block;
@@ -798,14 +807,15 @@ html.cart-incoming .bottom-nav__badge {
 /* Paying, finished (utils/payMorph.js): the pressed Pay button travels and narrows into the confirmation's
    round tick badge. The pair keeps the button's colour and clips to a shape that rounds from its 12px corners
    into the 60px circle; the label fades out at its own size (no squeeze) and the badge fades in as it lands */
+/* Ease-out: it covers most of the way early and arrives slowly, so it never sits over the order number below */
 html.pay-morph::view-transition-group(pay-receipt) {
   animation-duration: 560ms;
-  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
 }
 html.pay-morph::view-transition-image-pair(pay-receipt) {
   overflow: hidden;
   background: var(--orange);
-  animation: pay-receipt-shape 560ms cubic-bezier(0.5, 0, 0.2, 1) both;
+  animation: pay-receipt-shape 560ms cubic-bezier(0.3, 0, 0, 1) both;
 }
 @keyframes pay-receipt-shape {
   from {
@@ -826,4 +836,8 @@ html.pay-morph::view-transition-old(pay-receipt) {
 }
 html.pay-morph::view-transition-new(pay-receipt) {
   animation: 220ms ease-out 300ms both bag-lift-in;
+}
+/* The order number appears once the badge has landed above it */
+html.pay-morph::view-transition-new(pay-number) {
+  animation: 240ms ease-out 480ms both bag-lift-in;
 }

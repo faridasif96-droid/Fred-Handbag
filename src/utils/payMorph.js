@@ -35,6 +35,7 @@ export function morphToReceipt(pressed, go) {
   // instant reveals; pay-morph styles the button's own journey (global.css)
   root.classList.add('bag-lift', 'pay-morph');
   let badge = null;
+  let number = null;
 
   const vt = document.startViewTransition(async () => {
     button.style.viewTransitionName = '';
@@ -53,11 +54,15 @@ export function morphToReceipt(pressed, go) {
     if (badge) {
       badge.style.viewTransitionName = NAME;
       badge.dataset.morphed = ''; // skips the badge's own pop; the tick draws in instead
+      // The order number just below waits until the badge has landed (the button arrives from below, over it)
+      number = document.querySelector('.confirm__number');
+      if (number) number.style.viewTransitionName = 'pay-number';
     }
   });
   vt.ready.catch(() => {}); // an interrupted transition still lands on the confirmation
   vt.finished.finally(() => {
     if (badge) badge.style.viewTransitionName = '';
+    if (number) number.style.viewTransitionName = '';
     root.classList.remove('bag-lift', 'pay-morph');
   });
 }

@@ -25,7 +25,7 @@ function pictureOf(photo) {
 export function flyToCart(button) {
   if (!Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // The cart icon on screen: the header's on wider screens, the tab bar's on phones
-  const target = [document.querySelector('.site-nav__cart'), document.querySelector('.bottom-nav a[href="/cart"] .bottom-nav__icon')].find(
+  const target = [document.querySelector('.site-nav__cart[href="/cart"]'), document.querySelector('.bottom-nav a[href="/cart"] .bottom-nav__icon')].find(
     (el) => visible(el)
   );
   // The bag's photo: its card's, or on a bag's page the big photo
@@ -89,11 +89,13 @@ export function flyToCart(button) {
     ],
     timing
   );
-  // Falls toward the cart a little later than it moves across: the arc
+  // Up and down on a different easing to across: the arc. Down to a phone's tab bar it falls (slow, then
+  // fast); up to the header it rises and slows into the icon, so it arrives before it fades
+  const vertical = dy > 0 ? 'cubic-bezier(0.6, 0, 0.85, 0.5)' : 'cubic-bezier(0.2, 0.6, 0.35, 1)';
   drop.animate(
     [
       { transform: 'translateY(0)', offset: 0 },
-      { transform: 'translateY(0)', offset: LIFT, easing: 'cubic-bezier(0.6, 0, 0.85, 0.5)' },
+      { transform: 'translateY(0)', offset: LIFT, easing: vertical },
       { transform: `translateY(${dy}px)`, offset: 1 },
     ],
     timing
@@ -120,9 +122,9 @@ export function flyToCart(button) {
         boxShadow: shadow(14, 24, -8, 0.34, print),
         opacity: 1,
         offset: 0.45,
-        easing: 'ease-in',
+        easing: 'ease-out', // small again well before it reaches the header, so it never covers the links
       },
-      { transform: `scale(${end})`, borderRadius: `${5 / end}px`, boxShadow: shadow(3, 6, -2, 0.2, end), opacity: 1, offset: 0.92 },
+      { transform: `scale(${end})`, borderRadius: `${5 / end}px`, boxShadow: shadow(3, 6, -2, 0.2, end), opacity: 1, offset: 0.85 },
       { transform: `scale(${end * 0.6})`, borderRadius: `${4 / (end * 0.6)}px`, boxShadow: shadow(0, 0, 0, 0, 1), opacity: 0, offset: 1 },
     ],
     timing
