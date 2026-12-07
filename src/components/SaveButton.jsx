@@ -1,5 +1,6 @@
 import { fullName } from '../data/products.js';
 import { useSaved } from '../utils/orders.js';
+import { flyToSaved } from '../utils/flyToSaved.js';
 import './SaveButton.css';
 
 /** Heart that keeps a bag in Account › Saved bags. */
@@ -17,6 +18,7 @@ export default function SaveButton({ product, className = '' }) {
         e.preventDefault(); // sits inside card links
         e.stopPropagation();
         toggle(product.slug);
+        if (!on) flyToSaved(e.currentTarget); // a heart flies to Saved bags; unsaving just empties it
       }}
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -771,6 +771,10 @@ html.cart-incoming .site-nav__cart[href="/cart"] .site-nav__badge,
 html.cart-incoming .bottom-nav__badge {
   animation-play-state: paused;
 }
+/* Saving a bag (utils/flyToSaved.js): the Saved bags count waits for its heart the same way */
+html.saved-incoming .site-nav__saved .site-nav__badge {
+  animation-play-state: paused;
+}
 
 /* A price that rolls digit by digit to a new figure (components/RollingPrice.jsx). Every character is a
    cell one line tall, top-aligned so the clipped digit columns sit on the same baseline as the $ and commas */

@@ -27,11 +27,7 @@
   object-fit: contain;
   transform: scale(var(--spin-zoom, 1)); /* the photos have generous white margins */
   mix-blend-mode: multiply; /* blends the photos' white backdrop into the card */
-  opacity: 0;
-  pointer-events: none;
-}
-.spin360__stage img.is-active {
-  opacity: 1;
+  pointer-events: none; /* each photo's opacity is set inline by the turn (Spin360.jsx) */
 }
 
 .spin360__bar {

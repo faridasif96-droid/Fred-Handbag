@@ -104,7 +104,7 @@ export default function Header() {
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" />
           </svg>
-          {saved.length > 0 && <span className="site-nav__badge">{cap(saved.length)}</span>}
+          {saved.length > 0 && <span key={saved.length} className="site-nav__badge">{cap(saved.length)}</span>}
         </Link>
         <NavLink to="/cart" className="site-nav__cart" aria-label={`Cart, ${count} ${plural(count, { one: 'item', other: 'items' })}`}>
           <CartIcon />
