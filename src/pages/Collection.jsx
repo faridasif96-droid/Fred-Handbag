@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import { CartIcon } from '../components/Icons.jsx';
 import useQuickAdd from '../hooks/useQuickAdd.js';
 import { formatPrice, fullName, products } from '../data/products.js';
@@ -24,6 +25,7 @@ function AddToCart({ product }) {
 }
 
 export default function Collection() {
+  const lift = useBagLift();
   return (
     <div className="collection">
       <header className="collection__head" data-reveal>
@@ -38,10 +40,10 @@ export default function Collection() {
         {products.map((p, i) => {
           const name = fullName(p); // one name per bag, everywhere
           return (
-            <article key={p.slug} className="c-card" data-reveal style={delay((i % 3) * 120)}>
+            <article key={p.slug} className="c-card" data-bag-card data-reveal style={delay((i % 3) * 120)}>
               <SaveButton product={p} className="c-card__save" />
-              <Link to={`/product/${p.slug}`} className="c-card__link" aria-label={`${name}, ${formatPrice(p.price)}`}>
-                <div className="c-card__frame">
+              <Link to={`/product/${p.slug}`} onClick={lift} className="c-card__link" aria-label={`${name}, ${formatPrice(p.price)}`}>
+                <div className="c-card__frame" data-bag-photo>
                   {p.pickImage ? (
                     <div className="c-card__img c-card__img--wide" style={{ '--pick-img': `url(${p.pickImage})` }} />
                   ) : (
@@ -57,7 +59,7 @@ export default function Collection() {
                 </div>
               </Link>
               <div className="c-card__actions">
-                <Link to={`/product/${p.slug}`} className="c-card__cta" tabIndex={-1} aria-hidden="true">
+                <Link to={`/product/${p.slug}`} onClick={lift} className="c-card__cta" tabIndex={-1} aria-hidden="true">
                   View bag
                 </Link>
                 <AddToCart product={p} />

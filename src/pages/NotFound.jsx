@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import { formatPrice, fullName, products } from '../data/products.js';
 import './NotFound.css';
 
@@ -7,6 +8,7 @@ import './NotFound.css';
 const PICKS = ['artisan-mini', 'riviera-clutch', 'monaco-hobo'].map((s) => products.find((p) => p.slug === s)).filter(Boolean);
 
 export default function NotFound() {
+  const lift = useBagLift();
   useEffect(() => {
     document.title = 'Page not found — FRED HANDBAG';
   }, []);
@@ -30,8 +32,8 @@ export default function NotFound() {
       <ul className="notfound__picks">
         {PICKS.map((p, i) => (
           <li key={p.slug} data-reveal style={{ '--reveal-delay': `${120 + i * 100}ms` }}>
-            <Link to={`/product/${p.slug}`} className="notfound__card">
-              <span className="notfound__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} />
+            <Link to={`/product/${p.slug}`} onClick={lift} className="notfound__card">
+              <span className="notfound__img bg-cover" data-bag-photo style={{ backgroundImage: `url(${p.cardImage || p.image})` }} />
               <span className="notfound__name">{fullName(p)}</span>
               <span className="notfound__price">{formatPrice(p.price)}</span>
             </Link>

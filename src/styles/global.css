@@ -401,6 +401,10 @@ input {
 .reveal-on [data-reveal='fade'].is-revealed {
   animation-name: reveal-fade;
 }
+/* Revealed during a bag lift (useBagLift.js): the page arrives whole, nothing slides in */
+.reveal-on [data-reveal].reveal-instant {
+  animation: none;
+}
 @keyframes reveal-up {
   from {
     opacity: 0;
@@ -670,4 +674,156 @@ input {
     --cursor-link: pointer;
     --cursor-press: pointer;
   }
+}
+
+/* ---------- Bag lift (src/hooks/useBagLift.js) ----------
+   Following a bag's photo to its page, the photo lifts out of its card and settles as the big photo there,
+   while the rest of the page cross-fades underneath. A strong ease-out, so it leaves at once and lands softly. */
+html.bag-lift::view-transition-group(bag-photo) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Weight: the travelling photo casts a soft shadow that rises as it leaves and fades as it lands, with a
+   barely-there swell at the peak, so it reads as a bag picked up rather than slid. The peak sits early (22%)
+   because the move itself is front-loaded by the strong ease-out. On the photo pair, not the moving frame,
+   so the browser's own position and size animation on the frame is left untouched. */
+html.bag-lift {
+  --lift-shade: 61 31 13;
+}
+html.bag-lift[data-theme='dark'] {
+  --lift-shade: 0 0 0;
+}
+html.bag-lift::view-transition-image-pair(bag-photo) {
+  border-radius: 10px;
+  animation: bag-lift-weight 480ms linear both;
+}
+@keyframes bag-lift-weight {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 -16px rgb(var(--lift-shade) / 0), 0 0 0 -8px rgb(var(--lift-shade) / 0);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  22% {
+    transform: scale(1.015);
+    box-shadow: 0 30px 48px -16px rgb(var(--lift-shade) / 0.38), 0 10px 18px -8px rgb(var(--lift-shade) / 0.22);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  72%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 -16px rgb(var(--lift-shade) / 0), 0 0 0 -8px rgb(var(--lift-shade) / 0);
+  }
+}
+/* Card and page frames differ in shape: both photos fill the moving frame exactly, cropped, never stretched */
+html.bag-lift::view-transition-old(bag-photo),
+html.bag-lift::view-transition-new(bag-photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* The page being left fades out quickly and the new one fades in just after, so the two barely overlap
+   (an even cross-fade shows both pages half-visible behind the bag) */
+html.bag-lift::view-transition-old(root) {
+  animation: 160ms ease-out both bag-lift-out;
+}
+html.bag-lift::view-transition-new(root) {
+  animation: 300ms ease-out 80ms both bag-lift-in;
+}
+@keyframes bag-lift-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bag-lift-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The header slides to its place on the new page (which starts at the top) instead of showing twice */
+html.bag-lift .site-header {
+  view-transition-name: site-header;
+}
+html.bag-lift::view-transition-group(site-header) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* The photo frame's colour-change underlay would show a second copy of the bag behind the moving one */
+html.bag-lift .product__media {
+  background-image: none;
+}
+/* The view transition already cross-fades the page, so the new page's own fade-in would double it */
+html.bag-lift .page-fade {
+  animation: none;
+}
+
+/* Add to cart (utils/flyToCart.js): the cart count holds its pop until the flying bag lands */
+html.cart-incoming .site-nav__cart .site-nav__badge,
+html.cart-incoming .bottom-nav__badge {
+  animation-play-state: paused;
+}
+
+/* A price that rolls digit by digit to a new figure (components/RollingPrice.jsx). Every character is a
+   cell one line tall, top-aligned so the clipped digit columns sit on the same baseline as the $ and commas */
+.roll {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+.roll__cell {
+  display: inline-block;
+  height: 1lh;
+}
+/* The line box is taller than a digit, so the window fades at its top and bottom: a digit turning
+   past fades out like one rolling away in a counter, instead of showing whole, off its baseline */
+.roll__cell--digit {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+.roll__strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 460ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.roll__strip > span {
+  height: 1lh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll__strip {
+    transition: none;
+  }
+}
+
+/* Paying, finished (utils/payMorph.js): the pressed Pay button travels and narrows into the confirmation's
+   round tick badge. The pair keeps the button's colour and clips to a shape that rounds from its 12px corners
+   into the 60px circle; the label fades out at its own size (no squeeze) and the badge fades in as it lands */
+html.pay-morph::view-transition-group(pay-receipt) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+}
+html.pay-morph::view-transition-image-pair(pay-receipt) {
+  overflow: hidden;
+  background: var(--orange);
+  animation: pay-receipt-shape 560ms cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes pay-receipt-shape {
+  from {
+    border-radius: 12px;
+  }
+  to {
+    border-radius: 30px;
+  }
+}
+html.pay-morph::view-transition-old(pay-receipt),
+html.pay-morph::view-transition-new(pay-receipt) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+}
+html.pay-morph::view-transition-old(pay-receipt) {
+  animation: 140ms ease-out both bag-lift-out;
+}
+html.pay-morph::view-transition-new(pay-receipt) {
+  animation: 220ms ease-out 300ms both bag-lift-in;
 }

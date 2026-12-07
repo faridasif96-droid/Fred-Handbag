@@ -35,6 +35,21 @@
     opacity: 0;
   }
 }
+/* Arrived from the Pay button (utils/payMorph.js): the button already became this badge, so no pop; the
+   tick draws itself in instead, from its short arm up to the long one */
+.confirm__badge[data-morphed] {
+  animation: none;
+}
+.confirm__badge[data-morphed] path {
+  stroke-dasharray: 23;
+  stroke-dashoffset: -23;
+  animation: tick-draw 380ms cubic-bezier(0.65, 0, 0.35, 1) 420ms forwards;
+}
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 /* Reduced motion: same entrance as a fade only */
 @media (prefers-reduced-motion: reduce) {
   @keyframes confirm-pop {

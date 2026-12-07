@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import { images, img } from '../data/images.js';
 import { formatPrice, fullName, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
@@ -26,6 +27,7 @@ function ChapterBlock({ side = 'left', as: Tag = 'h2', children, ...rest }) {
 }
 
 export default function About() {
+  const lift = useBagLift();
   // Three bags the home page doesn't feature, so About shows different pieces
   const icons = ['artisan-mini', 'milano-satchel', 'monaco-hobo'].map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 
@@ -111,11 +113,11 @@ export default function About() {
         </div>
         <div className="about-icons__grid">
           {icons.map((p, i) => (
-            <Link to={`/product/${p.slug}`} key={p.slug} className="about-icon" data-reveal style={delay(i * 120)}>
+            <Link to={`/product/${p.slug}`} onClick={lift} key={p.slug} className="about-icon" data-reveal style={delay(i * 120)}>
               {p.pickImage ? (
-                <div className="about-icon__img about-icon__img--wide" style={{ '--pick-img': `url(${p.pickImage})` }} />
+                <div className="about-icon__img about-icon__img--wide" data-bag-photo style={{ '--pick-img': `url(${p.pickImage})` }} />
               ) : (
-                <div className="about-icon__img bg-cover" style={{ backgroundImage: `url(${p.cardImage})` }} />
+                <div className="about-icon__img bg-cover" data-bag-photo style={{ backgroundImage: `url(${p.cardImage})` }} />
               )}
               <h3>{fullName(p)}</h3>
               <span className="about-icon__price">{formatPrice(p.price)}</span>

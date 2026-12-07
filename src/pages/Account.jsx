@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
 import { useCart } from '../context/CartContext.jsx';
@@ -358,14 +359,15 @@ function Care({ orders, email }) {
 
 /** One saved bag. Its button uses the same quick add as the Shop page, so every tap says what happened. */
 function SavedCard({ p, remove }) {
+  const lift = useBagLift();
   const { color, label, quickAdd } = useQuickAdd(p);
   return (
-    <li className="saved-card" data-item={p.slug}>
-      <Link to={`/product/${p.slug}`} className="saved-card__img">
+    <li className="saved-card" data-item={p.slug} data-bag-card>
+      <Link to={`/product/${p.slug}`} onClick={lift} data-bag-photo className="saved-card__img">
         <img src={colorThumb(p, color).src} alt="" />
       </Link>
       <div className="saved-card__body">
-        <Link to={`/product/${p.slug}`} className="saved-card__name">
+        <Link to={`/product/${p.slug}`} onClick={lift} className="saved-card__name">
           {fullName(p)}
         </Link>
         <span>

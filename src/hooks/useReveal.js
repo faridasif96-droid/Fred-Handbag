@@ -31,6 +31,8 @@ export default function useReveal() {
         if (r.width === 0 && r.height === 0) return; // hidden at this screen size (desktop-only / mobile-only)
         if (r.top < trigger && r.bottom > 0) {
           el.classList.add('is-revealed');
+          // During a bag lift the page is arriving as a whole: no slide-in on top of the transition
+          if (root.classList.contains('bag-lift')) el.classList.add('reveal-instant');
           pending.delete(el);
         }
       });

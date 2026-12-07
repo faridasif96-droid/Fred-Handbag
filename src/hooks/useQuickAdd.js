@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
+import { flyToCart } from '../utils/flyToCart.js';
 
 /**
  * One quick-add behaviour and one wording for every "add in the signature colour" button
@@ -15,8 +16,10 @@ export default function useQuickAdd(product) {
 
   const inCart = lines.some((l) => l.slug === product.slug && l.color === color);
 
-  const quickAdd = () => {
+  // Pass the click event: the bag's photo flies from the button's card into the cart
+  const quickAdd = (e) => {
     const { capped } = add(product.slug, color);
+    if (!capped) flyToCart(e?.currentTarget);
     setState(capped ? 'max' : 'added');
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setState(false), 1800);

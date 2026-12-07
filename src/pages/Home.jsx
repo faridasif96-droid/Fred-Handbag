@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import { images, img } from '../data/images.js';
 import { formatPrice, fullName, POLICY, products } from '../data/products.js';
 import { delay } from '../hooks/useReveal.js';
@@ -13,6 +14,7 @@ const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const RANGE = WORDS[products.length] || String(products.length);
 
 export default function Home() {
+  const lift = useBagLift();
   const featured = FEATURED;
 
   return (
@@ -61,12 +63,13 @@ export default function Home() {
             <Link
               key={p.slug}
               to={`/product/${p.slug}`}
+              onClick={lift}
               className="pick-card"
               data-reveal
               style={delay(i * 110)}
               aria-label={`${fullName(p)}, ${formatPrice(p.price)}`}
             >
-              <div className={`pick-card__img${p.pickImage ? ' pick-card__img--wide' : ''}`}>
+              <div className={`pick-card__img${p.pickImage ? ' pick-card__img--wide' : ''}`} data-bag-photo>
                 {p.pickImage ? (
                   <span className="pick-card__wide" style={{ '--pick-img': `url(${p.pickImage})` }} aria-hidden="true" />
                 ) : (

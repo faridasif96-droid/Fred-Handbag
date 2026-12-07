@@ -4,6 +4,7 @@ import BackPill from '../components/BackPill.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
 import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
+import { morphToReceipt } from '../utils/payMorph.js';
 import { plural } from '../utils/plural.js';
 import './Checkout.css';
 
@@ -112,6 +113,8 @@ export default function Checkout() {
   const pay = (using = card) => {
     if (!lines.length || unavailable || paying.current) return;
     paying.current = true;
+    // The button that was pressed: it becomes the receipt's tick when the payment goes through
+    const pressed = window.event?.target?.closest?.('button');
     setSubmitting(true);
     setDeclined(null);
     const order = {
@@ -149,7 +152,7 @@ export default function Checkout() {
       }
       const saved = saveOrder(order);
       clear();
-      navigate('/confirmation', { state: { order: saved } });
+      morphToReceipt(pressed, () => navigate('/confirmation', { state: { order: saved } }));
     }, 900);
   };
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import Spin360 from '../components/Spin360.jsx';
@@ -10,6 +11,7 @@ import { formatPrice, fullName, getProduct, POLICY, products } from '../data/pro
 import NotFound from './NotFound.jsx';
 import { delay } from '../hooks/useReveal.js';
 import { goBack } from '../utils/navigation.js';
+import { flyToCart } from '../utils/flyToCart.js';
 import './Product.css';
 
 const arrow = (d) => () => (
@@ -29,6 +31,7 @@ const SIZE_LABELS = [
 ];
 
 export default function Product() {
+  const lift = useBagLift();
   const { slug } = useParams();
   const product = getProduct(slug);
   const navigate = useNavigate();
@@ -113,6 +116,7 @@ export default function Product() {
   // Computed here (not from mainImage, which is defined after the early return) so hook order never changes.
   const shownImage = product ? product.colors.find((c) => c.name === color)?.image || product.image : null;
   const prevImage = useRef(shownImage);
+  const spread = useRef(null); // { image, vars }: where the photo picked by a swatch spreads from (pickColor)
   const underImage = prevImage.current;
   useEffect(() => {
     prevImage.current = shownImage;
@@ -136,14 +140,38 @@ export default function Product() {
     return result;
   };
 
-  const addToCart = () => {
-    const { capped } = addCounted();
+  const addToCart = (e) => {
+    const before = lines.find((l) => l.slug === product.slug && l.color === color)?.qty ?? 0;
+    const { capped, qty: after } = addCounted();
+    if (after > before) flyToCart(e.currentTarget);
     setAdded(false);
     setCapped(capped);
     setAddedQty(qty);
     // Re-show the confirmation on every click so the animation replays.
     requestAnimationFrame(() => setAdded(color));
   };
+
+  // A new colour spreads over the photo from the edge nearest the swatch that was tapped, like dye
+  // soaking into leather (Product.css); the photo's own fade covers reduced motion
+  const pickColor = (name, swatch) => {
+    if (name === color) return;
+    const image = product.colors.find((c) => c.name === name)?.image || product.image;
+    const photo = document.querySelector('.product__image--swap')?.getBoundingClientRect();
+    const s = swatch.getBoundingClientRect();
+    // Only when the photo really changes (two colours can share one)
+    if (photo && image !== shownImage) {
+      const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+      const x = clamp(s.left + s.width / 2, photo.left, photo.right) - photo.left;
+      const y = clamp(s.top + s.height / 2, photo.top, photo.bottom) - photo.top;
+      // Far enough to clear the farthest corner, soft edge included
+      const r = Math.hypot(Math.max(x, photo.width - x), Math.max(y, photo.height - y)) + 180;
+      spread.current = { image, vars: { '--sx': `${x}px`, '--sy': `${y}px`, '--r-end': `${r}px` } };
+    }
+    setColor(name);
+  };
+
+  // Stays set after the spread ends (the animation holds its end), so a later re-render can't cut it short
+  const spreading = spread.current?.image === mainImage;
 
   // Per-bag colour mood, fed to the CSS as variables
   const pers = product.personality;
@@ -189,8 +217,12 @@ export default function Product() {
         <div className="product__media" style={{ '--under-img': `url(${underImage})` }}>
           <div
             key={mainImage}
+            // Fades in only on a colour change: on arrival it must be visible at once (the bag-lift morph lands on it)
+            data-fade={underImage !== mainImage ? '' : undefined}
+            data-spread={spreading ? '' : undefined}
+            data-path={`/product/${product.slug}`} // read by the Back half of the bag lift (utils/bagLiftBack.js)
             className="product__image product__image--swap bg-cover"
-            style={{ backgroundImage: `url(${mainImage})` }}
+            style={{ backgroundImage: `url(${mainImage})`, ...(spreading && spread.current.vars) }}
             role="img"
             aria-label={`${product.name} in ${color}`}
           />
@@ -226,7 +258,7 @@ export default function Product() {
                     type="button"
                     className={`swatch ${c.name === color ? 'is-active' : ''}`}
                     style={{ '--swatch': c.hex }}
-                    onClick={() => setColor(c.name)}
+                    onClick={(e) => pickColor(c.name, e.currentTarget)}
                     aria-label={c.name}
                     aria-pressed={c.name === color}
                     title={c.name}
@@ -384,12 +416,13 @@ export default function Product() {
             <Link
               key={p.slug}
               to={`/product/${p.slug}`}
+              onClick={lift}
               className="rec-card"
               data-reveal
               style={delay(i * 110)}
               aria-label={`${fullName(p)}, ${formatPrice(p.price)}`}
             >
-              <div className="rec-card__img">
+              <div className="rec-card__img" data-bag-photo>
                 <img src={p.cardImage} alt="" loading="lazy" />
               </div>
               <div className="rec-card__body">

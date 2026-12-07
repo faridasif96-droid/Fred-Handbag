@@ -1,5 +1,7 @@
+import RollingPrice from '../components/RollingPrice.jsx';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import useBagLift from '../hooks/useBagLift.js';
 import QuantityControl from '../components/QuantityControl.jsx';
 import BackPill from '../components/BackPill.jsx';
 import { BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
@@ -40,18 +42,19 @@ const BagIcon = () => (
 
 /** One recommended bag; its add button shares the Shop page's quick add and wording. */
 function CartRec({ p, onAdded }) {
+  const lift = useBagLift();
   const { color, label, quickAdd } = useQuickAdd(p);
   return (
-    <li className="cart-rec">
-      <Link to={`/product/${p.slug}`} className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={fullName(p)} />
+    <li className="cart-rec" data-bag-card>
+      <Link to={`/product/${p.slug}`} onClick={lift} data-bag-photo className="cart-rec__img bg-cover" style={{ backgroundImage: `url(${p.cardImage || p.image})` }} aria-label={fullName(p)} />
       <div className="cart-rec__meta">
-        <Link to={`/product/${p.slug}`}>{fullName(p)}</Link>
+        <Link to={`/product/${p.slug}`} onClick={lift}>{fullName(p)}</Link>
         <span>{formatPrice(p.price)}</span>
       </div>
       <button
         className="cart-rec__add"
-        onClick={() => {
-          quickAdd();
+        onClick={(e) => {
+          quickAdd(e);
           onAdded?.(p, color);
         }}
       >
@@ -274,7 +277,9 @@ export default function Cart() {
                   </div>
                 </div>
                 <div className="cart-line__actions">
-                  <span className="cart-line__total">{formatPrice(l.product.price * l.qty)}</span>
+                  <span className="cart-line__total">
+                    <RollingPrice value={l.product.price * l.qty} />
+                  </span>
                   <QuantityControl
                     value={l.qty}
                     onChange={(q) => setQty(l.id, q)}
@@ -308,7 +313,9 @@ export default function Cart() {
               <dl>
                 <div>
                   <dt>Subtotal</dt>
-                  <dd>{formatPrice(subtotal)}</dd>
+                  <dd>
+                    <RollingPrice value={subtotal} />
+                  </dd>
                 </div>
                 <div>
                   <dt>Shipping</dt>
@@ -316,7 +323,9 @@ export default function Cart() {
                 </div>
                 <div className="summary__total">
                   <dt>Total</dt>
-                  <dd>{formatPrice(total)}</dd>
+                  <dd>
+                    <RollingPrice value={total} />
+                  </dd>
                 </div>
               </dl>
               {unavailable > 0 && (
