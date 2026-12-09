@@ -24,6 +24,8 @@ import {
   useWallet,
 } from '../utils/orders.js';
 import { COUNTRIES } from '../utils/countries.js';
+import { ADDRESS_FIELDS, NEEDS_REGION, REQUIRED, US_STATES } from '../utils/address.js';
+import { cardBrand, cardNumberError, expiryDigits, expiryError, formatCardNumber, formatExpiryInput } from '../utils/cards.js';
 import './Account.css';
 
 // The account is the member's atelier: orders first, then the bags they own and their care.
@@ -513,31 +515,6 @@ function Saved() {
   );
 }
 
-// Country comes before the address lines: it decides whether a state is asked for and how
-const ADDRESS_FIELDS = [
-  ['name', 'Recipient name', 'name'],
-  ['country', 'Country', 'country-name'],
-  ['address', 'Street address', 'address-line1'],
-  ['address2', 'Apt / suite (optional)', 'address-line2'],
-  ['city', 'City', 'address-level2'],
-  ['region', 'State / province', 'address-level1'],
-  ['postcode', 'ZIP / postcode', 'postal-code'],
-];
-
-// US states (and DC), offered as a list so the state can't be mistyped
-const US_STATES = Object.entries({
-  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
-  DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
-  KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota',
-  MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey',
-  NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon',
-  PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah',
-  VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
-}).sort((a, b) => a[1].localeCompare(b[1]));
-
-const REQUIRED = { name: 'recipient name', country: 'country', address: 'street address', city: 'city', region: 'state', postcode: 'ZIP / postcode' };
-/** Countries whose addresses need a state or province */
-const NEEDS_REGION = { 'United States': 'state', Canada: 'province', Australia: 'state or territory' };
 
 // sessionStorage: unsaved address edits, one per address ({ [id]: { isNew, draft } }),
 // so switching tabs, pages or to another address never overwrites them
@@ -877,11 +854,6 @@ function Addresses({ profile }) {
   );
 }
 
-const expiryDigits = (s) => s.replace(/\D/g, '').slice(0, 4);
-const formatExpiryInput = (s) => {
-  const d = expiryDigits(s);
-  return d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
-};
 
 function ExpiryEditor({ card, onSave, onCancel }) {
   const [value, setValue] = useState('');
@@ -931,19 +903,6 @@ function ExpiryEditor({ card, onSave, onCancel }) {
   );
 }
 
-const cardBrand = (num) => (/^3[47]/.test(num) ? 'American Express' : /^5[1-5]|^2[2-7]/.test(num) ? 'Mastercard' : /^4/.test(num) ? 'Visa' : null);
-const luhnOk = (num) => {
-  let sum = 0;
-  for (let i = 0; i < num.length; i++) {
-    let d = Number(num[num.length - 1 - i]);
-    if (i % 2) {
-      d *= 2;
-      if (d > 9) d -= 9;
-    }
-    sum += d;
-  }
-  return sum % 10 === 0;
-};
 
 /** Add a card to the account. Only the brand, last four digits and expiry are kept (demo: nothing is sent). */
 function CardAdder({ onAdd, onCancel }) {
@@ -954,22 +913,16 @@ function CardAdder({ onAdd, onCancel }) {
   const save = (e) => {
     e.preventDefault();
     const next = {};
-    const brand = cardBrand(digitsOnly);
-    // Each brand has its own length: Visa 13, 16 or 19 digits, Mastercard 16, Amex 15
-    const LENGTHS = { Visa: [13, 16, 19], Mastercard: [16], 'American Express': [15] };
-    if (!brand) next.num = 'We accept Visa, Mastercard and American Express. Check the first digits.';
-    else if (!LENGTHS[brand].includes(digitsOnly.length)) next.num = `A ${brand} number has ${LENGTHS[brand].join(' or ')} digits; this one has ${digitsOnly.length}.`;
-    else if (!luhnOk(digitsOnly)) next.num = 'This card number isn’t valid. Check the digits and try again.';
-    const d = expiryDigits(exp);
-    if (d.length < 4) next.exp = 'Enter the expiry date as MM/YY, for example 09/29.';
-    else if (Number(d.slice(0, 2)) < 1 || Number(d.slice(0, 2)) > 12) next.exp = `There’s no month ${d.slice(0, 2)}. Use 01 to 12 for the month.`;
-    else if (isExpired(formatExpiryInput(d))) next.exp = 'That date has passed. Check the date on the card.';
+    const numError = cardNumberError(num);
+    const expError = expiryError(exp);
+    if (numError) next.num = numError;
+    if (expError) next.exp = expError;
     setErrors(next);
     if (Object.keys(next).length) {
       document.getElementById(next.num ? 'new-card-num' : 'new-card-exp')?.focus();
       return;
     }
-    onAdd({ id: `card-${Date.now().toString(36)}`, brand, last4: digitsOnly.slice(-4), expiry: formatExpiryInput(d) });
+    onAdd({ id: `card-${Date.now().toString(36)}`, brand: cardBrand(digitsOnly), last4: digitsOnly.slice(-4), expiry: formatExpiryInput(exp) });
   };
   return (
     <form className="list-card__form" onSubmit={save} noValidate>
@@ -986,12 +939,7 @@ function CardAdder({ onAdd, onCancel }) {
           placeholder="1234 5678 9012 3456"
           onChange={(e) =>
             // Group as typed: 4-6-5 for Amex, otherwise fours
-            setNum(
-              (() => {
-                const d = e.target.value.replace(/\D/g, '').slice(0, 19);
-                return /^3[47]/.test(d) ? [d.slice(0, 4), d.slice(4, 10), d.slice(10, 15)].filter(Boolean).join(' ') : d.replace(/(.{4})/g, '$1 ').trim();
-              })(),
-            )
+            setNum(formatCardNumber(e.target.value))
           }
         />
         <Field

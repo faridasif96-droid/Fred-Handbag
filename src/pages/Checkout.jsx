@@ -6,9 +6,13 @@ import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } 
 import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
 import { morphToReceipt } from '../utils/payMorph.js';
 import { plural } from '../utils/plural.js';
+import { cardBrand } from '../utils/cards.js';
+import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, TEST_CARD, useGuestForm, WALLET_DETAILS, WALLETS } from '../components/GuestCheckout.jsx';
 import './Checkout.css';
 
-// Review and pay: the member's saved address and card are used, so there is nothing to type.
+// Two ways to pay. Signed in: review and pay with the member's saved address and card, nothing to type.
+// As a guest: a first-time buyer enters contact, delivery and card details (or uses a wallet), no account needed.
+// The demo starts signed in as the sample member; the choice is remembered in this browser.
 // Front-end demo only: nothing is charged or sent anywhere. Connect a payment provider
 // (for example Stripe Checkout) before taking real orders.
 
@@ -40,6 +44,8 @@ const MailIcon = () => (
   </svg>
 );
 
+const MODE_KEY = 'fred-checkout-as';
+
 export default function Checkout() {
   const navigate = useNavigate();
   const { lines, subtotal, shipping, total, clear, unavailable } = useCart();
@@ -54,6 +60,28 @@ export default function Checkout() {
   const [declined, setDeclined] = useState(null); // the card the bank turned down
   const errorRef = useRef(null);
   const payRef = useRef(null);
+  const [mode, setModeState] = useState(() => {
+    try {
+      return localStorage.getItem(MODE_KEY) === 'guest' ? 'guest' : 'member';
+    } catch {
+      return 'member';
+    }
+  });
+  const guest = mode === 'guest';
+  const form = useGuestForm();
+  const [tried, setTried] = useState(false); // Pay was pressed with details missing
+  const [guestDeclined, setGuestDeclined] = useState(null); // the typed card the bank turned down
+  const [wallet, setWallet] = useState(null); // the express wallet whose sheet is open
+  const walletButton = useRef(null);
+  const setMode = (m) => {
+    setModeState(m);
+    try {
+      localStorage.setItem(MODE_KEY, m);
+    } catch {}
+    setDeclined(null);
+    setGuestDeclined(null);
+    setTried(false);
+  };
   // Phone: the sticky Pay bar steps aside while the main Pay button is on screen, so there's only one Pay in view
   const [mainPayVisible, setMainPayVisible] = useState(false);
   useEffect(() => {
@@ -92,7 +120,7 @@ export default function Checkout() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', check);
     };
-  }, [declined, cardId]);
+  }, [declined, cardId, mode, guestDeclined]);
 
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
   const addr = profile.addresses.find((a) => a.id === addrId) || profile.addresses[0]; // same fallback as the card
@@ -109,6 +137,79 @@ export default function Checkout() {
     setChanging(null);
   };
 
+  /** The order as it will be saved: the bags and totals, plus who and how (shipTo, card, email). */
+  const orderWith = (details) => ({
+    number: newOrderNumber(),
+    lines: lines.map((l) => ({
+      id: l.id,
+      name: fullName(l.product),
+      color: l.color,
+      qty: l.qty,
+      price: l.product.price * l.qty,
+      image: colorImage(l.product, l.color),
+      thumb: colorThumb(l.product, l.color).src,
+    })),
+    subtotal,
+    shipping,
+    total,
+    ...details,
+  });
+
+  /** Guest: place the order with typed or wallet details. A demo decline leaves everything as it was. */
+  const placeGuestOrder = (details, declines, pressed) => {
+    if (!lines.length || unavailable || paying.current) return;
+    paying.current = true;
+    setSubmitting(true);
+    setGuestDeclined(null);
+    const order = orderWith({ ...details, guest: true });
+    setTimeout(() => {
+      if (declines) {
+        paying.current = false;
+        setSubmitting(false);
+        setGuestDeclined(details.card);
+        setTimeout(() => {
+          errorRef.current?.focus({ preventScroll: true });
+          errorRef.current?.scrollIntoView({ block: 'start' });
+        }, 0);
+        return;
+      }
+      const saved = saveOrder(order);
+      clearGuestDraft();
+      document.querySelector('.wallet-sheet[open]')?.close(); // a wallet sheet steps away before the morph
+      morphToReceipt(pressed, () => {
+        clear();
+        navigate('/confirmation', { state: { order: saved } });
+      });
+    }, 900);
+  };
+
+  /** Guest Pay: show every problem and go to the first, or place the order. */
+  const payAsGuest = (pressed) => {
+    if (submitting) return;
+    const problems = form.check();
+    if (problems.length) {
+      setTried(true);
+      setTimeout(() => document.getElementById(problems[0])?.focus(), 0);
+      return;
+    }
+    setTried(false);
+    const v = form.values;
+    const digits = v.cardNumber.replace(/\D/g, '');
+    const { name: fullNameTyped, country, address, address2, city, region, postcode } = v;
+    placeGuestOrder(
+      {
+        shipTo: { fullName: fullNameTyped.trim(), country, address, address2, city, region, postcode, phone: v.phone.trim() },
+        card: { brand: cardBrand(digits), last4: digits.slice(-4) },
+        email: v.email.trim(),
+      },
+      declinesInDemo(digits),
+      pressed,
+    );
+  };
+  const guestProblems = Object.keys(form.errors).length;
+  const typedDigits = form.values.cardNumber.replace(/\D/g, '');
+  const typedCard = !form.errors.cardNumber && cardBrand(typedDigits) && typedDigits.length >= 13 ? `${cardBrand(typedDigits)} ending in ${typedDigits.slice(-4)}` : null;
+
   /** Pay with the selected card, or with `using` when the shopper picks another card after a decline. */
   const pay = (using = card) => {
     if (!lines.length || unavailable || paying.current) return;
@@ -117,24 +218,7 @@ export default function Checkout() {
     const pressed = window.event?.target?.closest?.('button');
     setSubmitting(true);
     setDeclined(null);
-    const order = {
-      number: newOrderNumber(),
-      lines: lines.map((l) => ({
-        id: l.id,
-        name: fullName(l.product),
-        color: l.color,
-        qty: l.qty,
-        price: l.product.price * l.qty,
-        image: colorImage(l.product, l.color),
-        thumb: colorThumb(l.product, l.color).src,
-      })),
-      subtotal,
-      shipping,
-      total,
-      shipTo,
-      card: { brand: using.brand, last4: using.last4 },
-      email: profile.email,
-    };
+    const order = orderWith({ shipTo, card: { brand: using.brand, last4: using.last4 }, email: profile.email });
     // Stand-in for the payment provider's round trip
     setTimeout(() => {
       if (using.declines) {
@@ -191,10 +275,42 @@ export default function Checkout() {
       </div>
       <header className="checkout__head" data-reveal>
         <h1>Checkout</h1>
-        <p className="checkout__sub">Review your order. We’ll use the details saved on your account.</p>
+        {/* One button that switches between the two ways to pay, so focus stays put when it changes */}
+        <p className="checkout__sub">
+          {guest ? 'No account needed. Have one?' : `Review your order. We’ll use the details saved on your account. Not ${profile.firstName}?`}{' '}
+          <button type="button" className="checkout__switch" onClick={() => setMode(guest ? 'member' : 'guest')}>
+            {guest ? 'Use the demo account' : 'Check out as a guest'}
+          </button>
+        </p>
+        <p className="visually-hidden" role="status">
+          {guest ? 'Checking out as a guest.' : `Using ${profile.firstName}’s saved details.`}
+        </p>
       </header>
 
       <div className="checkout__body" aria-busy={submitting} data-reveal>
+        {guest ? (
+          <GuestDetails
+            form={form}
+            onSubmit={(e) => {
+              e.preventDefault();
+              payAsGuest(null);
+            }}
+            onWallet={(w, button) => {
+              walletButton.current = button;
+              setGuestDeclined(null);
+              setWallet(w);
+            }}
+            wallet={wallet}
+            onWalletPay={() => placeGuestOrder({ shipTo: WALLET_DETAILS.shipTo, card: WALLETS[wallet].card, email: WALLET_DETAILS.email }, false, walletButton.current)}
+            onWalletClose={() => {
+              if (submitting) return;
+              setWallet(null);
+              walletButton.current?.focus(); // back to the wallet button that opened the sheet
+            }}
+            total={total}
+            submitting={submitting}
+          />
+        ) : (
         <div className="pay-card pay-card--details">
           <section className="saved" aria-labelledby="ship-title">
             <span className="saved__icon">
@@ -327,6 +443,7 @@ export default function Checkout() {
             </div>
           </section>
         </div>
+        )}
 
         <aside className="pay-card pay-card--summary" aria-labelledby="summary-title">
           <h2 id="summary-title" className="pay-card__summary-title">
@@ -354,6 +471,53 @@ export default function Checkout() {
               <Link to="/cart">Update your cart</Link> to continue.
             </p>
           )}
+          {guest ? (
+            <>
+              {guestDeclined && (
+                <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
+                  <p>
+                    <strong>Your bank declined the {cardLabel(guestDeclined)}.</strong> Nothing was charged, and your details and order are still here.
+                  </p>
+                  <div className="pay-card__declined-actions">
+                    <button
+                      type="button"
+                      className="is-primary"
+                      onClick={() => {
+                        setGuestDeclined(null);
+                        form.clearCard();
+                        setTimeout(() => document.getElementById('cardNumber')?.focus(), 0);
+                      }}
+                    >
+                      Enter another card
+                    </button>
+                  </div>
+                  <p className="pay-card__declined-help">
+                    Not sure why? <Link to="/help#payment" className="pay-card__help-link">Payment help</Link>
+                  </p>
+                </div>
+              )}
+              {tried && guestProblems > 0 && (
+                <p className="pay-card__problems" role="alert">
+                  {plural(guestProblems, { one: 'One detail needs', other: `${guestProblems} details need` })} checking before you pay. They’re marked in the form.
+                </p>
+              )}
+              {!guestDeclined && (
+                <p className="pay-card__charge">
+                  You’ll be charged <strong>{formatPrice(total)}</strong>
+                  {typedCard ? ` on your ${typedCard}.` : '.'}
+                  <span className="pay-card__demo">
+                    Demo site: no card is really charged. Pay with <span className="nowrap">{TEST_CARD}</span> and any future date, or{' '}
+                    <span className="nowrap">{DECLINE_CARD}</span> to see a decline.
+                  </span>
+                </p>
+              )}
+              <button type="button" className="pay-card__btn" onClick={(e) => payAsGuest(e.currentTarget)} disabled={unavailable > 0 || submitting} ref={payRef}>
+                <LockIcon />
+                {submitting && !wallet ? 'Processing…' : `Pay ${formatPrice(total)}`}
+              </button>
+            </>
+          ) : (
+          <>
           {declined && (
             <div className="pay-card__declined" role="alert" tabIndex={-1} ref={errorRef}>
               <p>
@@ -433,6 +597,8 @@ export default function Checkout() {
               {submitting ? 'Processing…' : retrying ? `Try ${cardLabel(card)} again` : `Pay ${formatPrice(total)}`}
             </button>
           )}
+          </>
+          )}
           {/* Each phrase keeps its dot, so a wrapped line never starts with "·" */}
           <p className="pay-card__assure">
             <span className="nowrap">Secure encrypted payment ·</span>{' '}
@@ -477,14 +643,19 @@ export default function Checkout() {
       {/* Phone: total and Pay stay in reach at the bottom (the tab bar is hidden on checkout) */}
       <div className={`pay-sticky mobile-only${mainPayVisible ? ' is-hidden' : ''}`}>
         {/* After a decline the button itself carries the amount and full card name, so the total steps aside for room */}
-        {!(retrying && alternatives[0]) && (
+        {(guest || !(retrying && alternatives[0])) && (
           <span>
             <small>Total</small>
             <strong>{formatPrice(total)}</strong>
           </span>
         )}
         {/* After a decline, the thumb-reach button pays with the next working card instead of retrying */}
-        {retrying && alternatives[0] ? (
+        {guest ? (
+          <button type="button" className="pay-card__btn" onClick={(e) => payAsGuest(e.currentTarget)} disabled={unavailable > 0 || submitting}>
+            <LockIcon />
+            {submitting && !wallet ? 'Processing…' : 'Pay'}
+          </button>
+        ) : retrying && alternatives[0] ? (
           <button
             type="button"
             className="pay-card__btn"

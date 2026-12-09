@@ -110,9 +110,8 @@ table.mini{font-size:15px}
 #choose .stand{background:var(--bg)}
 .stand h3{font-size:18px;margin:0 0 6px;color:var(--accent)}
 .stand p{margin:0}
-.scope{margin:8px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:10px;max-width:880px}
-.scope h3{font-size:18px;margin:0 0 6px}
-.scope p{margin:0}
+.guest-shots{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.guest-block .fixlist li{max-width:none}
 .dark-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .trio figure{margin:0}
@@ -246,7 +245,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="sum">
     <div><h3>The problem</h3><p>A label nobody has heard of is asking $750 to $1,450 for a bag, so the shop has to earn trust it doesn't have yet. The first build worked against that: its promises contradicted each other, its copy described details the photos didn't show, checkout took an order with every field blank, and phone controls were too small to tap.</p></div>
     <div><h3>What I did</h3><p>I designed and built the whole shop, using an AI coding assistant (Claude Code) to write code with me and to run heuristic reviews. I set the direction and the design system, checked every finding against the site before it counted, and decided what to fix and what to leave.</p></div>
-    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and the heuristic score rose from 18 to 39 of 40. Checkout became a choice between saved details; the form a first-time buyer would fill in is out of scope and still to design. The scores come from expert review, not shoppers.</p></div>
+    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and the heuristic score rose from 18 to 39 of 40. A member reviews and pays with saved details; a first-time buyer checks out as a guest, by card or with a wallet. The scores come from expert review, not shoppers.</p></div>
   </div>
   <div class="figs">
     <div><b>18 → 39</b><span>heuristic score out of 40, first review to last</span></div>
@@ -275,7 +274,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <li><a href="#buy">Can I pay without effort or doubt?</a></li>
     </ol>
     <p>Each section below takes one question: what was wrong, what I decided, the evidence, and what is still unproven. The whole journey also had to work by keyboard, on a phone and in dark mode.</p>
-    <p class="cap">FRED HANDBAG is a design demo. Every visitor is signed in as a sample customer; no payment is taken and no orders ship.</p>
+    <p class="cap">FRED HANDBAG is a design demo. Visitors start signed in as a sample customer and can check out as a guest instead; no payment is taken and no orders ship.</p>
   </div>
 </div></section>
 
@@ -386,11 +385,25 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <figure><span class="lab">Before · 30 Nov</span><img class="shot" src="shots/ba-checkout-before.webp" alt="Checkout before: ten empty address and card fields, shipping charged at $70, Pay $1,170" width="1440" height="900" loading="lazy"></figure>
       <figure><span class="lab lab--after">After · final</span><img class="shot" src="shots/ba-checkout-after.webp" alt="Checkout after: the sample customer's saved address and card to review, complimentary shipping, Pay $1,100" width="1440" height="900" loading="lazy"></figure>
     </div>
-    <p class="bacap"><b>Checkout, before and after.</b> Ten empty fields, Pay went through with all of them blank, and the bag page's complimentary shipping became a $70 charge. Now the total matches every page, and the sample customer chooses from a saved address and saved cards.</p>
+    <p class="bacap"><b>Checkout, before and after.</b> Ten empty fields, Pay went through with all of them blank, and the bag page's complimentary shipping became a $70 charge. Now the total matches every page, and a member chooses from a saved address and saved cards. A first-time buyer gets the guest checkout below.</p>
   </div>
-  <div class="scope">
-    <h3>Honest scope: the blank form was removed, not fixed</h3>
-    <p>The demo signs every visitor in as a sample customer with saved details, so the blocking issue went away because the form did. The checkout a first-time buyer actually meets, typing an address and card on a phone, a guest checkout, and Apple Pay or Google Pay, is not designed yet. It's the first thing I'd build next.</p>
+  <div class="two guest-block" style="margin-top:44px">
+    <div>
+      <h3>Guest checkout: the blank form, designed properly this time</h3>
+      <p>The first fix removed the form by signing everyone in with saved details. That hid the problem rather than solving it, so a first-time buyer now gets a guest checkout: “Not Alexandra? Check out as a guest” leads to one page with no account to create.</p>
+      <ul class="fixlist">
+        <li><b>Wallet first.</b> Apple Pay or Google Pay fills in the address and card, so a phone buyer can pay without typing.</li>
+        <li><b>Problems show when a field is left, not while typing.</b> Pay says how many details still need checking and moves to the first; fixing one clears its message at once.</li>
+        <li><b>The rules are built into the fields.</b> The US state comes from a list, the ZIP code needs 5 digits, the card brand is recognised as you type, and an Amex asks for the 4-digit code on the front.</li>
+        <li><b>Nothing typed is lost.</b> A declined card keeps every detail, and “Enter another card” clears only the card. The details survive a trip back to the cart; the card number is never stored.</li>
+        <li><b>Guest orders stay separate.</b> They don't appear in any account, but the tracking link in the receipt still opens them.</li>
+      </ul>
+      <p class="cap">Still a demo: the wallet sheet is a stand-in, and no card details leave the browser.</p>
+    </div>
+    <div class="guest-shots">
+      <img class="shot" src="shots/guest-desktop.webp" alt="Guest checkout on desktop: Apple Pay and Google Pay above contact, delivery and card fields, with a mistyped card number marked in red, and the order total and Pay button on the right" width="1440" height="1500" loading="lazy">
+      <img class="shot" src="shots/guest-phone.webp" alt="Guest checkout on a phone: city and state side by side, a card number marked This card number isn't valid, expiry and security code side by side, and Pay fixed at the bottom" width="585" height="1266" loading="lazy">
+    </div>
   </div>
   <div class="two" style="margin-top:40px">
     <div>
@@ -411,7 +424,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   </div>
   <div class="stand">
     <h3>Where it stands</h3>
-    <p><b>Done:</b> error prevention and error recovery both rose from 0 to 4 of 4, and the price is the same on every page. <b>Not designed:</b> entering new details, guest checkout and wallet payments.</p>
+    <p><b>Done:</b> error prevention and error recovery both rose from 0 to 4 of 4, and the price is the same on every page. Members and guests can both pay, by card or wallet, with a way forward after a decline. <b>Unproven:</b> whether first-time buyers finish faster than they would on a typical checkout, and real payments through a provider.</p>
   </div>
 </div></section>
 
@@ -558,7 +571,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band dark" id="next"><div class="wrap">
   <h2>What it would take to sell for real</h2>
   <div class="next" style="margin-top:24px">
-    <div><h3>Checkout for a first-time buyer</h3><p>Address and card entry with inline validation, guest checkout, and Apple Pay or Google Pay, with a payment provider's hosted fields taking the card.</p></div>
+    <div><h3>Real payments</h3><p>Hand the card fields to a payment provider's hosted fields and connect real Apple Pay and Google Pay, so card details never touch the shop's own code.</p></div>
     <div><h3>Accounts and orders</h3><p>Account pages show sample data. Sign-in and an order store would make them real.</p></div>
     <div><h3>Research on the three questions</h3><p>Five shoppers on phones: would they trust it, can they choose a size and colour, and can they pay. Every score here so far comes from expert review.</p></div>
   </div>

@@ -571,3 +571,9 @@
     padding-inline: 24px;
   }
 }
+
+/* After a guest checkout: where the tracking link is, since there's no account */
+.confirm__message > p.confirm__guest {
+  font-size: 0.9375rem;
+  color: var(--grey-cool);
+}

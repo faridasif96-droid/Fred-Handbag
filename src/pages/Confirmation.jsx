@@ -31,6 +31,7 @@ export default function Confirmation() {
             `We’ll email you as soon as ${bags > 1 ? 'they ship' : 'it ships'}.`
           )}
         </p>
+        {order?.guest && <p className="confirm__guest">You checked out as a guest, so this order isn’t on an account. Your receipt email has its tracking link.</p>}
       </div>
 
       {order?.lines?.length > 0 && (

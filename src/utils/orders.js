@@ -11,6 +11,7 @@ const REPAIRS_KEY = 'fred-repairs';
 const WALLET_KEY = 'fred-wallet'; // saved addresses and cards (editable in Account)
 const RETURNS_KEY = 'fred-returns';
 const CANCELLED_KEY = 'fred-cancelled';
+const GUEST_ORDERS_KEY = 'fred-guest-orders'; // orders placed as a guest: reachable by their tracking link, never in the member's history
 
 const read = (store, key, fallback) => {
   try {
@@ -106,11 +107,13 @@ const SAMPLE_ORDERS = [
   };
 });
 
-/** Saves a placed order as the tab's last order and adds it to the member's order history. */
+/** Saves a placed order as the tab's last order, and adds it to the member's order history
+ *  (a guest's order is kept apart, so it opens from its tracking link but isn't on the member's account). */
 export function saveOrder(order) {
   const saved = { placedAt: Date.now(), status: 'Preparing', ...order };
+  const key = order.guest ? GUEST_ORDERS_KEY : ORDERS_KEY;
   write(sessionStorage, LAST_KEY, saved);
-  write(localStorage, ORDERS_KEY, [saved, ...read(localStorage, ORDERS_KEY, [])].slice(0, 20));
+  write(localStorage, key, [saved, ...read(localStorage, key, [])].slice(0, 20));
   return saved;
 }
 
@@ -119,7 +122,9 @@ export const loadLastOrder = () => read(sessionStorage, LAST_KEY, null);
 /** Orders placed in this browser (newest first), then the sample history. */
 export const loadOrders = () => [...read(localStorage, ORDERS_KEY, []).map((o) => ({ status: 'Preparing', ...o })), ...SAMPLE_ORDERS];
 
-export const findOrder = (number) => loadOrders().find((o) => o.number === number);
+export const findOrder = (number) =>
+  loadOrders().find((o) => o.number === number) ||
+  read(localStorage, GUEST_ORDERS_KEY, []).map((o) => ({ status: 'Preparing', ...o })).find((o) => o.number === number);
 
 export const orderTotal = (o) => formatPrice(o.total);
 export const orderDate = (o) => new Date(o.placedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
