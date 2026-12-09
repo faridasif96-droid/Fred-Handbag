@@ -12,7 +12,7 @@ import './Checkout.css';
 
 // Two ways to pay. Signed in: review and pay with the member's saved address and card, nothing to type.
 // As a guest: a first-time buyer enters contact, delivery and card details (or uses a wallet), no account needed.
-// The demo starts signed in as the sample member; the choice is remembered in this browser.
+// Checkout opens as a guest, as it would for a first-time buyer; the sample member's saved details are one click away. The choice is remembered in this browser.
 // Front-end demo only: nothing is charged or sent anywhere. Connect a payment provider
 // (for example Stripe Checkout) before taking real orders.
 
@@ -62,7 +62,8 @@ export default function Checkout() {
   const payRef = useRef(null);
   const [mode, setModeState] = useState(() => {
     try {
-      return localStorage.getItem(MODE_KEY) === 'guest' ? 'guest' : 'member';
+      // A first-time buyer has no account, so guest is the default; the member path is one click away
+      return localStorage.getItem(MODE_KEY) === 'member' ? 'member' : 'guest';
     } catch {
       return 'member';
     }
@@ -277,9 +278,9 @@ export default function Checkout() {
         <h1>Checkout</h1>
         {/* One button that switches between the two ways to pay, so focus stays put when it changes */}
         <p className="checkout__sub">
-          {guest ? 'No account needed. Have one?' : `Review your order. We’ll use the details saved on your account. Not ${profile.firstName}?`}{' '}
+          {guest ? 'No account needed. Have an account?' : `Review your order. We’ll use the details saved on your account. Not ${profile.firstName}?`}{' '}
           <button type="button" className="checkout__switch" onClick={() => setMode(guest ? 'member' : 'guest')}>
-            {guest ? 'Use the demo account' : 'Check out as a guest'}
+            {guest ? 'Sign in with the demo account' : 'Check out as a guest'}
           </button>
         </p>
         <p className="visually-hidden" role="status">

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fred Handbag Case Study</title>
-<meta name="description" content="How a design file for six handmade leather bags became a complete, accessible storefront in ten days, reviewed against ten usability heuristics after every round.">
+<meta name="description" content="How a design file for six handmade leather bags became a complete, accessible storefront in twelve days, built around the three questions a first-time buyer asks before paying.">
 <meta property="og:title" content="FRED HANDBAG: a storefront that earns its leather">
 <meta property="og:description" content="A case study: usability score from 18 to 39 out of 40 in 68 rounds, with motion, dark mode and a full design system.">
 <meta property="og:image" content="https://fred-handbag.vercel.app/case-study/og.jpg">
@@ -224,12 +224,12 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <div>
         <h1>FRED HANDBAG: a storefront that <em>earns its leather</em></h1>
       </div>
-      <p class="lede">A design file for six Florentine handbags became a complete, accessible shop in ten days, by reviewing it against ten usability heuristics after every round and fixing what the review found.</p>
+      <p class="lede">A design file for six Florentine handbags became a complete, accessible shop in twelve days, built around the three questions a first-time buyer asks before paying a label they’ve never heard of: can I trust it, which bag is right, and can I pay without doubt.</p>
     </div>
     <dl class="meta" style="margin-top:32px;max-width:760px">
       <div><dt>Role</dt><dd>Designer and builder, AI-assisted</dd></div>
       <div><dt>Scope</dt><dd>Visual design, design system, front end, motion, photo retouching</dd></div>
-      <div><dt>Timeline</dt><dd>28 Nov – 7 Dec 2026</dd></div>
+      <div><dt>Timeline</dt><dd>28 Nov – 9 Dec 2026</dd></div>
       <div><dt>Stack</dt><dd>React 18, Vite 6, plain CSS; Claude Code</dd></div>
       <div><dt>Live</dt><dd><a href="https://fred-handbag.vercel.app">fred-handbag.vercel.app</a></dd></div>
     </dl>
@@ -248,9 +248,9 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
     <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and the heuristic score rose from 18 to 39 of 40. A member reviews and pays with saved details; a first-time buyer checks out as a guest, by card or with a wallet. The scores come from expert review, not shoppers.</p></div>
   </div>
   <div class="figs">
-    <div><b>18 → 39</b><span>heuristic score out of 40, first review to last</span></div>
+    <div><b>18 → 39</b><span>heuristic score out of 40, first review to last scored (2 Dec)</span></div>
     <div><b>3 → 0</b><span>blocking and serious issues</span></div>
-    <div><b>10</b><span>days from first deploy to the final version</span></div>
+    <div><b>12</b><span>days from first deploy to the current version</span></div>
   </div>
   <dl class="frame">
     <div><dt>Who it's for</dt><dd>Someone buying one considered bag, often as a gift, and usually browsing on a phone. This is an assumption from the brief, not research.</dd></div>
@@ -274,7 +274,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <li><a href="#buy">Can I pay without effort or doubt?</a></li>
     </ol>
     <p>Each section below takes one question: what was wrong, what I decided, the evidence, and what is still unproven. The whole journey also had to work by keyboard, on a phone and in dark mode.</p>
-    <p class="cap">FRED HANDBAG is a design demo. Visitors start signed in as a sample customer and can check out as a guest instead; no payment is taken and no orders ship.</p>
+    <p class="cap">FRED HANDBAG is a design demo. Checkout opens as a guest, as it would for a real first-time buyer; a sample customer's account is one click away. No payment is taken and no orders ship.</p>
   </div>
 </div></section>
 
@@ -302,8 +302,8 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <p>Each round followed the same loop, and each commit message records what that round changed.</p>
   <div class="steps" style="margin-top:28px">
     <div><h3>Critique</h3><p>Two passes: a source review with every bag photo opened, and a live sweep at 1440, 1024, 768 and 375px in light and dark.</p></div>
-    <div><h3>Adjudicate</h3><p>I checked each finding against the code or the photo before it counted. False alarms were recorded as adjudicated out.</p></div>
-    <div><h3>Fix in a round</h3><p>Fixes shipped together as a numbered round, from “Round 3” on 1 December to “Round 68” on 7 December.</p></div>
+    <div><h3>Adjudicate</h3><p>I checked each finding against the code or the photo before it counted, and some I overruled. The detector flagged the cream ground and the italic serif on every desktop page as generic choices; both stayed, because they are the brand.</p></div>
+    <div><h3>Fix in a round</h3><p>Fixes shipped together as a numbered round, from “Round 3” on 1 December to “Round 70” on 9 December.</p></div>
     <div><h3>Verify live</h3><p>The next critique ran on the deployed site, so a fix only counted once it worked in production.</p></div>
   </div>
 </div></section>
@@ -390,7 +390,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="two guest-block" style="margin-top:44px">
     <div>
       <h3>Guest checkout: the blank form, designed properly this time</h3>
-      <p>The first fix removed the form by signing everyone in with saved details. That hid the problem rather than solving it, so a first-time buyer now gets a guest checkout: “Not Alexandra? Check out as a guest” leads to one page with no account to create.</p>
+      <p>The first fix removed the form by signing everyone in with saved details. The 2 December review accepted that as intentional for a demo, but it hid the problem rather than solving it, so I reversed my own call. Checkout now opens as a guest, on one page with no account to create, and “Sign in with the demo account” switches to the saved details.</p>
       <ul class="fixlist">
         <li><b>Wallet first.</b> Apple Pay or Google Pay fills in the address and card, so a phone buyer can pay without typing.</li>
         <li><b>Problems show when a field is left, not while typing.</b> Pay says how many details still need checking and moves to the first; fixing one clears its message at once.</li>
@@ -515,7 +515,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band" id="results" style="padding-top:0"><div class="wrap">
   <h2>Results</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Measure</th><th class="n">First review</th><th class="n">Final review</th></tr></thead>
+    <thead><tr><th>Measure</th><th class="n">First review</th><th class="n">Last scored, 2 Dec</th></tr></thead>
     <tbody>
       <tr><td>Usability score (10 heuristics, 0–4 each)</td><td class="n">18 / 40</td><td class="n">39 / 40</td></tr>
       <tr><td>Blocking (P0) and serious (P1) issues</td><td class="n">3</td><td class="n">0</td></tr>
@@ -556,7 +556,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <p class="cap" style="margin:8px 0 0">Lighthouse 13 phone settings on the live site, 9 Dec 2026, before and after deploying the change.</p></div>
     <div class="panel"><h3>100 for accessibility is a floor, not proof</h3><p style="margin:0">It means every automated check passed, and automated tools catch only part of what blocks real people. Focus order and keyboard paths were part of each review, and contrast was measured, but the shop hasn't yet been used with a screen reader or by anyone who relies on one.</p></div>
   </div>
-  <p style="margin-top:18px">The final sweep found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme. The one point held back is for the real-world match of copy to photos, which kept turning up small details as the bags were studied more closely.</p>
+  <p style="margin-top:18px">The final sweep found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme. The one point held back is for the real-world match of copy to photos, which kept turning up small details as the bags were studied more closely. The last scored review ran on 2 December. The speed fix and guest checkout came after it and haven’t been scored, so 39 describes the shop before them.</p>
 </div></section>
 
 <section class="band" id="lessons"><div class="wrap">
