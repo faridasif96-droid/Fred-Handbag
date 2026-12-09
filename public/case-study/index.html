@@ -245,7 +245,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="sum">
     <div><h3>The problem</h3><p>A label nobody has heard of is asking $750 to $1,450 for a bag, so the shop has to earn trust it doesn't have yet. The first build worked against that: its promises contradicted each other, its copy described details the photos didn't show, checkout took an order with every field blank, and phone controls were too small to tap.</p></div>
     <div><h3>What I did</h3><p>I designed and built the whole shop, using an AI coding assistant (Claude Code) to write code with me and to run heuristic reviews. I set the direction and the design system, checked every finding against the site before it counted, and decided what to fix and what to leave.</p></div>
-    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and the heuristic score rose from 18 to 39 of 40. A member reviews and pays with saved details; a first-time buyer checks out as a guest, by card or with a wallet. The scores come from expert review, not shoppers.</p></div>
+    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and the heuristic score rose from 18 to 39 of 40. A first-time buyer checks out as a guest, by card or with a wallet; a member pays with saved details. The scores come from AI-run heuristic reviews that I checked, not from shoppers.</p></div>
   </div>
   <div class="figs">
     <div><b>18 → 39</b><span>heuristic score out of 40, first review to last scored (2 Dec)</span></div>
@@ -255,7 +255,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <dl class="frame">
     <div><dt>Who it's for</dt><dd>Someone buying one considered bag, often as a gift, and usually browsing on a phone. This is an assumption from the brief, not research.</dd></div>
     <div><dt>The question underneath</dt><dd>Why would anyone pay $1,100 to a label they've never heard of?</dd></div>
-    <div><dt>What success would mean</dt><dd>More phone visitors finishing checkout, and few returns because a bag wasn't as pictured. A demo has no sales, so the evidence here is review scores and speed.</dd></div>
+    <div><dt>What success would mean</dt><dd>More phone visitors finishing checkout, and few returns because a bag wasn't as pictured. A demo has no sales; the evidence here is review scores, speed and counts.</dd></div>
   </dl>
 </div></section>
 
@@ -383,9 +383,9 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="bas">
     <div class="ba">
       <figure><span class="lab">Before · 30 Nov</span><img class="shot" src="shots/ba-checkout-before.webp" alt="Checkout before: ten empty address and card fields, shipping charged at $70, Pay $1,170" width="1440" height="900" loading="lazy"></figure>
-      <figure><span class="lab lab--after">After · final</span><img class="shot" src="shots/ba-checkout-after.webp" alt="Checkout after: the sample customer's saved address and card to review, complimentary shipping, Pay $1,100" width="1440" height="900" loading="lazy"></figure>
+      <figure><span class="lab lab--after">After · what a new visitor sees</span><img class="shot" src="shots/ba-checkout-after-guest.webp" alt="Checkout after: the guest form with Pay pressed while empty; Apple Pay and Google Pay at the top, the email and name fields marked in red with their messages, and beside Pay a note that 9 details need checking" width="1440" height="900" loading="lazy"></figure>
     </div>
-    <p class="bacap"><b>Checkout, before and after.</b> Ten empty fields, Pay went through with all of them blank, and the bag page's complimentary shipping became a $70 charge. Now the total matches every page, and a member chooses from a saved address and saved cards. A first-time buyer gets the guest checkout below.</p>
+    <p class="bacap"><b>Checkout, before and after, Pay pressed on an empty form.</b> Before, Pay went through with all ten fields blank, and the bag page's complimentary shipping became a $70 charge. Now Pay says 9 details need checking, marks each one and moves to the first, and the total matches every page.</p>
   </div>
   <div class="two guest-block" style="margin-top:44px">
     <div>
@@ -398,6 +398,16 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
         <li><b>Nothing typed is lost.</b> A declined card keeps every detail, and “Enter another card” clears only the card. The details survive a trip back to the cart; the card number is never stored.</li>
         <li><b>Guest orders stay separate.</b> They don't appear in any account, but the tracking link in the receipt still opens them.</li>
       </ul>
+      <div class="scroll"><table class="mini">
+        <thead><tr><th>From the cart's Checkout button to paid</th><th class="n">To&nbsp;type</th><th class="n">Taps</th></tr></thead>
+        <tbody>
+          <tr><td>First build: Pay accepted every field blank</td><td class="n">0 of 10</td><td class="n">1</td></tr>
+          <tr><td>Guest, Apple Pay or Google Pay</td><td class="n">0</td><td class="n">2</td></tr>
+          <tr><td>Guest, by card</td><td class="n">9 of 12</td><td class="n">1</td></tr>
+          <tr><td>Member, saved details</td><td class="n">0</td><td class="n">1</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap">Counted on the built site. The 12 card-path fields include phone and apartment, which are optional, and a country that starts as United States. Taps exclude typing and the wallet's own Face ID or fingerprint step.</p>
       <p class="cap">Still a demo: the wallet sheet is a stand-in, and no card details leave the browser.</p>
     </div>
     <div class="guest-shots">
@@ -556,13 +566,13 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <p class="cap" style="margin:8px 0 0">Lighthouse 13 phone settings on the live site, 9 Dec 2026, before and after deploying the change.</p></div>
     <div class="panel"><h3>100 for accessibility is a floor, not proof</h3><p style="margin:0">It means every automated check passed, and automated tools catch only part of what blocks real people. Focus order and keyboard paths were part of each review, and contrast was measured, but the shop hasn't yet been used with a screen reader or by anyone who relies on one.</p></div>
   </div>
-  <p style="margin-top:18px">The final sweep found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme. The one point held back is for the real-world match of copy to photos, which kept turning up small details as the bags were studied more closely. The last scored review ran on 2 December. The speed fix and guest checkout came after it and haven’t been scored, so 39 describes the shop before them.</p>
+  <p style="margin-top:18px">The last full sweep (2 Dec) found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme. The one point held back is for the real-world match of copy to photos, which kept turning up small details as the bags were studied more closely. The speed fix and guest checkout came after it and haven’t been scored, so 39 describes the shop before them.</p>
 </div></section>
 
 <section class="band" id="lessons"><div class="wrap">
   <h2>What I'd do differently</h2>
   <div class="next lessons" style="margin-top:24px">
-    <div><h3>Put it in front of shoppers in week one</h3><p>Every score here came from review. Five people trying to buy a bag on day two would have found the blank checkout faster, and told me things no heuristic can, like whether $1,100 feels earned.</p></div>
+    <div><h3>Put it in front of shoppers in week one</h3><p>The review found the blank checkout on the first day; what it couldn't tell me is whether $1,100 feels earned, or whether a first-time buyer reaches for a wallet or the card form. Those answers would have decided what to build, not just what to fix.</p></div>
     <div><h3>Write each promise once</h3><p>The shipping and warranty contradictions came from the same promise being written separately on several pages. One source for every promise would have prevented the problem rather than fixed it.</p></div>
     <div><h3>Check generated photos against the copy first</h3><p>The images invented a stamp, a gold clasp the copy called silver, and handles too short for a shoulder. Comparing picture and words before building would have saved several rounds.</p></div>
   </div>
@@ -573,7 +583,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="next" style="margin-top:24px">
     <div><h3>Real payments</h3><p>Hand the card fields to a payment provider's hosted fields and connect real Apple Pay and Google Pay, so card details never touch the shop's own code.</p></div>
     <div><h3>Accounts and orders</h3><p>Account pages show sample data. Sign-in and an order store would make them real.</p></div>
-    <div><h3>Research on the three questions</h3><p>Five shoppers on phones: would they trust it, can they choose a size and colour, and can they pay. Every score here so far comes from expert review.</p></div>
+    <div><h3>Five phone sessions, one per question</h3><p>Five people who'd consider a bag at this price, each buying one on their own phone while thinking aloud. Watch for three things: what they check before trusting the label, whether they can say which size suits them, and how long checkout takes them, by which path. If most hesitate at the price, trust signals beat further checkout work.</p></div>
   </div>
   <footer><span>FRED HANDBAG concept storefront · case study, December 2026</span><a href="https://fred-handbag.vercel.app">Visit the live site</a></footer>
 </div></section>
