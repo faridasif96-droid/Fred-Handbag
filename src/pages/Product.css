@@ -686,7 +686,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url('/images/leather-texture.webp') center / cover no-repeat;
+  background: url('/images/leather-texture-faint.webp') center / cover no-repeat; /* light copy: shown at 8% */
   opacity: 0.08;
   filter: grayscale(40%);
   pointer-events: none;

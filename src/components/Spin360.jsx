@@ -30,12 +30,21 @@ export default function Spin360({ frames, alt, zoom = 1, note }) {
   const count = frames.length;
   const index = wrap(Math.round(pos), count);
 
-  // Load every angle up front so turning never flickers.
+  // Load every angle once the view is near the screen, so turning never flickers but the eight
+  // photos don't compete with the page's main photo on arrival (the view sits well below it)
+  const root = useRef(null);
+  const [near, setNear] = useState(false);
   useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '600px 0px' });
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!near) return;
     frames.forEach((src) => {
       new Image().src = src;
     });
-  }, [frames]);
+  }, [frames, near]);
   useEffect(() => () => cancelAnimationFrame(motion.current), []);
 
   const place = (p) => {
@@ -145,7 +154,7 @@ export default function Spin360({ frames, alt, zoom = 1, note }) {
   };
 
   return (
-    <div className="spin360" style={{ '--spin-zoom': zoom }}>
+    <div className="spin360" ref={root} style={{ '--spin-zoom': zoom }}>
       <div
         className="spin360__stage"
         role="slider"
@@ -162,7 +171,7 @@ export default function Spin360({ frames, alt, zoom = 1, note }) {
         onKeyDown={onKeyDown}
       >
         {frames.map((src, i) => (
-          <img key={src} src={src} alt="" draggable="false" style={{ opacity: opacityOf(i) }} />
+          <img key={src} src={near ? src : undefined} alt="" draggable="false" style={{ opacity: opacityOf(i) }} />
         ))}
       </div>
       <div className="spin360__bar">

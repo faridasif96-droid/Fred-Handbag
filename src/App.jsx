@@ -118,6 +118,11 @@ function SiteFooter() {
 export default function App() {
   const location = useLocation();
   const mobileView = useMobileView();
+  // The page fade is for moving between pages. The first page a visitor lands on shows at once:
+  // fading it in would only hold back what they came to see.
+  const landing = useRef(location.pathname);
+  const moved = useRef(false);
+  if (location.pathname !== landing.current) moved.current = true;
   useReveal();
 
   if (mobileView) return <MobileView />;
@@ -131,7 +136,7 @@ export default function App() {
       <DemoNotice />
       <Header />
       <main id="main">
-        <div key={location.pathname} className="page-fade">
+        <div key={location.pathname} className={moved.current ? 'page-fade' : 'page-fade page-fade--landing'}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/collection" element={<Collection />} />

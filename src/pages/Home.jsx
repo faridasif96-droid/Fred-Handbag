@@ -25,7 +25,8 @@ export default function Home() {
           <img src={images.homeHero} alt="A cream pebbled-leather Fred handbag with a croc-embossed flap and handle on a stone plinth" fetchpriority="high" />
         </div>
         <div className="hero__content">
-          <h1 data-reveal style={delay(80)}>
+          {/* No fade on the headline: it's the first thing to read and the page's largest text, so it shows at once */}
+          <h1>
             Leather handbags, <em>made by hand in Florence.</em>
           </h1>
           <p data-reveal style={delay(160)}>

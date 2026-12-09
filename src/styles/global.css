@@ -378,6 +378,9 @@ input {
     opacity: 0;
   }
 }
+.page-fade--landing {
+  animation: none;
+}
 
 /* Scroll reveal (see hooks/useReveal.js). Hidden only once JS has switched it on.
    Uses an animation with `backwards` fill, so after it finishes each element's own
