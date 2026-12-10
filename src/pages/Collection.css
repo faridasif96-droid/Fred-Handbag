@@ -163,7 +163,13 @@
   transform: translateY(0);
   transition-duration: 0.08s;
 }
+/* The longest label ("In cart · Add another") wraps onto two lines on small phones instead of overflowing */
 .c-card__add {
+  padding-inline: 12px;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  line-height: 1.15;
   box-shadow: inset 0 0 0 1.5px var(--ink);
   color: var(--ink);
 }
@@ -171,15 +177,6 @@
   width: 18px;
   height: 18px;
   flex: none;
-}
-/* "In cart · Add another" is the longest label: on the narrowest phones it wraps onto two balanced lines
-   inside the pill instead of running past its edge (its neighbour stretches to match) */
-.c-card__add {
-  padding-inline: 12px;
-  white-space: normal;
-  text-wrap: balance;
-  text-align: center;
-  line-height: 1.15;
 }
 .c-card__add:hover {
   background: color-mix(in srgb, var(--ink) 6%, transparent);

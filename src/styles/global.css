@@ -764,9 +764,8 @@ html.bag-lift::view-transition-new(site-header) {
 html.bag-lift .product__media {
   background-image: none;
 }
-/* The view transition already cross-fades the page, so the new page's own fade-in would double it. Zero length
-   rather than `animation: none`: removing `none` when the lift ends would start the fade afresh and blink the
-   whole page; a changed duration keeps the same, already finished animation */
+/* The view transition already cross-fades the page, so the new page's own fade-in would double it.
+   Zero length, not `animation: none`, which would replay the fade (a blink) when the lift ends */
 html.bag-lift .page-fade {
   animation-duration: 0s;
 }
