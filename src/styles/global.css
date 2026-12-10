@@ -515,21 +515,21 @@ input {
 .back-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
   padding: 0;
   background: none;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.9375rem;
-  line-height: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
   letter-spacing: 0.02em;
   color: var(--ink);
   transition: color 0.2s ease, transform 0.2s var(--ease-out);
 }
 .back-pill svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 /* Turns orange when hovered, pressed or focused */
 .back-pill:hover,
