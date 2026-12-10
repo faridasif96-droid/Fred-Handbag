@@ -417,6 +417,10 @@
   .account__side {
     flex: none;
   }
+  /* Stacked, the panel's 936px basis would become a height and leave a gap under short tabs */
+  .account__main {
+    flex: none;
+  }
   /* Phone and tablet: every tab visible, wrapping onto a second row rather than scrolling off-screen */
   .account__nav {
     flex-direction: row;

@@ -755,7 +755,8 @@ html[data-theme='dark'] .express__btn--dark {
     filter: brightness(1.12);
   }
 }
-.guest__or {
+/* Scoped like the form's hints, so the section's own paragraph style (.saved__body p) doesn't zero its gap */
+.guest .saved__body .guest__or {
   display: flex;
   align-items: center;
   gap: 12px;

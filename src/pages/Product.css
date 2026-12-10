@@ -891,6 +891,10 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Two links in a row read as one group: their tap areas meet instead of adding the box's gap between them */
+.pd-delivery__more + .pd-delivery__more {
+  margin-top: -14px;
+}
 
 /* ---------- Up close: the bag's own detail and in-use photographs ----------
    One wide frame, two side by side, or one tall beside two stacked. No captions; the alt text describes.
