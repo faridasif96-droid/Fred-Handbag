@@ -764,9 +764,11 @@ html.bag-lift::view-transition-new(site-header) {
 html.bag-lift .product__media {
   background-image: none;
 }
-/* The view transition already cross-fades the page, so the new page's own fade-in would double it */
+/* The view transition already cross-fades the page, so the new page's own fade-in would double it. Zero length
+   rather than `animation: none`: removing `none` when the lift ends would start the fade afresh and blink the
+   whole page; a changed duration keeps the same, already finished animation */
 html.bag-lift .page-fade {
-  animation: none;
+  animation-duration: 0s;
 }
 
 /* Add to cart (utils/flyToCart.js): the cart count holds its pop until the flying bag lands */
