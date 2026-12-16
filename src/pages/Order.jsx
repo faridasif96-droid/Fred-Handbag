@@ -4,8 +4,9 @@ import { useCart } from '../context/CartContext.jsx';
 import BackPill from '../components/BackPill.jsx';
 import OrderTracker, { addBusinessDays } from '../components/OrderTracker.jsx';
 import { formatPrice, shippingLabel } from '../data/products.js';
-import { addressLines, cardLabel, findOrder, orderDate, useCancellations, useReturns } from '../utils/orders.js';
+import { addressLines, cardLabel, findOrder, orderDate, useCancellations, useReturns, useSignedIn } from '../utils/orders.js';
 import { shortDate } from '../components/OrderTracker.jsx';
+import { GiftSummary } from '../components/GiftOptions.jsx';
 import './Confirmation.css';
 import { plural } from '../utils/plural.js';
 
@@ -16,6 +17,7 @@ const focusSoon = (selector) => setTimeout(() => document.querySelector(selector
 export default function Order() {
   const { number } = useParams();
   const order = findOrder(number);
+  const found = !!order;
   const { add } = useCart();
   const navigate = useNavigate();
   const [returns, startReturn, cancelReturn] = useReturns();
@@ -23,10 +25,11 @@ export default function Order() {
   const [cancelled, cancelOrder] = useCancellations();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [returnNote, setReturnNote] = useState(''); // e.g. "Return cancelled" after undoing a return
+  const [signedIn] = useSignedIn();
 
   useEffect(() => {
-    document.title = `Order ${number} — FRED HANDBAG`;
-  }, [number]);
+    document.title = found ? `Order ${number} — FRED HANDBAG` : 'Order not found — FRED HANDBAG';
+  }, [number, found]);
 
   if (!order) {
     return (
@@ -36,11 +39,15 @@ export default function Order() {
         </div>
         <div className="confirm__message">
           <h1>We couldn’t find that order</h1>
-          <p>Order {number} isn’t on this account. Your orders are listed in your account.</p>
+          <p>
+            {signedIn
+              ? `There’s no order ${number} on this account.`
+              : `There’s no order ${number} in this browser. If you checked out as a guest, you can find it with your email and the order number from your receipt.`}
+          </p>
         </div>
         <div className="confirm__actions">
           <Link to="/account" className="confirm__btn confirm__btn--primary">
-            See my orders
+            {signedIn ? 'See my orders' : 'Find an order'}
           </Link>
         </div>
       </div>
@@ -143,6 +150,7 @@ export default function Order() {
               <strong>{formatPrice(order.total)}</strong>
             </div>
           </div>
+          <GiftSummary gift={order.gift} />
         </div>
       </section>
 

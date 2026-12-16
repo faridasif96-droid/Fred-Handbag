@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { formatPrice } from '../data/products.js';
 import OrderTracker, { Check } from '../components/OrderTracker.jsx';
 import { cardLabel, loadLastOrder } from '../utils/orders.js';
+import { GiftSummary } from '../components/GiftOptions.jsx';
 import './Confirmation.css';
 
 export default function Confirmation() {
@@ -74,6 +75,7 @@ export default function Confirmation() {
                 <strong>{formatPrice(order.total)}</strong>
               </div>
             </div>
+            <GiftSummary gift={order.gift} />
           </div>
         </section>
       )}

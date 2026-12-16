@@ -314,9 +314,10 @@ export const POLICY = {
   repairs: 'Free stitch repairs for life',
   leather: 'Full-grain leather from Tuscan tanneries',
   studio: 'Handmade in our Florence studio',
-  // Duties: said once here, used by Help and by the cart and checkout totals
-  duties: 'Outside Italy, your country’s customs may charge import duties or taxes on delivery. These are set locally, not by us.',
-  dutiesShort: 'On delivery, if any',
+  // Duties: said once here, used by Help and by the cart and checkout totals.
+  // We ship duties paid, so a gift never costs the person it's for anything at the door.
+  duties: 'The price you see is the price you pay. We pay any import duties and taxes when your bag crosses the border, so nothing is ever due on delivery, including when it’s a gift.',
+  dutiesShort: 'Included',
 };
 
 /** Shipping as shown in totals: "Complimentary" when free. */

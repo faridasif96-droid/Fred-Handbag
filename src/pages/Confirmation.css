@@ -577,3 +577,16 @@
   font-size: 0.9375rem;
   color: var(--grey-cool);
 }
+
+/* The gift line: under the order's details on the confirmation and order pages */
+.gift-summary {
+  margin: 0;
+  padding: 12px 28px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.gift-summary strong {
+  color: var(--ink);
+}

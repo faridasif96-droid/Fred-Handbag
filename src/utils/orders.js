@@ -126,6 +126,13 @@ export const findOrder = (number) =>
   loadOrders().find((o) => o.number === number) ||
   read(localStorage, GUEST_ORDERS_KEY, []).map((o) => ({ status: 'Preparing', ...o })).find((o) => o.number === number);
 
+/** A guest order, found by its number and the email its receipt went to (both forgiving of case and spaces). */
+export const findGuestOrder = (number, email) => {
+  const n = number.trim().toUpperCase();
+  const e = email.trim().toLowerCase();
+  return read(localStorage, GUEST_ORDERS_KEY, []).find((o) => o.number.toUpperCase() === n && (o.email || '').toLowerCase() === e);
+};
+
 export const orderTotal = (o) => formatPrice(o.total);
 export const orderDate = (o) => new Date(o.placedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
@@ -144,6 +151,24 @@ function makeStore(key, fallback = []) {
     return () => listeners.delete(l);
   };
   return { get: () => cache, set, subscribe };
+}
+
+/* Signed in to the demo account, or not. A first visit is signed out; checkout's "Sign in with the demo account"
+   and the Account page's sign-in both set it. (Older visits remembered only checkout's choice, so that carries over.) */
+const signedInStore = makeStore(
+  'fred-signed-in',
+  (() => {
+    try {
+      return localStorage.getItem('fred-checkout-as') === 'member';
+    } catch {
+      return false;
+    }
+  })(),
+);
+/** [signedIn, setSignedIn] */
+export function useSignedIn() {
+  const signedIn = useSyncExternalStore(signedInStore.subscribe, signedInStore.get);
+  return [signedIn === true, (on) => signedInStore.set(!!on)];
 }
 
 const savedStore = makeStore(SAVED_KEY);

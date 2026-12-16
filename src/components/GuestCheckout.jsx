@@ -288,7 +288,7 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
 }
 
 /** The form itself. `onSubmit` is Pay: the summary's Pay buttons submit it (form="guest-form"), so Enter in any field pays too. */
-export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalletPay, onWalletClose, total, submitting }) {
+export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalletPay, onWalletClose, total, submitting, giftOptions }) {
   const v = form.values;
   const digits = v.cardNumber.replace(/\D/g, '');
   const brand = cardBrand(digits);
@@ -359,6 +359,7 @@ export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalle
           <h2 id="ship-title">Delivery</h2>
           <AddressFields prefix="" section="shipping" value={v} onChange={form.set} form={form} />
           <p className="saved__note">Arrives {arrivalRange()} by complimentary express courier. Gift-wrapped in our signature box and dust bag.</p>
+          {giftOptions}
         </div>
       </section>
 

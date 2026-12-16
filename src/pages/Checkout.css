@@ -914,3 +914,57 @@ html[data-theme='dark'] .wallet-sheet {
 .wallet-sheet h2:focus {
   outline: none;
 }
+
+/* ---------- Gift options: under the delivery address, for guests and members ---------- */
+.gift {
+  margin-top: 6px;
+}
+.gift__options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 0 28px; /* lines up with the checkbox's label */
+}
+.gift__label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.gift__label span {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--grey-cool);
+}
+.gift textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--field-border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px, so phones don't zoom in on focus */
+  line-height: 1.4;
+  resize: vertical;
+}
+.gift textarea::placeholder {
+  color: var(--placeholder);
+}
+.gift textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #b3470059;
+}
+.saved__body .gift__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--grey-cool);
+}
+.gift .guest__check {
+  margin-top: 4px;
+}

@@ -3,12 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import BackPill from '../components/BackPill.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
-import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
+import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder, useSignedIn } from '../utils/orders.js';
 import { morphToReceipt } from '../utils/payMorph.js';
 import { arrivalRange } from '../components/OrderTracker.jsx';
 import { plural } from '../utils/plural.js';
 import { cardBrand } from '../utils/cards.js';
 import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, TEST_CARD, useGuestForm, WALLET_DETAILS, WALLETS } from '../components/GuestCheckout.jsx';
+import GiftOptions, { clearGiftDraft, useGift } from '../components/GiftOptions.jsx';
 import './Checkout.css';
 
 // Two ways to pay. Signed in: review and pay with the member's saved address and card, nothing to type.
@@ -45,8 +46,6 @@ const MailIcon = () => (
   </svg>
 );
 
-const MODE_KEY = 'fred-checkout-as';
-
 export default function Checkout() {
   const navigate = useNavigate();
   const { lines, subtotal, shipping, total, clear, unavailable } = useCart();
@@ -61,25 +60,18 @@ export default function Checkout() {
   const [declined, setDeclined] = useState(null); // the card the bank turned down
   const errorRef = useRef(null);
   const payRef = useRef(null);
-  const [mode, setModeState] = useState(() => {
-    try {
-      // A first-time buyer has no account, so guest is the default; the member path is one click away
-      return localStorage.getItem(MODE_KEY) === 'member' ? 'member' : 'guest';
-    } catch {
-      return 'member';
-    }
-  });
+  // A first-time buyer has no account, so a first visit is signed out and checks out as a guest; the member path is one click away
+  const [signedIn, setSignedIn] = useSignedIn();
+  const mode = signedIn ? 'member' : 'guest';
   const guest = mode === 'guest';
   const form = useGuestForm();
+  const gift = useGift();
   const [tried, setTried] = useState(false); // Pay was pressed with details missing
   const [guestDeclined, setGuestDeclined] = useState(null); // the typed card the bank turned down
   const [wallet, setWallet] = useState(null); // the express wallet whose sheet is open
   const walletButton = useRef(null);
   const setMode = (m) => {
-    setModeState(m);
-    try {
-      localStorage.setItem(MODE_KEY, m);
-    } catch {}
+    setSignedIn(m === 'member');
     setDeclined(null);
     setGuestDeclined(null);
     setTried(false);
@@ -154,6 +146,7 @@ export default function Checkout() {
     subtotal,
     shipping,
     total,
+    ...(gift.forOrder ? { gift: gift.forOrder } : {}),
     ...details,
   });
 
@@ -177,6 +170,7 @@ export default function Checkout() {
       }
       const saved = saveOrder(order);
       clearGuestDraft();
+      clearGiftDraft();
       document.querySelector('.wallet-sheet[open]')?.close(); // a wallet sheet steps away before the morph
       morphToReceipt(pressed, () => {
         clear();
@@ -237,6 +231,7 @@ export default function Checkout() {
         return;
       }
       const saved = saveOrder(order);
+      clearGiftDraft();
       // The cart empties with the page change, so the morph starts from the checkout and its Pay button,
       // never from the empty-cart state
       morphToReceipt(pressed, () => {
@@ -312,6 +307,7 @@ export default function Checkout() {
             }}
             total={total}
             submitting={submitting}
+            giftOptions={<GiftOptions gift={gift.gift} set={gift.set} />}
           />
         ) : (
         <div className="pay-card pay-card--details">
@@ -364,6 +360,7 @@ export default function Checkout() {
                 </address>
               )}
               <p className="saved__note">Arrives {arrivalRange()} by express courier. Gift-wrapped in our signature box and dust bag.</p>
+              <GiftOptions gift={gift.gift} set={gift.set} />
             </div>
           </section>
 

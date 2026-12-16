@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import useBagLift from '../hooks/useBagLift.js';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
@@ -17,10 +17,12 @@ import {
   orderTotal,
   saveProfile,
   displayStatus,
+  findGuestOrder,
   useCancellations,
   useRepairs,
   useReturns,
   useSaved,
+  useSignedIn,
   useWallet,
 } from '../utils/orders.js';
 import { COUNTRIES } from '../utils/countries.js';
@@ -38,6 +40,93 @@ const TABS = [
   { id: 'profile', label: 'Profile' },
   { id: 'settings', label: 'Settings' },
 ];
+// Signed out: sign in or find a guest order, plus what belongs to this browser rather than an account
+const OUT_TABS = [
+  { id: 'signin', label: 'Sign in' },
+  { id: 'saved', label: 'Saved bags' },
+  { id: 'settings', label: 'Settings' },
+];
+
+const PersonIcon = () => (
+  <svg width="44%" height="44%" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+  </svg>
+);
+
+/** Signed out: the demo account is one button (a demo has no password), and a guest finds an order by email and number. */
+function SignIn({ onSignIn }) {
+  return (
+    <>
+      <section className="profile-card signin" aria-labelledby="signin-title" data-reveal style={delay(60)}>
+        <div className="signin__text">
+          <h2 id="signin-title">Sign in to the demo account</h2>
+          <p>
+            This shop is a design demo, so there’s no password. Signing in opens a sample member’s account: Alexandra’s orders, saved
+            addresses and cards, and her care requests.
+          </p>
+        </div>
+        <button type="button" className="profile-save" onClick={onSignIn}>
+          Sign in with the demo account
+        </button>
+      </section>
+      <GuestLookup />
+    </>
+  );
+}
+
+function GuestLookup() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [number, setNumber] = useState('');
+  const [error, setError] = useState('');
+  const submit = (e) => {
+    e.preventDefault();
+    if (!email.trim() || !number.trim()) {
+      setError('Enter the email your receipt went to and the order number.');
+      return;
+    }
+    const order = findGuestOrder(number, email);
+    if (order) navigate(`/order/${order.number}`);
+    else
+      setError(
+        'We couldn’t find an order with that number and email. The number starts with FD- and is at the top of your receipt. In this demo, orders are kept in the browser they were placed in.',
+      );
+  };
+  const edit = (set) => (e) => {
+    set(e.target.value);
+    setError('');
+  };
+  return (
+    <section className="profile-card" aria-labelledby="lookup-title" data-reveal style={delay(120)}>
+      <div className="signin__text">
+        <h2 id="lookup-title">Find a guest order</h2>
+        <p>Checked out without an account? Track your order or start a return with the number from your receipt.</p>
+      </div>
+      <form className="profile-grid" onSubmit={submit} noValidate>
+        <Field label="Email" id="lookup-email" type="email" autoComplete="email" value={email} onChange={edit(setEmail)} />
+        <Field
+          label="Order number"
+          id="lookup-number"
+          placeholder="FD-2026-…"
+          autoCapitalize="characters"
+          autoComplete="off"
+          spellCheck={false}
+          value={number}
+          onChange={edit(setNumber)}
+        />
+        {error && (
+          <p className="profile-msg profile-msg--error pfield--wide" role="alert">
+            {error}
+          </p>
+        )}
+        <button type="submit" className="profile-save pfield--wide">
+          Find my order
+        </button>
+      </form>
+    </section>
+  );
+}
 
 const APPEARANCE = [
   { id: 'light', label: 'Light', note: 'Warm cream pages' },
@@ -1076,13 +1165,17 @@ function Cards() {
 
 export default function Account() {
   const [params, setParams] = useSearchParams();
-  const active = TABS.find((t) => t.id === params.get('tab'))?.id || 'orders';
+  const [signedIn, setSignedIn] = useSignedIn();
+  const tabs = signedIn ? TABS : OUT_TABS;
+  const home = signedIn ? 'orders' : 'signin';
+  // A link to a member-only section (say, Payment methods) while signed out opens the sign-in, and the section once signed in
+  const active = tabs.find((t) => t.id === params.get('tab'))?.id || home;
   const [profile, setProfile] = useState(loadProfile);
   const [orders] = useState(loadOrders);
   const [saved] = useSaved();
 
   const open = (id) => {
-    setParams(id === 'orders' ? {} : { tab: id }, { replace: true });
+    setParams(id === home ? {} : { tab: id }, { replace: true });
     // If the new section's heading is above the screen (or under the header), bring it into view
     setTimeout(() => {
       const h1 = document.querySelector('.account__head h1');
@@ -1100,21 +1193,42 @@ export default function Account() {
     nav.scrollTo({ left: Math.max(0, pill.offsetLeft - nav.offsetLeft - 24) });
   }, [active]);
   const initials = `${profile.firstName[0] || ''}${profile.lastName[0] || ''}`.toUpperCase() || '—';
-  const tab = TABS.find((t) => t.id === active);
+  const tab = tabs.find((t) => t.id === active);
+  // Signing in or out changes the whole page, so the heading takes focus and says where you are
+  const switchTo = (on) => {
+    setSignedIn(on);
+    if (!on) setParams({}, { replace: true });
+    setTimeout(() => document.querySelector('.account__head h1')?.focus(), 60);
+  };
 
   return (
     <div className="account">
       <aside className="account__side" data-reveal="left">
         <div className="account__user">
-          <span className="account__avatar">{initials}</span>
-          <h2>
-            {profile.firstName} {profile.lastName ? `${profile.lastName[0]}.` : ''}
-          </h2>
-          <span className="account__tier">Member since 2024</span>
+          {signedIn ? (
+            <>
+              <span className="account__avatar">{initials}</span>
+              <h2>
+                {profile.firstName} {profile.lastName ? `${profile.lastName[0]}.` : ''}
+              </h2>
+              <span className="account__tier">Member since 2024</span>
+              <button type="button" className="account__signout" onClick={() => switchTo(false)}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="account__avatar account__avatar--out">
+                <PersonIcon />
+              </span>
+              <h2>Welcome</h2>
+              <span className="account__tier account__tier--out">Not signed in</span>
+            </>
+          )}
         </div>
 
         <nav className="account__nav" aria-label="Account">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button key={t.id} className={t.id === active ? 'is-active' : ''} onClick={() => open(t.id)} aria-current={t.id === active ? 'page' : undefined}>
               <span>{t.label}</span>
               {t.id === 'saved' && saved.length > 0 && <span className="account__count">{saved.length}</span>}
@@ -1125,10 +1239,11 @@ export default function Account() {
 
       <div className="account__main">
         <header className="account__head" key={active}>
-          <h1>{tab.label}</h1>
+          <h1 tabIndex={-1}>{tab.label}</h1>
           <span />
         </header>
 
+        {active === 'signin' && <SignIn onSignIn={() => switchTo(true)} />}
         {active === 'orders' && <Orders orders={orders} />}
         {active === 'care' && <Care orders={orders} email={profile.email} />}
         {active === 'saved' && <Saved />}
