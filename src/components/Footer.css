@@ -158,6 +158,17 @@
   font-size: 0.6875rem;
   color: #8a8a8a;
 }
+/* The one link among the meta lines: underlined so it reads as a link, 44px tall for a thumb */
+.mobile-footer__case {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -12px; /* the tap area, not the text, sets the gap below */
+  font-size: 0.8125rem;
+  color: #c8c8c8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 /* Last section: switch to the desktop layout */
 .mobile-footer__view {
   align-self: stretch;

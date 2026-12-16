@@ -20,6 +20,17 @@ const DesktopIcon = () => (
 // "Desktop site" works on touch phones (wider viewport) and in the desktop mobile column; a narrow desktop window can't widen.
 const canShowDesktop = inMobileFrame || (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
 
+/**
+ * The portfolio case study is a static page beside the shop, not a route, so it's a plain link.
+ * _top leaves the phone preview column (an iframe) instead of opening the case study inside it.
+ */
+const CASE_STUDY = '/case-study/';
+const CaseStudyLink = ({ className }) => (
+  <a href={CASE_STUDY} target="_top" className={className}>
+    Read the case study
+  </a>
+);
+
 /** Switch this window to the mobile site (no separate page). */
 const openMobile = (e) => {
   e.preventDefault();
@@ -52,6 +63,7 @@ export function CopyrightFooter({ mobile = true }) {
             <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
               Keyboard shortcuts
             </button>
+            <CaseStudyLink />
           </div>
         </nav>
         {/* Same wording and order as the About and phone footers; stacked, so no divider is ever left dangling */}
@@ -90,6 +102,7 @@ export function BrandFooter() {
             <button type="button" className="footer-keys-link" onClick={openShortcuts} aria-haspopup="dialog">
               Keyboard shortcuts
             </button>
+            <CaseStudyLink />
           </div>
         </nav>
       </div>
@@ -122,6 +135,7 @@ export function MobileFooter() {
         <small>© 2026 Farid Asif. All rights reserved.</small>
         <small>Demo site: nothing is sold or charged.</small>
         <small>Est. 2024 · Via de&apos; Tornabuoni, Firenze</small>
+        <CaseStudyLink className="mobile-footer__case" />
       </div>
       {canShowDesktop && (
         <div className="mobile-footer__view">
