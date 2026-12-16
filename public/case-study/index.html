@@ -214,6 +214,42 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 @media(max-width:900px){.sum{grid-template-columns:minmax(0,1fr)}.clips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.clip,.clip:nth-child(-n+2){grid-column:auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero .top,.two,.lead2,.shots,.frame,.dark-panel{grid-template-columns:minmax(0,1fr)}.browser{width:80%}.phone{width:30%;border-width:5px;border-radius:18px}}
 @media(max-width:600px){.cursor-panel{flex-direction:column;align-items:flex-start}.trio{grid-template-columns:minmax(0,1fr)}.opt{display:none}.clips{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 6px}.phones{gap:8px}.phones img{border-width:3px;border-radius:12px}}
+
+/* Interactive: before/after slider */
+.cmp{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--pos:50%;background:var(--panel)}
+.cmp--phone{max-width:420px;border-radius:16px}
+.cmp img{display:block;width:100%;height:auto;pointer-events:none;border:0;border-radius:0}
+.cmp__before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp__line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0000002e;pointer-events:none}
+.cmp__knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#1d1714;display:grid;place-items:center;box-shadow:0 4px 14px #0000004d;font:700 15px/1 'Source Sans 3',system-ui,sans-serif;letter-spacing:1px}
+.cmp:has(input:focus-visible) .cmp__knob{outline:3px solid var(--accent);outline-offset:3px}
+.cmp__tag{position:absolute;top:10px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#1d1714d9;color:#fff;pointer-events:none;transition:opacity .2s}
+.cmp__tag--b{left:10px}.cmp__tag--a{right:10px;background:#b34700}
+.cmp[data-near=before] .cmp__tag--b,.cmp[data-near=after] .cmp__tag--a{opacity:0}
+.cmp input{position:absolute;inset:auto 0 0 0;width:100%;opacity:0;pointer-events:none}
+.cmp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px;color:var(--soft)}
+.cmp-bar .replay{min-height:40px;font-size:14px}
+/* Interactive: score chart */
+#chart{cursor:crosshair;border-radius:6px;touch-action:pan-y}
+#chart:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.readout{min-height:3.2em;margin:10px 0 0;font-size:15px;color:var(--soft)}
+.readout b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* Interactive: try the live shop */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,64px);align-items:start}
+.tasks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.tasks button{width:100%;text-align:left;display:grid;gap:2px;padding:14px 16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background-color .2s}
+.tasks button b{font-size:17px}
+.tasks button span{font-size:15px;color:var(--soft)}
+.tasks button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.tasks button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.tasks button:hover{border-color:var(--accent)}}
+.device{position:relative;border-radius:36px;border:10px solid #0e0a08;background:#0e0a08;box-shadow:0 30px 60px -30px #000;overflow:hidden;aspect-ratio:390/780;max-height:82vh;width:100%;margin-inline:auto}
+.device iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.device .load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;color:var(--cream);background:radial-gradient(120% 90% at 70% 0%,#5a2a0e 0%,var(--esp) 60%)}
+.device .load p{color:#e3d3c3;margin:0;font-size:15px}
+.cards{font-size:15px;color:var(--soft);margin-top:16px}
+.cards code{font:14px ui-monospace,Consolas,monospace;color:var(--ink);white-space:nowrap}
+@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.device{max-width:390px}}
 </style>
 </head>
 <body>
@@ -260,7 +296,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 </div></section>
 
 <nav class="band" style="padding-block:4px 0" aria-label="Sections"><div class="wrap toc scroll">
-  <a href="#brief">Brief</a><a href="#problem">Starting point</a><a href="#process">Process</a><a href="#trust">1 · Trust</a><a href="#choose">2 · Choosing</a><a href="#buy">3 · Paying</a><a href="#system">Design system</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#next">Next</a>
+  <a href="#brief">Brief</a><a href="#problem">Starting point</a><a href="#process">Process</a><a href="#trust">1 · Trust</a><a href="#choose">2 · Choosing</a><a href="#buy">3 · Paying</a><a href="#system">Design system</a><a href="#try">Try it</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#next">Next</a>
 </div></nav>
 
 <section class="band" id="brief"><div class="wrap lead2">
@@ -281,7 +317,8 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band" id="problem" style="padding-top:0"><div class="wrap two">
   <div class="panel">
     <h3>Score per critique run</h3>
-    <div class="fig" id="chart" role="img" aria-label="Line chart of 59 critique scores rising from 18 out of 40 on 30 November to 39 out of 40 on 2 December, holding between 36 and 39 after the fourteenth run"></div>
+    <div class="fig" id="chart" tabindex="0" role="slider" aria-label="Critique score by run. Line chart of 59 runs rising from 18 out of 40 on 30 November to 39 out of 40 on 2 December, holding between 36 and 39 after the fourteenth run. Use the arrow keys to step through runs." aria-valuemin="1" aria-valuemax="59" aria-valuenow="59"></div>
+    <p class="readout" id="readout" aria-hidden="true">Point at the line, or focus it and use the arrow keys, to read any run.</p>
     <p class="cap">Total of ten heuristic scores (0–4 each), from the critique log, 30 Nov – 2 Dec 2026.</p>
   </div>
   <div>
@@ -522,6 +559,23 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   </div>
 </div></section>
 
+<section class="band" id="try"><div class="wrap try">
+  <div>
+    <h2>Try it yourself</h2>
+    <p>This is the live shop, in a phone. Pick a task and the phone goes there; then do it with your own fingers. Nothing is charged and nothing ships: it's a demo, and any order you place stays in this browser.</p>
+    <ul class="tasks" id="tasks">
+      <li><button type="button" data-go="/product/riviera-clutch" aria-pressed="false"><b>Choose a bag</b><span>Spin the Riviera Clutch, change its colour, then add it.</span></button></li>
+      <li><button type="button" data-go="/checkout" data-bag aria-pressed="false"><b>Press Pay on an empty form</b><span>A clutch goes in the bag for you; press Pay with nothing filled in. The first build took this order.</span></button></li>
+      <li><button type="button" data-go="/checkout" data-bag aria-pressed="false"><b>Send it as a gift</b><span>Tick &#8220;This is a gift&#8221;, then try Apple Pay before adding their address.</span></button></li>
+      <li><button type="button" data-go="/help" aria-pressed="false"><b>Ask a question</b><span>Help answers delivery, returns and gifts before you buy.</span></button></li>
+    </ul>
+    <p class="cards">Test cards: <code>4242 4242 4242 4242</code> pays, <code>4000 0000 0000 0002</code> is declined. Any future date and any three digits.</p>
+  </div>
+  <div class="device" id="device">
+    <div class="load"><p>The shop loads only when you ask, so this page stays fast.</p><button type="button" class="dbtn md" id="loadshop">Open the live shop</button></div>
+  </div>
+</div></section>
+
 <section class="band" id="results" style="padding-top:0"><div class="wrap">
   <h2>Results</h2>
   <div class="scroll"><table>
@@ -594,6 +648,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 {
 const scores=[18,25,27,28,28,29,32,34,31,34,36,35,35,36,36,37,38,38,39,38,39,38,39,39,39,39,39,39,37,38,38,39,38,39,39,37,38,38,38,38,38,39,38,37,38,38,38,38,38,37,37,37,37,37,36,38,38,39,39];
 const box=document.getElementById('chart');
+let sel=null;
 const draw=()=>{
   const W=box.clientWidth,H=box.clientHeight,l=34,r=W<520?14:56,t=24,b=30;
   const x=i=>l+i*(W-l-r)/(scores.length-1),y=v=>t+(40-v)*(H-t-b)/30;
@@ -606,6 +661,7 @@ const draw=()=>{
   <circle cx="${x(0)}" cy="${y(18)}" r="5" fill="var(--accent)"/><circle cx="${x(last)}" cy="${y(39)}" r="5" fill="var(--accent)"/>
   <text x="${x(0)+10}" y="${y(18)+5}" style="fill:var(--ink);font-weight:700">18</text>
   <text x="${x(last)}" y="${y(39)-12}" text-anchor="end" style="fill:var(--ink);font-weight:700">39</text>
+  ${sel===null?'':(()=>{const sx=x(sel),sy=y(scores[sel]),lab=`${scores[sel]}`;return `<line x1="${sx}" x2="${sx}" y1="${t}" y2="${y(10)}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="3 3"/><circle cx="${sx}" cy="${sy}" r="6" fill="var(--panel)" stroke="var(--accent)" stroke-width="3"/>${sel===0||sel===last?'':`<text x="${sx}" y="${sy+24}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${lab}</text>`}`})()}
   <text x="${l}" y="${H-8}">Run 1</text><text x="${W-r}" y="${H-8}" text-anchor="end">Run ${scores.length}</text></svg>`;
 };
 const ro=new ResizeObserver(draw);ro.observe(box);
@@ -652,6 +708,61 @@ document.querySelectorAll('.clip video').forEach(v=>{
     if(e.isIntersecting){if(v.dataset.user==='play'||(!still.matches&&v.dataset.user!=='pause'))v.play().catch(()=>{})}else v.pause();
   },{threshold:.5}).observe(v);
 });
+// ---- Interactive: score chart you can scrub
+const notes={1:'First review: checkout took an order with every field blank.',14:'Past 35, with no blocking or serious issues left.',19:'First 39 of 40.'};
+const readout=document.getElementById('readout');
+const setSel=i=>{sel=i;box.setAttribute('aria-valuenow',i+1);
+  const d=i?scores[i]-scores[i-1]:0,txt=`Run ${i+1}: ${scores[i]} of 40`+(i?` (${d>0?'+':''}${d||'no change'})`:'')+(notes[i+1]?'. '+notes[i+1]:'');
+  box.setAttribute('aria-valuetext',txt);
+  readout.innerHTML=`<b>Run ${i+1} · ${scores[i]} / 40</b>`+(i?` · ${d>0?'up '+d:d<0?'down '+(-d):'no change'}`:'')+(notes[i+1]?`<br>${notes[i+1]}`:'');
+  draw();};
+const idxAt=e=>{const r=box.getBoundingClientRect(),W=r.width,l=34,rr=W<520?14:56;return Math.max(0,Math.min(scores.length-1,Math.round((e.clientX-r.left-l)/(W-l-rr)*(scores.length-1))))};
+box.addEventListener('pointermove',e=>setSel(idxAt(e)));
+box.addEventListener('pointerdown',e=>setSel(idxAt(e)));
+box.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];let i=sel??scores.length-1;
+  if(k)i=Math.max(0,Math.min(scores.length-1,i+k));else if(e.key==='Home')i=0;else if(e.key==='End')i=scores.length-1;else if(e.key==='PageUp')i=Math.min(scores.length-1,i+10);else if(e.key==='PageDown')i=Math.max(0,i-10);else return;
+  e.preventDefault();setSel(i)});
+box.addEventListener('focus',()=>{if(sel===null)setSel(0)});
+
+// ---- Interactive: before/after sliders (the side-by-side pairs stay as the fallback and the "side by side" view)
+document.querySelectorAll('.ba').forEach((ba,n)=>{
+  const [fb,fa]=ba.querySelectorAll('figure'),ib=fb.querySelector('img'),ia=fa.querySelector('img');
+  const lb_=fb.querySelector('.lab').textContent.trim(),la=fa.querySelector('.lab').textContent.trim();
+  const phone=ba.classList.contains('ba--phone');
+  const c=document.createElement('div');c.className='cmp'+(phone?' cmp--phone':'');
+  const plain=img=>{const k=img.cloneNode();k.className='';['tabindex','role','aria-label','loading'].forEach(a=>k.removeAttribute(a));return k};
+  const after=plain(ia);
+  const bw=document.createElement('div');bw.className='cmp__before';const before=plain(ib);before.alt='';bw.append(before);
+  const line=document.createElement('div');line.className='cmp__line';line.innerHTML='<span class="cmp__knob" aria-hidden="true">‹ ›</span>';
+  const tb=document.createElement('span');tb.className='cmp__tag cmp__tag--b';tb.textContent=lb_.split('·')[0].trim();
+  const ta=document.createElement('span');ta.className='cmp__tag cmp__tag--a';ta.textContent=la.split('·')[0].trim();
+  const r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=50;r.setAttribute('aria-label',`Compare before and after: ${lb_} on the left, ${la} on the right`);
+  c.append(after,bw,line,tb,ta,r);
+  const set=v=>{v=Math.max(0,Math.min(100,v));c.style.setProperty('--pos',v+'%');r.value=v;r.setAttribute('aria-valuetext',`${Math.round(v)}% showing before`);c.dataset.near=v<12?'before':v>88?'after':''};
+  r.addEventListener('input',()=>set(+r.value));
+  let drag=false;const at=e=>{const b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
+  c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);at(e);r.focus({preventScroll:true})});
+  c.addEventListener('pointermove',e=>{if(drag)at(e)});
+  c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false);
+  set(50);
+  const bar=document.createElement('div');bar.className='cmp-bar';
+  const hint=document.createElement('span');hint.textContent='Drag across the picture, or use the arrow keys.';
+  const tog=document.createElement('button');tog.type='button';tog.className='replay';tog.textContent='Side by side';tog.setAttribute('aria-pressed','false');
+  tog.onclick=()=>{const side=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',side);ba.hidden=!side;c.hidden=side;hint.hidden=side};
+  bar.append(tog,hint);
+  ba.hidden=true;ba.after(c,bar);
+});
+
+// ---- Interactive: the live shop in a phone
+const dev=document.getElementById('device'),tasks=[...document.querySelectorAll('#tasks button')];
+let frame=null;
+const go=(path,bag)=>{
+  if(bag){try{const cart=JSON.parse(localStorage.getItem('fred-cart')||'[]');if(!cart.length)localStorage.setItem('fred-cart',JSON.stringify([{id:'riviera-clutch__Cream',slug:'riviera-clutch',color:'Cream',qty:1}]))}catch(e){}}
+  if(!frame){frame=document.createElement('iframe');frame.title='The live FRED HANDBAG shop';dev.replaceChildren(frame)}
+  frame.src=path;
+};
+document.getElementById('loadshop').onclick=()=>{go('/');};
+tasks.forEach(b=>b.onclick=()=>{tasks.forEach(x=>x.setAttribute('aria-pressed',x===b));go(b.dataset.go,b.hasAttribute('data-bag'))});
 }
 </script>
 </body>
