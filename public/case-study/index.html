@@ -245,12 +245,12 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="sum">
     <div><h3>The problem</h3><p>A label nobody has heard of is asking $750 to $1,450 for a bag, so the shop has to earn trust it doesn't have yet. The first build worked against that: its promises contradicted each other, its copy described details the photos didn't show, checkout took an order with every field blank, and phone controls were too small to tap.</p></div>
     <div><h3>What I did</h3><p>I designed and built the whole shop, using an AI coding assistant (Claude Code) to write code with me and to run heuristic reviews. I set the direction and the design system, checked every finding against the site before it counted, and decided what to fix and what to leave.</p></div>
-    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and a first-time buyer checks out as a guest, by card or with a wallet. AI-run heuristic reviews that I checked scored it 18 of 40 at the start and 39 by 2 December; stricter fresh reviews on 16 December scored 28 to 31 as I fixed what they found, and their findings lead what's next. No shopper has tried it yet.</p></div>
+    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and a first-time buyer checks out as a guest, by card or with a wallet. AI-run heuristic reviews that I checked scored it 18 of 40 at the start and 39 by 2 December; stricter fresh reviews on 16 December scored between 28 and 31 as I fixed what they found; the last one found nothing serious, and their findings lead what's next. No shopper has tried it yet.</p></div>
   </div>
   <div class="figs">
     <div><b>3.8 → 0.9 s</b><span>home page's main content on a throttled phone, measured by Lighthouse</span></div>
     <div><b>0 → 9</b><span>details Pay checks on an empty checkout: the first build took the order anyway</span></div>
-    <div><b>18 → 31</b><span>heuristic score out of 40, first review to the latest, stricter one (16 Dec)</span></div>
+    <div><b>18 → 30</b><span>heuristic score out of 40, first review to the latest, stricter one (16 Dec)</span></div>
   </div>
   <dl class="frame">
     <div><dt>Who it's for</dt><dd>Someone buying one considered bag, often as a gift, and usually browsing on a phone. This is an assumption from the brief, not research.</dd></div>
@@ -527,10 +527,10 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="scroll"><table>
     <thead><tr><th>Measure</th><th class="n">First review</th><th class="n">2 Dec</th><th class="n">Latest review, 16 Dec</th></tr></thead>
     <tbody>
-      <tr><td>Usability score (10 heuristics, 0–4 each)</td><td class="n">18 / 40</td><td class="n">39 / 40</td><td class="n">31 / 40</td></tr>
-      <tr><td>Blocking (P0) and serious (P1) issues</td><td class="n">3</td><td class="n">0</td><td class="n">2</td></tr>
-      <tr><td>Error prevention heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">2 / 4</td></tr>
-      <tr><td>Error recovery heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">4 / 4</td></tr>
+      <tr><td>Usability score (10 heuristics, 0–4 each)</td><td class="n">18 / 40</td><td class="n">39 / 40</td><td class="n">30 / 40</td></tr>
+      <tr><td>Blocking (P0) and serious (P1) issues</td><td class="n">3</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>Error prevention heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
+      <tr><td>Error recovery heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
       <tr><td>Consistency heuristic</td><td class="n">1 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
     </tbody>
   </table></div>
@@ -567,7 +567,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
     <div class="panel"><h3>100 for accessibility is a floor, not proof</h3><p style="margin:0">It means every automated check passed, and automated tools catch only part of what blocks real people. Focus order and keyboard paths were part of each review, and contrast was measured, but the shop hasn't yet been used with a screen reader or by anyone who relies on one.</p></div>
   </div>
   <p style="margin-top:18px">The last full sweep on 2 December found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme.</p>
-  <div class="panel" style="margin-top:18px"><h3>Why the score went from 39 to around 30</h3><p style="margin:0">On 16 December I ran the review again with fresh reviewers and a stricter brief that asked what a $1,100 gift buyer checks: tax, arrival date, gift options, and how guests and members fit together. It scored 30 and caught two serious problems my own testing had missed: Enter didn't pay on the guest form, and a guest's tracking link opened the sample member's account. I fixed both that day, plus four smaller ones, and a second fresh review scored 29. The fixes held; what it marked serious instead was what the earlier reviews never asked about: no gift options, duties left to the recipient at the door, and an Account page that shows the sample member to a guest. Reviewers land a point or two apart, so 39 and 29 answer different questions rather than showing the shop got worse. Later that day I built all three. The next review scored 28: those gaps were closed, but the new gift flow had opened two of its own (a gift billed to the recipient&#8217;s address, and member orders still visible after signing out). I fixed those, and the latest review scored 31, with error recovery back to 4 of 4.</p></div>
+  <div class="panel" style="margin-top:18px"><h3>Why the score went from 39 to around 30</h3><p style="margin:0">On 16 December I ran the review again with fresh reviewers and a stricter brief that asked what a $1,100 gift buyer checks: tax, arrival date, gift options, and how guests and members fit together. It scored 30 and caught two serious problems my own testing had missed: Enter didn't pay on the guest form, and a guest's tracking link opened the sample member's account. I fixed both that day, plus four smaller ones, and a second fresh review scored 29. The fixes held; what it marked serious instead was what the earlier reviews never asked about: no gift options, duties left to the recipient at the door, and an Account page that shows the sample member to a guest. Reviewers land a point or two apart, so 39 and 29 answer different questions rather than showing the shop got worse. Later that day I built all three. The next review scored 28: those gaps were closed, but the new gift flow had opened two of its own (a gift billed to the recipient&#8217;s address, and member orders still visible after signing out). I fixed those, and the next review scored 31. It found two more serious problems (&#8220;Add and check out&#8221; adding a second bag, and wallets ignoring a gift&#8217;s recipient); with those fixed, the latest review scored 30 and found nothing serious. Thirty is where this stricter brief settles: every heuristic at 3 of 4.</p></div>
 </div></section>
 
 <section class="band" id="lessons"><div class="wrap">
@@ -582,7 +582,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band dark" id="next"><div class="wrap">
   <h2>What it would take to sell for real</h2>
   <div class="next" style="margin-top:24px">
-    <div><h3>Score the last two fixes</h3><p>The latest review marked two things serious, and both are now fixed: &#8220;Buy now&#8221; checks out without adding a second bag that&#8217;s already in the cart, and Apple Pay or Google Pay send a gift to the recipient typed at checkout. They haven&#8217;t been scored yet; the next review, against the same stricter brief, will say whether they hold.</p></div>
+    <div><h3>From 3 to 4</h3><p>The latest review found nothing serious and scored every heuristic 3 of 4. What stands between 3 and 4 is mostly gifting and trust: a gift receipt the recipient can exchange with, members sending a gift to a new address, a way to ask the studio before buying, and material claims that fit the silk-satin clutch.</p></div>
     <div><h3>Real payments</h3><p>Hand the card fields to a payment provider's hosted fields and connect real Apple Pay and Google Pay, so card details never touch the shop's own code.</p></div>
     <div><h3>Five phone sessions, one per question</h3><p>Five people who'd consider a bag at this price, each buying one on their own phone while thinking aloud. Watch for three things: what they check before trusting the label, whether they can say which size suits them, and how long checkout takes them, by which path. If most hesitate at the price, trust signals beat further checkout work.</p></div>
   </div>
