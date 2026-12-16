@@ -7,6 +7,7 @@ import BackPill from '../components/BackPill.jsx';
 import { BadgeCheckIcon, LockIcon, PlusIcon, ReturnIcon, TrashIcon, TruckIcon } from '../components/Icons.jsx';
 import { LAST_REMOVED_KEY, useCart } from '../context/CartContext.jsx';
 import { colorImage, formatPrice, fullName, getProduct, POLICY, products, shippingLabel } from '../data/products.js';
+import { arrivalRange } from '../components/OrderTracker.jsx';
 import { delay } from '../hooks/useReveal.js';
 import useQuickAdd from '../hooks/useQuickAdd.js';
 import { plural } from '../utils/plural.js';
@@ -320,6 +321,14 @@ export default function Cart() {
                 <div>
                   <dt>Shipping</dt>
                   <dd className="summary__ship">{shippingLabel(shipping)}</dd>
+                </div>
+                <div>
+                  <dt>Arrives</dt>
+                  <dd>{arrivalRange()}</dd>
+                </div>
+                <div>
+                  <dt>Duties and taxes</dt>
+                  <dd>{POLICY.dutiesShort}</dd>
                 </div>
                 <div className="summary__total">
                   <dt>Total</dt>

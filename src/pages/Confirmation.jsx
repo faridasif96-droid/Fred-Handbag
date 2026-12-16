@@ -31,7 +31,7 @@ export default function Confirmation() {
             `We’ll email you as soon as ${bags > 1 ? 'they ship' : 'it ships'}.`
           )}
         </p>
-        {order?.guest && <p className="confirm__guest">You checked out as a guest, so this order isn’t on an account. Your receipt email has its tracking link.</p>}
+        {order?.guest && <p className="confirm__guest">You checked out as a guest, so this order isn’t on an account. Your receipt email has its own link to it, for tracking and returns.</p>}
       </div>
 
       {order?.lines?.length > 0 && (
@@ -82,7 +82,7 @@ export default function Confirmation() {
         <Link to="/collection" className="confirm__btn confirm__btn--primary">
           Continue shopping
         </Link>
-        <Link to={order ? `/account/orders/${order.number}` : '/account'} className="confirm__btn">
+        <Link to={order ? (order.guest ? `/order/${order.number}` : `/account/orders/${order.number}`) : '/account'} className="confirm__btn">
           {order ? 'Track this order' : 'View my orders'}
         </Link>
       </div>

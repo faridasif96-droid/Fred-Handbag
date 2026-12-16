@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext.jsx';
 import { colorImage, colorThumb, formatPrice, fullName, POLICY, shippingLabel } from '../data/products.js';
 import { addressLines, cardLabel, isExpired, loadProfile, newOrderNumber, saveOrder } from '../utils/orders.js';
 import { morphToReceipt } from '../utils/payMorph.js';
+import { arrivalRange } from '../components/OrderTracker.jsx';
 import { plural } from '../utils/plural.js';
 import { cardBrand } from '../utils/cards.js';
 import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, TEST_CARD, useGuestForm, WALLET_DETAILS, WALLETS } from '../components/GuestCheckout.jsx';
@@ -294,7 +295,8 @@ export default function Checkout() {
             form={form}
             onSubmit={(e) => {
               e.preventDefault();
-              payAsGuest(null);
+              // Enter in a field submits through the main Pay button, so that's the one that becomes the receipt's tick
+              payAsGuest(e.nativeEvent.submitter || payRef.current);
             }}
             onWallet={(w, button) => {
               walletButton.current = button;
@@ -361,7 +363,7 @@ export default function Checkout() {
                   ))}
                 </address>
               )}
-              <p className="saved__note">Express courier, usually 2–4 business days. Gift-wrapped in our signature box and dust bag.</p>
+              <p className="saved__note">Arrives {arrivalRange()} by express courier. Gift-wrapped in our signature box and dust bag.</p>
             </div>
           </section>
 
@@ -451,6 +453,27 @@ export default function Checkout() {
             Your order
           </h2>
 
+          {/* The bag first: what you're paying for sits above the total and Pay (one bag is a single short row) */}
+          <ul className="pay-card__items pay-card__items--first" aria-label="Bags in this order">
+            {lines.map((l) => {
+              const thumb = colorThumb(l.product, l.color);
+              return (
+                <li key={l.id} className={`pay-item${l.available ? '' : ' pay-item--unavailable'}`}>
+                  <span className={`pay-item__thumb${thumb.photo ? ' pay-item__thumb--photo' : ''}`}>
+                    <img src={thumb.src} alt="" />
+                  </span>
+                  <span className="pay-item__info">
+                    <strong>{fullName(l.product)}</strong>
+                    <span>
+                      Color: {l.color} · Qty {l.qty}
+                    </span>
+                    {!l.available && <span className="pay-item__warn">This color is no longer available</span>}
+                  </span>
+                  <span className="pay-item__price">{formatPrice(l.product.price * l.qty)}</span>
+                </li>
+              );
+            })}
+          </ul>
           <dl className="pay-card__totals">
             <div>
               <dt>Subtotal</dt>
@@ -459,6 +482,14 @@ export default function Checkout() {
             <div>
               <dt>Shipping</dt>
               <dd>{shippingLabel(shipping)}</dd>
+            </div>
+            <div>
+              <dt>Arrives</dt>
+              <dd>{arrivalRange()}</dd>
+            </div>
+            <div>
+              <dt>Duties and taxes</dt>
+              <dd>{POLICY.dutiesShort}</dd>
             </div>
             <div className="pay-card__total">
               <dt>Total</dt>
@@ -512,7 +543,8 @@ export default function Checkout() {
                   </span>
                 </p>
               )}
-              <button type="button" className="pay-card__btn" onClick={(e) => payAsGuest(e.currentTarget)} disabled={unavailable > 0 || submitting} ref={payRef}>
+              {/* A submit button for the guest form, though it sits in the summary: Enter in any field pays */}
+              <button type="submit" form="guest-form" className="pay-card__btn" disabled={unavailable > 0 || submitting} ref={payRef}>
                 <LockIcon />
                 {submitting && !wallet ? 'Processing…' : `Pay ${formatPrice(total)}`}
               </button>
@@ -617,27 +649,6 @@ export default function Checkout() {
               </>
             )}
           </p>
-          {/* Bags listed after Pay, so the total and Pay stay above the fold */}
-          <ul className="pay-card__items pay-card__items--after" aria-label="Bags in this order">
-            {lines.map((l) => {
-              const thumb = colorThumb(l.product, l.color);
-              return (
-                <li key={l.id} className={`pay-item${l.available ? '' : ' pay-item--unavailable'}`}>
-                  <span className={`pay-item__thumb${thumb.photo ? ' pay-item__thumb--photo' : ''}`}>
-                    <img src={thumb.src} alt="" />
-                  </span>
-                  <span className="pay-item__info">
-                    <strong>{fullName(l.product)}</strong>
-                    <span>
-                      Color: {l.color} · Qty {l.qty}
-                    </span>
-                    {!l.available && <span className="pay-item__warn">This color is no longer available</span>}
-                  </span>
-                  <span className="pay-item__price">{formatPrice(l.product.price * l.qty)}</span>
-                </li>
-              );
-            })}
-          </ul>
         </aside>
       </div>
 
@@ -652,7 +663,7 @@ export default function Checkout() {
         )}
         {/* After a decline, the thumb-reach button pays with the next working card instead of retrying */}
         {guest ? (
-          <button type="button" className="pay-card__btn" onClick={(e) => payAsGuest(e.currentTarget)} disabled={unavailable > 0 || submitting}>
+          <button type="submit" form="guest-form" className="pay-card__btn" disabled={unavailable > 0 || submitting}>
             <LockIcon />
             {submitting && !wallet ? 'Processing…' : 'Pay'}
           </button>

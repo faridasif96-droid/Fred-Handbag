@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fred Handbag Case Study</title>
-<meta name="description" content="How a design file for six handmade leather bags became a complete, accessible storefront in twelve days, built around the three questions a first-time buyer asks before paying.">
+<meta name="description" content="How a design file for six handmade leather bags became a complete, accessible storefront in thirteen days, built around the three questions a first-time buyer asks before paying.">
 <meta property="og:title" content="FRED HANDBAG: a storefront that earns its leather">
 <meta property="og:description" content="A case study: usability score from 18 to 39 out of 40 in 68 rounds, with motion, dark mode and a full design system.">
 <meta property="og:image" content="https://fred-handbag.vercel.app/case-study/og.jpg">
@@ -224,12 +224,12 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <div>
         <h1>FRED HANDBAG: a storefront that <em>earns its leather</em></h1>
       </div>
-      <p class="lede">A design file for six Florentine handbags became a complete, accessible shop in twelve days, built around the three questions a first-time buyer asks before paying a label they’ve never heard of: can I trust it, which bag is right, and can I pay without doubt.</p>
+      <p class="lede">A design file for six Florentine handbags became a complete, accessible shop in thirteen days, built around the three questions a first-time buyer asks before paying a label they’ve never heard of: can I trust it, which bag is right, and can I pay without doubt.</p>
     </div>
     <dl class="meta" style="margin-top:32px;max-width:760px">
       <div><dt>Role</dt><dd>Designer and builder, AI-assisted</dd></div>
       <div><dt>Scope</dt><dd>Visual design, design system, front end, motion, photo retouching</dd></div>
-      <div><dt>Timeline</dt><dd>28 Nov – 9 Dec 2026</dd></div>
+      <div><dt>Timeline</dt><dd>28 Nov – 10 Dec 2026</dd></div>
       <div><dt>Stack</dt><dd>React 18, Vite 6, plain CSS; Claude Code</dd></div>
       <div><dt>Live</dt><dd><a href="https://fred-handbag.vercel.app">fred-handbag.vercel.app</a></dd></div>
     </dl>
@@ -245,12 +245,12 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="sum">
     <div><h3>The problem</h3><p>A label nobody has heard of is asking $750 to $1,450 for a bag, so the shop has to earn trust it doesn't have yet. The first build worked against that: its promises contradicted each other, its copy described details the photos didn't show, checkout took an order with every field blank, and phone controls were too small to tap.</p></div>
     <div><h3>What I did</h3><p>I designed and built the whole shop, using an AI coding assistant (Claude Code) to write code with me and to run heuristic reviews. I set the direction and the design system, checked every finding against the site before it counted, and decided what to fix and what to leave.</p></div>
-    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and the heuristic score rose from 18 to 39 of 40. A first-time buyer checks out as a guest, by card or with a wallet; a member pays with saved details. The scores come from AI-run heuristic reviews that I checked, not from shoppers.</p></div>
+    <div><h3>What changed</h3><p>Every promise now reads the same everywhere, every bag's copy matches its photos, and a first-time buyer checks out as a guest, by card or with a wallet. AI-run heuristic reviews that I checked scored it 18 of 40 at the start and 39 by 2 December; a stricter fresh review on 16 December scored 29, and its findings lead what's next. No shopper has tried it yet.</p></div>
   </div>
   <div class="figs">
-    <div><b>18 → 39</b><span>heuristic score out of 40, first review to last scored (2 Dec)</span></div>
-    <div><b>3 → 0</b><span>blocking and serious issues</span></div>
-    <div><b>12</b><span>days from first deploy to the current version</span></div>
+    <div><b>3.8 → 0.9 s</b><span>home page's main content on a throttled phone, measured by Lighthouse</span></div>
+    <div><b>0 → 9</b><span>details Pay checks on an empty checkout: the first build took the order anyway</span></div>
+    <div><b>18 → 29</b><span>heuristic score out of 40, first review to a stricter fresh one (16 Dec)</span></div>
   </div>
   <dl class="frame">
     <div><dt>Who it's for</dt><dd>Someone buying one considered bag, often as a gift, and usually browsing on a phone. This is an assumption from the brief, not research.</dd></div>
@@ -274,7 +274,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <li><a href="#buy">Can I pay without effort or doubt?</a></li>
     </ol>
     <p>Each section below takes one question: what was wrong, what I decided, the evidence, and what is still unproven. The whole journey also had to work by keyboard, on a phone and in dark mode.</p>
-    <p class="cap">FRED HANDBAG is a design demo. Checkout opens as a guest, as it would for a real first-time buyer; a sample customer's account is one click away. No payment is taken and no orders ship.</p>
+    <p class="cap">FRED HANDBAG is a design demo. Checkout opens as a guest, as it would for a real first-time buyer; a sample customer's account is one click away. No payment is taken and no orders ship. This case study describes the shop as of 15 December 2026; screenshots carry the date they were taken.</p>
   </div>
 </div></section>
 
@@ -303,7 +303,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="steps" style="margin-top:28px">
     <div><h3>Critique</h3><p>Two passes: a source review with every bag photo opened, and a live sweep at 1440, 1024, 768 and 375px in light and dark.</p></div>
     <div><h3>Adjudicate</h3><p>I checked each finding against the code or the photo before it counted, and some I overruled. The detector flagged the cream ground and the italic serif on every desktop page as generic choices; both stayed, because they are the brand.</p></div>
-    <div><h3>Fix in a round</h3><p>Fixes shipped together as a numbered round, from “Round 3” on 1 December to “Round 70” on 9 December.</p></div>
+    <div><h3>Fix in a round</h3><p>Fixes shipped together as a numbered round, from “Round 3” on 1 December to “Round 76” on 10 December.</p></div>
     <div><h3>Verify live</h3><p>The next critique ran on the deployed site, so a fix only counted once it worked in production.</p></div>
   </div>
 </div></section>
@@ -325,7 +325,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="two" style="margin-top:40px;align-items:center">
     <div class="bas" style="margin:0"><div class="ba ba--phone">
       <figure><span class="lab">Before · 30 Nov</span><img class="shot" src="shots/ba-phone-before.webp" alt="Riviera Clutch on a phone before: an AZURE stamp on the clutch and copy describing a silver clasp under a gold one" width="585" height="1266" loading="lazy"></figure>
-      <figure><span class="lab lab--after">After · final</span><img class="shot" src="shots/ba-phone-after.webp" alt="Riviera Clutch on a phone after: no stamp, copy matched to the photo, a Save button and an Add to cart bar above the tab bar" width="585" height="1266" loading="lazy"></figure>
+      <figure><span class="lab lab--after">After · 9 Dec</span><img class="shot" src="shots/ba-phone-after.webp" alt="Riviera Clutch on a phone after: no stamp, copy matched to the photo, a Save button and an Add to cart bar above the tab bar" width="585" height="1266" loading="lazy"></figure>
     </div></div>
     <div>
       <figure style="margin:0 0 20px"><img class="shot" src="shots/retouch.webp" alt="Before and after crops of the generated Riviera Clutch photos: an invented AZURE stamp visible on the leather before, gone after" width="1256" height="745" loading="lazy"><figcaption class="cap">Riviera Clutch, generated image before and after: the invented AZURE stamp removed from the main photo and the cut-out.</figcaption></figure>
@@ -346,7 +346,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="bas">
     <div class="ba">
       <figure><span class="lab">Before · 30 Nov</span><img class="shot" src="shots/ba-product-before.webp" alt="Milano Satchel page before: a navy pill navigation, a navy ADD TO CART and a burgundy BUY NOW, all in capitals" width="1440" height="900" loading="lazy"></figure>
-      <figure><span class="lab lab--after">After · final</span><img class="shot" src="shots/ba-product-after.webp" alt="Milano Satchel page after: the navigation in the header type, one orange Add to cart, an outlined Buy now and a Save heart" width="1440" height="900" loading="lazy"></figure>
+      <figure><span class="lab lab--after">After · 9 Dec</span><img class="shot" src="shots/ba-product-after.webp" alt="Milano Satchel page after: the navigation in the header type, one orange Add to cart, an outlined Buy now and a Save heart" width="1440" height="900" loading="lazy"></figure>
     </div>
     <p class="bacap"><b>Product, before and after.</b> The navy pill and navy button were the only cool colours on a warm leather site, and every button shouted in capitals, so nothing said what to do next. Now there is one orange action, a quieter outlined second choice, and sentence case throughout.</p>
   </div>
@@ -383,7 +383,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   <div class="bas">
     <div class="ba">
       <figure><span class="lab">Before · 30 Nov</span><img class="shot" src="shots/ba-checkout-before.webp" alt="Checkout before: ten empty address and card fields, shipping charged at $70, Pay $1,170" width="1440" height="900" loading="lazy"></figure>
-      <figure><span class="lab lab--after">After · what a new visitor sees</span><img class="shot" src="shots/ba-checkout-after-guest.webp" alt="Checkout after: the guest form with Pay pressed while empty; Apple Pay and Google Pay at the top, the email and name fields marked in red with their messages, and beside Pay a note that 9 details need checking" width="1440" height="900" loading="lazy"></figure>
+      <figure><span class="lab lab--after">After · 15 Dec, what a new visitor sees</span><img class="shot" src="shots/ba-checkout-after-guest.webp" alt="Checkout after: the guest form with Pay pressed while empty; Apple Pay and Google Pay at the top, the email and name fields marked in red with their messages, and beside Pay a note that 9 details need checking" width="1440" height="900" loading="lazy"></figure>
     </div>
     <p class="bacap"><b>Checkout, before and after, Pay pressed on an empty form.</b> Before, Pay went through with all ten fields blank, and the bag page's complimentary shipping became a $70 charge. Now Pay says 9 details need checking, marks each one and moves to the first, and the total matches every page.</p>
   </div>
@@ -430,11 +430,11 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
   </div>
   <div class="clips">
     <figure class="clip"><div class="v"><video src="clips/cart.webm" poster="clips/cart.webp" muted loop playsinline preload="none" aria-label="The Riviera Clutch photo flies up into the header cart icon and the count changes as it lands"></video></div><figcaption><b>“Did it go in?” Into the cart</b><span>The photo travels to the cart and the count changes only when it lands, so the action and its result read as one event. The flight takes 0.7 seconds.</span></figcaption></figure>
-    <figure class="clip"><div class="v"><video src="clips/pay.webm" poster="clips/pay.webp" muted loop playsinline preload="none" aria-label="The Pay button on checkout morphs into the confirmation page's check mark"></video></div><figcaption><b>“Did my payment go through?” Pay becomes the tick</b><span>The button you pressed turns into the confirmation's check mark, so there's no gap between paying and knowing.</span></figcaption></figure>
+    <figure class="clip"><div class="v"><video src="clips/pay.webm" poster="clips/pay.webp" muted loop playsinline preload="none" aria-label="The Pay button on checkout morphs into the confirmation page's check mark"></video></div><figcaption><b>“Did my payment go through?” Pay becomes the tick</b><span>After a short processing pause, the button you pressed turns into the confirmation's check mark, so the answer appears where you were looking.</span></figcaption></figure>
   </div>
   <div class="stand">
     <h3>Where it stands</h3>
-    <p><b>Done:</b> error prevention and error recovery both rose from 0 to 4 of 4, and the price is the same on every page. Members and guests can both pay, by card or wallet, with a way forward after a decline. <b>Unproven:</b> whether first-time buyers finish faster than they would on a typical checkout, and real payments through a provider.</p>
+    <p><b>Done:</b> error prevention and error recovery rose from 0 to 4 of 4 by 2 December (3 of 4 in the stricter 16 December review), and the price is the same on every page. Members and guests can both pay, by card or wallet, with a way forward after a decline. <b>Unproven:</b> whether first-time buyers finish faster than they would on a typical checkout, and real payments through a provider.</p>
   </div>
 </div></section>
 
@@ -525,13 +525,13 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band" id="results" style="padding-top:0"><div class="wrap">
   <h2>Results</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Measure</th><th class="n">First review</th><th class="n">Last scored, 2 Dec</th></tr></thead>
+    <thead><tr><th>Measure</th><th class="n">First review</th><th class="n">2 Dec</th><th class="n">Fresh review, 16 Dec</th></tr></thead>
     <tbody>
-      <tr><td>Usability score (10 heuristics, 0–4 each)</td><td class="n">18 / 40</td><td class="n">39 / 40</td></tr>
-      <tr><td>Blocking (P0) and serious (P1) issues</td><td class="n">3</td><td class="n">0</td></tr>
-      <tr><td>Error prevention heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td></tr>
-      <tr><td>Error recovery heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td></tr>
-      <tr><td>Consistency heuristic</td><td class="n">1 / 4</td><td class="n">4 / 4</td></tr>
+      <tr><td>Usability score (10 heuristics, 0–4 each)</td><td class="n">18 / 40</td><td class="n">39 / 40</td><td class="n">29 / 40</td></tr>
+      <tr><td>Blocking (P0) and serious (P1) issues</td><td class="n">3</td><td class="n">0</td><td class="n">3</td></tr>
+      <tr><td>Error prevention heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
+      <tr><td>Error recovery heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
+      <tr><td>Consistency heuristic</td><td class="n">1 / 4</td><td class="n">4 / 4</td><td class="n">2 / 4</td></tr>
     </tbody>
   </table></div>
   <h3 style="margin-top:40px">Speed and quality on the live site</h3>
@@ -566,7 +566,8 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
       <p class="cap" style="margin:8px 0 0">Lighthouse 13 phone settings on the live site, 9 Dec 2026, before and after deploying the change.</p></div>
     <div class="panel"><h3>100 for accessibility is a floor, not proof</h3><p style="margin:0">It means every automated check passed, and automated tools catch only part of what blocks real people. Focus order and keyboard paths were part of each review, and contrast was measured, but the shop hasn't yet been used with a screen reader or by anyone who relies on one.</p></div>
   </div>
-  <p style="margin-top:18px">The last full sweep (2 Dec) found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme. The one point held back is for the real-world match of copy to photos, which kept turning up small details as the bags were studied more closely. The speed fix and guest checkout came after it and haven’t been scored, so 39 describes the shop before them.</p>
+  <p style="margin-top:18px">The last full sweep on 2 December found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme.</p>
+  <div class="panel" style="margin-top:18px"><h3>Why the score went from 39 to 29</h3><p style="margin:0">On 16 December I ran the review again with fresh reviewers and a stricter brief that asked what a $1,100 gift buyer checks: tax, arrival date, gift options, and how guests and members fit together. It scored 30 and caught two serious problems my own testing had missed: Enter didn't pay on the guest form, and a guest's tracking link opened the sample member's account. I fixed both that day, plus four smaller ones, and a second fresh review scored 29. The fixes held; what it marked serious instead was what the earlier reviews never asked about: no gift options, duties left to the recipient at the door, and an Account page that shows the sample member to a guest. Reviewers land a point or two apart, so 39 and 29 answer different questions rather than showing the shop got worse.</p></div>
 </div></section>
 
 <section class="band" id="lessons"><div class="wrap">
@@ -581,11 +582,11 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band dark" id="next"><div class="wrap">
   <h2>What it would take to sell for real</h2>
   <div class="next" style="margin-top:24px">
+    <div><h3>What the 16 December review marked serious</h3><p>Gift options at checkout (a message, and a packing slip without prices), duties paid at checkout so a gift never costs the recipient at the door, and an Account page that starts signed out, with a real sign-in and order store behind it.</p></div>
     <div><h3>Real payments</h3><p>Hand the card fields to a payment provider's hosted fields and connect real Apple Pay and Google Pay, so card details never touch the shop's own code.</p></div>
-    <div><h3>Accounts and orders</h3><p>Account pages show sample data. Sign-in and an order store would make them real.</p></div>
     <div><h3>Five phone sessions, one per question</h3><p>Five people who'd consider a bag at this price, each buying one on their own phone while thinking aloud. Watch for three things: what they check before trusting the label, whether they can say which size suits them, and how long checkout takes them, by which path. If most hesitate at the price, trust signals beat further checkout work.</p></div>
   </div>
-  <footer><span>FRED HANDBAG concept storefront · case study, December 2026</span><a href="https://fred-handbag.vercel.app">Visit the live site</a></footer>
+  <footer><span>FRED HANDBAG concept storefront · case study describing the shop as of 15 December 2026</span><a href="https://fred-handbag.vercel.app">Visit the live site</a></footer>
 </div></section>
 
 <dialog class="lb" id="lb" aria-label="Enlarged view"><button type="button" class="x" id="lbx">Close</button><div id="lbc"></div></dialog>

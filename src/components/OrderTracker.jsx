@@ -11,6 +11,8 @@ export function addBusinessDays(date, days) {
   return d;
 }
 export const shortDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+/** Express courier: 2 to 4 working days from the order. The same estimate the tracker shows after paying. */
+export const arrivalRange = (from = new Date()) => `${shortDate(addBusinessDays(from, 2))} – ${shortDate(addBusinessDays(from, 4))}`;
 
 export const Check = ({ size = 14, width = 3 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -29,7 +31,7 @@ export default function OrderTracker({ order, title = 'Track your order' }) {
     shortDate(placed),
     at > 1 ? 'Done' : 'In our Florence studio',
     at > 2 ? 'Done' : at === 2 ? 'With the express courier' : 'Express',
-    done ? 'Signed for' : `${shortDate(addBusinessDays(placed, 2))} – ${shortDate(addBusinessDays(placed, 4))}`,
+    done ? 'Signed for' : arrivalRange(placed),
   ];
 
   return (

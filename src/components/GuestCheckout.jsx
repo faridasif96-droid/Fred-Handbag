@@ -3,6 +3,7 @@ import { COUNTRIES } from '../utils/countries.js';
 import { NEEDS_REGION, US_STATES } from '../utils/address.js';
 import { cardBrand, cardNumberError, expiryError, formatCardNumber, formatExpiryInput } from '../utils/cards.js';
 import { formatPrice } from '../data/products.js';
+import { arrivalRange } from './OrderTracker.jsx';
 
 // Guest checkout: everything a first-time buyer needs to pay, on one page, with no account.
 // Contact, delivery address and card, each checked as it's left and all together at Pay.
@@ -249,7 +250,10 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
     >
       {wallet && (
         <>
-          <h2 id="wallet-title">{wallet}</h2>
+          {/* The sheet opens on its title, not on Pay: a stray Enter or Space can't spend $1,100 */}
+          <h2 id="wallet-title" tabIndex={-1} autoFocus>
+            {wallet}
+          </h2>
           <p className="wallet-sheet__demo">Demo: in the live shop your device’s {wallet} sheet opens here, with your own card and address. These sample details stand in for them.</p>
           <dl>
             <div>
@@ -270,7 +274,7 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
             </div>
           </dl>
           <div className="wallet-sheet__actions">
-            <button type="button" className="pay-card__btn" onClick={onPay} disabled={submitting} autoFocus>
+            <button type="button" className="pay-card__btn" onClick={onPay} disabled={submitting}>
               {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
             </button>
             <button type="button" className="wallet-sheet__cancel" onClick={onClose} disabled={submitting}>
@@ -283,7 +287,7 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
   );
 }
 
-/** The form itself. `onSubmit` is Pay (Enter in any field pays too). */
+/** The form itself. `onSubmit` is Pay: the summary's Pay buttons submit it (form="guest-form"), so Enter in any field pays too. */
 export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalletPay, onWalletClose, total, submitting }) {
   const v = form.values;
   const digits = v.cardNumber.replace(/\D/g, '');
@@ -354,7 +358,7 @@ export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalle
         <div className="saved__body">
           <h2 id="ship-title">Delivery</h2>
           <AddressFields prefix="" section="shipping" value={v} onChange={form.set} form={form} />
-          <p className="saved__note">Complimentary express courier, usually 2–4 business days. Gift-wrapped in our signature box and dust bag.</p>
+          <p className="saved__note">Arrives {arrivalRange()} by complimentary express courier. Gift-wrapped in our signature box and dust bag.</p>
         </div>
       </section>
 

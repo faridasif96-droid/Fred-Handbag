@@ -149,6 +149,8 @@ export default function App() {
             <Route path="/confirmation" element={<Confirmation />} />
             <Route path="/account" element={<Account />} />
             <Route path="/account/orders/:number" element={<Order />} />
+            {/* A guest order's own page (the receipt's tracking link): the same order view, outside the account */}
+            <Route path="/order/:number" element={<Order />} />
             <Route path="/promise" element={<Features />} />
             <Route path="/features" element={<Navigate to="/promise" replace />} />
             <Route path="/about" element={<About />} />

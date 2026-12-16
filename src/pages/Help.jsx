@@ -42,7 +42,7 @@ const SECTIONS = [
           {POLICY.shipping}. Every order is gift-wrapped in our signature box and dust bag and sent by express courier from our Florence
           studio, usually arriving in 2–4 business days.
         </p>
-        <p>Outside Italy, your country’s customs may charge import duties or taxes on delivery. These are set locally, not by us.</p>
+        <p>{POLICY.duties}</p>
         <p>
           Once your order ships, its page in My orders shows where it is.
         </p>

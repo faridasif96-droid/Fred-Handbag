@@ -640,9 +640,9 @@
   background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 /* Total and Pay first; the bags follow underneath */
-.pay-card__items--after {
-  padding: 18px 0 0;
-  border-top: 1px solid var(--border);
+.pay-card__items--first {
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--border);
 }
 .pay-card--summary .pay-card__totals {
   padding-top: 4px;
@@ -908,4 +908,9 @@ html[data-theme='dark'] .wallet-sheet {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px 12px;
   }
+}
+
+/* The wallet sheet's title takes focus when it opens (so Pay needs a deliberate press); it isn't a control, so no ring */
+.wallet-sheet h2:focus {
+  outline: none;
 }

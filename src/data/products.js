@@ -314,6 +314,9 @@ export const POLICY = {
   repairs: 'Free stitch repairs for life',
   leather: 'Full-grain leather from Tuscan tanneries',
   studio: 'Handmade in our Florence studio',
+  // Duties: said once here, used by Help and by the cart and checkout totals
+  duties: 'Outside Italy, your country’s customs may charge import duties or taxes on delivery. These are set locally, not by us.',
+  dutiesShort: 'On delivery, if any',
 };
 
 /** Shipping as shown in totals: "Complimentary" when free. */

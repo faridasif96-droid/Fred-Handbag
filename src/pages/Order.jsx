@@ -59,12 +59,14 @@ export default function Order() {
   // Only orders still in the studio can be cancelled
   const canCancel = order.status === 'Preparing' && !isCancelled;
   const promptOpen = confirmReturn || confirmCancel;
+  // A guest's order has no account around it: Back goes to the shop, and there's no "All orders"
+  const guestOrder = !!order.guest;
 
   return (
     <div className="confirm order-page">
       {/* Same BackPill, gutter and top padding as cart and checkout, so "← Back" sits in the same place on phones */}
       <div className="order-page__back">
-        <BackPill fallback="/account" phone />
+        <BackPill fallback={guestOrder ? '/collection' : '/account'} phone />
       </div>
       <div className="confirm__message order-page__head" data-reveal>
         <span className="confirm__number">Placed {orderDate(order)}</span>
@@ -82,6 +84,11 @@ export default function Order() {
               ? 'On its way with our express courier. Tracking details are in your order email.'
               : 'Being prepared in our Florence studio. We’ll email you as soon as it ships.'}
         </p>
+        {guestOrder && (
+          <p className="confirm__guest">
+            Guest order. The receipt went to {order.email}, and its link brings you back here.
+          </p>
+        )}
       </div>
 
       <section className="confirm__panel" aria-label="Order details" data-reveal style={{ '--reveal-delay': '120ms' }}>
@@ -147,7 +154,7 @@ export default function Order() {
         style={{ '--reveal-delay': '200ms' }}
       >
         {delivered && !returnStarted && (
-          <Link to="/account?tab=care" className={`confirm__btn${!canReturn && !promptOpen ? ' confirm__btn--primary' : ''}`}>
+          <Link to={guestOrder ? '/promise#repairs' : '/account?tab=care'} className={`confirm__btn${!canReturn && !promptOpen ? ' confirm__btn--primary' : ''}`}>
             Request a repair
           </Link>
         )}
@@ -171,9 +178,11 @@ export default function Order() {
           </Link>
         )}
         {/* Phones already have "← Back" to the account at the top, so this only shows on desktop */}
-        <Link to="/account" className="confirm__btn desktop-only">
-          All orders
-        </Link>
+        {!guestOrder && (
+          <Link to="/account" className="confirm__btn desktop-only">
+            All orders
+          </Link>
+        )}
       </div>
 
       {delivered && (

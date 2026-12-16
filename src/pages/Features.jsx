@@ -14,7 +14,7 @@ const PROMISES = [
     value: `${POLICY.returnDays} days`,
     title: 'Free returns',
     text: 'Counted from the day it arrives. Send any unused bag back and we refund it to the card you paid with.',
-    steps: ['Open the order in My orders and choose Start a return', 'We email a prepaid label within one business day', 'Your refund goes back to your card once the bag reaches the studio'],
+    steps: ['Open the order, from My orders or the link in your receipt email, and choose Start a return', 'We email a prepaid label within one business day', 'Your refund goes back to your card once the bag reaches the studio'],
     action: { to: '/account', label: 'Choose an order to return' },
   },
   {
