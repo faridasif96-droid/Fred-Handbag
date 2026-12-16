@@ -11,7 +11,7 @@ import { arrivalRange } from './OrderTracker.jsx';
 
 const DRAFT_KEY = 'fred-guest-checkout'; // this tab: typed details survive a trip back to the cart (never the card)
 
-const EMPTY_ADDRESS = { name: '', country: 'United States', address: '', address2: '', city: '', region: '', postcode: '' };
+export const EMPTY_ADDRESS = { name: '', country: 'United States', address: '', address2: '', city: '', region: '', postcode: '' };
 const EMPTY = { email: '', phone: '', ...EMPTY_ADDRESS, cardNumber: '', expiry: '', cvc: '', billingSame: true, billing: EMPTY_ADDRESS };
 const CARD_FIELDS = ['cardNumber', 'expiry', 'cvc'];
 
@@ -36,12 +36,16 @@ export const clearGuestDraft = () => {
   } catch {}
 };
 
-function addressErrors(a, prefix) {
+export function addressErrors(a, prefix) {
   const e = {};
   const need = (k, msg) => {
     if (!String(a[k] || '').trim()) e[prefix + k] = msg;
   };
-  need('name', 'Enter the full name for delivery.');
+  const nameError = {
+    'billing-': 'Enter the cardholder’s name, as it appears on the card.',
+    'gift-': 'Enter the recipient’s full name.',
+  };
+  need('name', nameError[prefix] || 'Enter the full name for delivery.');
   need('address', 'Enter the street address.');
   need('city', 'Enter the city.');
   if (NEEDS_REGION[a.country]) need('region', a.country === 'United States' ? 'Choose the state.' : `Enter the ${NEEDS_REGION[a.country]}.`);
@@ -66,12 +70,16 @@ export const recipientOf = (v) => ({
   phone: v.phone.trim(),
 });
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Where a wallet order's receipt goes: the email typed in Contact when it's a real one, otherwise the wallet's own. */
+export const walletEmail = (v) => (EMAIL_RE.test(v.email.trim()) ? v.email.trim() : WALLET_DETAILS.email);
+
 /** Every problem in the form, by field id, in the order the fields appear. */
 export function guestErrors(v) {
   const e = {};
   const email = v.email.trim();
   if (!email) e.email = 'Enter your email address.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = 'Enter an email address like name@example.com.';
+  else if (!EMAIL_RE.test(email)) e.email = 'Enter an email address like name@example.com.';
   const phoneDigits = v.phone.replace(/\D/g, '');
   if (v.phone.trim() && phoneDigits.length < 7) e.phone = 'This number looks too short. Include the area code, or leave it empty.';
   Object.assign(e, addressErrors(v, ''));
@@ -143,7 +151,7 @@ function Field({ id, label, hint, error, wide, children, ...input }) {
 }
 
 /** Delivery or billing address. `prefix` keeps ids unique ('' for delivery, 'billing-' for billing). */
-function AddressFields({ prefix, section, value, onChange, form, nameLabel = 'Full name' }) {
+export function AddressFields({ prefix, section, value, onChange, form, nameLabel = 'Full name' }) {
   const id = (k) => prefix + k;
   const text = (k, label, ac, extra = {}) => (
     <Field
@@ -241,7 +249,7 @@ export const WALLET_DETAILS = {
 };
 
 /* With a gift, the wallet pays but the bag goes to the recipient typed in Delivery: `giftTo` is that address and what's still missing from it */
-function WalletSheet({ wallet, total, onPay, onClose, submitting, giftTo }) {
+function WalletSheet({ wallet, total, onPay, onClose, submitting, giftTo, receiptTo }) {
   const ref = useRef(null);
   useEffect(() => {
     const d = ref.current;
@@ -292,6 +300,10 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting, giftTo }) {
                   </>
                 )}
               </dd>
+            </div>
+            <div>
+              <dt>Receipt to</dt>
+              <dd>{receiptTo}</dd>
             </div>
             <div>
               <dt>Pay with</dt>
@@ -471,6 +483,7 @@ export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalle
         onClose={onWalletClose}
         submitting={submitting}
         giftTo={isGift ? { shipTo: recipientOf(v), errors: addressErrors(v, '') } : null}
+        receiptTo={walletEmail(v)}
       />
     </form>
   );

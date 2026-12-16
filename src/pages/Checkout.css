@@ -977,3 +977,42 @@ html[data-theme='dark'] .wallet-sheet {
   line-height: 1.125rem;
   color: var(--grey-cool);
 }
+
+/* Member gift: "Send it to" the address above, or someone new (the same address fields guests use) */
+.gift__to {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.gift__to legend {
+  padding: 0;
+  margin-bottom: 2px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.gift__to .guest__check {
+  margin-top: 0;
+}
+.gift__recipient .profile-grid {
+  gap: 18px 16px;
+  margin-top: 8px;
+}
+.gift__recipient .pfield {
+  gap: 6px;
+}
+.saved__body .gift__recipient .pfield__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--danger);
+}
+@media (max-width: 600px) {
+  .gift__recipient .profile-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 12px;
+  }
+}

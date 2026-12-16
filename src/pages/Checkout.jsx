@@ -8,7 +8,7 @@ import { morphToReceipt } from '../utils/payMorph.js';
 import { arrivalRange } from '../components/OrderTracker.jsx';
 import { plural } from '../utils/plural.js';
 import { cardBrand } from '../utils/cards.js';
-import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, recipientOf, TEST_CARD, useGuestForm, WALLET_DETAILS, WALLETS } from '../components/GuestCheckout.jsx';
+import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, AddressFields, addressErrors, EMPTY_ADDRESS, recipientOf, TEST_CARD, useGuestForm, WALLET_DETAILS, walletEmail, WALLETS } from '../components/GuestCheckout.jsx';
 import GiftOptions, { clearGiftDraft, useGift } from '../components/GiftOptions.jsx';
 import './Checkout.css';
 
@@ -66,6 +66,10 @@ export default function Checkout() {
   const guest = mode === 'guest';
   const form = useGuestForm();
   const gift = useGift();
+  // A member's gift can go to one of their saved addresses or to someone new, typed here
+  const [giftTo, setGiftTo] = useState('saved'); // 'saved' | 'new'
+  const [recipient, setRecipient] = useState(EMPTY_ADDRESS);
+  const [recipientTried, setRecipientTried] = useState(false); // Pay was pressed with the recipient's address incomplete
   const [tried, setTried] = useState(false); // Pay was pressed with details missing
   const [guestDeclined, setGuestDeclined] = useState(null); // the typed card the bank turned down
   const [wallet, setWallet] = useState(null); // the express wallet whose sheet is open
@@ -122,7 +126,11 @@ export default function Checkout() {
   const addr = profile.addresses.find((a) => a.id === addrId) || profile.addresses[0]; // same fallback as the card
   // If the chosen card has gone (removed in another tab, say), fall back to one that can actually pay (not expired)
   const card = profile.cards.find((c) => c.id === cardId) || usable[0] || profile.cards[0];
-  const shipTo = { fullName: addr.name || name, ...addr, phone: profile.phone };
+  const toSomeoneNew = gift.gift.on && giftTo === 'new';
+  const recipientErrors = toSomeoneNew ? addressErrors(recipient, 'gift-') : {};
+  const shipTo = toSomeoneNew
+    ? recipientOf({ ...recipient, phone: '' })
+    : { fullName: addr.name || name, ...addr, phone: profile.phone };
   const retrying = declined && declined.id === card.id; // the declined card is still the one selected
   // Saved cards that can take over after a decline (never the always-declining demo card)
   const alternatives = declined ? usable.filter((c) => !c.declines && c.id !== declined.id) : [];
@@ -211,6 +219,17 @@ export default function Checkout() {
   /** Pay with the selected card, or with `using` when the shopper picks another card after a decline. */
   const pay = (using = card) => {
     if (!lines.length || unavailable || paying.current) return;
+    // A gift to someone new needs their whole address first: show what's missing and go to it
+    const missing = Object.keys(recipientErrors);
+    if (missing.length) {
+      setRecipientTried(true);
+      setTimeout(() => {
+        const field = document.getElementById(missing[0]);
+        field?.focus({ preventScroll: true });
+        field?.scrollIntoView({ block: 'center' });
+      }, 0);
+      return;
+    }
     paying.current = true;
     // The button that was pressed: it becomes the receipt's tick when the payment goes through
     const pressed = window.event?.target?.closest?.('button');
@@ -304,7 +323,7 @@ export default function Checkout() {
             onWalletPay={() =>
               placeGuestOrder(
                 // A gift goes to the recipient typed in Delivery; otherwise the wallet's own address
-                { shipTo: gift.gift.on ? recipientOf(form.values) : WALLET_DETAILS.shipTo, card: WALLETS[wallet].card, email: WALLET_DETAILS.email },
+                { shipTo: gift.gift.on ? recipientOf(form.values) : WALLET_DETAILS.shipTo, card: WALLETS[wallet].card, email: walletEmail(form.values) },
                 false,
                 walletButton.current,
               )
@@ -383,6 +402,31 @@ export default function Checkout() {
               )}
               <p className="saved__note">Arrives {arrivalRange()} by express courier. Gift-wrapped in our signature box and dust bag.</p>
               <GiftOptions gift={gift.gift} set={gift.set} />
+              {gift.gift.on && (
+                <fieldset className="gift__to">
+                  <legend>Send it to</legend>
+                  <label className="guest__check">
+                    <input type="radio" name="gift-to" checked={giftTo === 'saved'} onChange={() => setGiftTo('saved')} />
+                    The address above
+                  </label>
+                  <label className="guest__check">
+                    <input type="radio" name="gift-to" checked={giftTo === 'new'} onChange={() => setGiftTo('new')} />
+                    Someone new
+                  </label>
+                  {giftTo === 'new' && (
+                    <div className="gift__recipient">
+                      <AddressFields
+                        prefix="gift-"
+                        section="shipping"
+                        value={recipient}
+                        onChange={(patch) => setRecipient((r) => ({ ...r, ...patch }))}
+                        form={{ errors: recipientTried ? recipientErrors : {}, leave: () => {} }}
+                        nameLabel="Recipient’s full name"
+                      />
+                    </div>
+                  )}
+                </fieldset>
+              )}
             </div>
           </section>
 
