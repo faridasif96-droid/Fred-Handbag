@@ -968,3 +968,12 @@ html[data-theme='dark'] .wallet-sheet {
 .gift .guest__check {
   margin-top: 4px;
 }
+
+/* Wallet sheet with a gift: says whose address it is */
+.wallet-sheet__note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--grey-cool);
+}

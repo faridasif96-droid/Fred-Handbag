@@ -191,8 +191,9 @@ export default function Product() {
     : undefined;
 
   const buyNow = () => {
-    // Already at the limit in this colour: nothing to add, so go straight to checkout
-    if (full) {
+    // This bag in this colour is already in the cart: check out with it, never add a second one by surprise
+    // (Add to cart is still there for anyone who wants two)
+    if (inCartNow > 0) {
       navigate('/checkout');
       return;
     }
@@ -286,8 +287,8 @@ export default function Product() {
             </div>
 
             <button className="btn btn--lg btn--outline btn--block product__buy" onClick={buyNow}>
-              {/* Buy now checks out the whole cart, so say so when the cart already has bags */}
-              {full ? 'Check out' : cartCount > 0 ? 'Add and check out' : 'Buy now'}
+              {/* Buy now checks out the whole cart, so say so when the cart already has bags; with this bag already in it, it only checks out */}
+              {inCartNow > 0 ? 'Check out' : cartCount > 0 ? 'Add and check out' : 'Buy now'}
             </button>
 
             {added && (

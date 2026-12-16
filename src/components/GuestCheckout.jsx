@@ -54,6 +54,18 @@ function addressErrors(a, prefix) {
   return e;
 }
 
+/** The delivery address as typed, in the shape an order keeps it. */
+export const recipientOf = (v) => ({
+  fullName: v.name.trim(),
+  country: v.country,
+  address: v.address.trim(),
+  address2: v.address2.trim(),
+  city: v.city.trim(),
+  region: v.region,
+  postcode: v.postcode.trim(),
+  phone: v.phone.trim(),
+});
+
 /** Every problem in the form, by field id, in the order the fields appear. */
 export function guestErrors(v) {
   const e = {};
@@ -228,14 +240,25 @@ export const WALLET_DETAILS = {
   shipTo: { fullName: 'Sam Rivera', address: '500 Market Street', address2: '', city: 'San Francisco', region: 'CA', postcode: '94105', country: 'United States' },
 };
 
-function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
+/* With a gift, the wallet pays but the bag goes to the recipient typed in Delivery: `giftTo` is that address and what's still missing from it */
+function WalletSheet({ wallet, total, onPay, onClose, submitting, giftTo }) {
   const ref = useRef(null);
   useEffect(() => {
     const d = ref.current;
     if (wallet && !d.open) d.showModal();
     if (!wallet && d.open) d.close();
   }, [wallet]);
-  const ship = WALLET_DETAILS.shipTo;
+  const ship = giftTo ? giftTo.shipTo : WALLET_DETAILS.shipTo;
+  const missing = giftTo ? Object.keys(giftTo.errors) : [];
+  // Back to the form, on the first part of the recipient's address that's still empty
+  const fixAddress = () => {
+    onClose();
+    setTimeout(() => {
+      const field = document.getElementById(missing[0]);
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ block: 'center' });
+    }, 60);
+  };
   return (
     <dialog
       ref={ref}
@@ -259,7 +282,15 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
             <div>
               <dt>Ship to</dt>
               <dd>
-                {ship.fullName}, {ship.address}, {ship.city}, {ship.region} {ship.postcode}
+                {missing.length ? (
+                  <>The gift’s recipient: add their address in Delivery first.</>
+                ) : (
+                  <>
+                    {ship.fullName}, {ship.address}, {ship.city}
+                    {ship.region ? `, ${ship.region}` : ''} {ship.postcode}
+                    {giftTo && <span className="wallet-sheet__note">The gift’s recipient, from Delivery. {wallet} pays; the bag goes to them.</span>}
+                  </>
+                )}
               </dd>
             </div>
             <div>
@@ -274,9 +305,15 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
             </div>
           </dl>
           <div className="wallet-sheet__actions">
-            <button type="button" className="pay-card__btn" onClick={onPay} disabled={submitting}>
-              {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
-            </button>
+            {missing.length ? (
+              <button type="button" className="pay-card__btn" onClick={fixAddress}>
+                Add the recipient’s address
+              </button>
+            ) : (
+              <button type="button" className="pay-card__btn" onClick={onPay} disabled={submitting}>
+                {submitting ? 'Processing…' : `Pay ${formatPrice(total)}`}
+              </button>
+            )}
             <button type="button" className="wallet-sheet__cancel" onClick={onClose} disabled={submitting}>
               Cancel
             </button>
@@ -427,7 +464,14 @@ export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalle
           )}
         </div>
       </section>
-      <WalletSheet wallet={wallet} total={total} onPay={onWalletPay} onClose={onWalletClose} submitting={submitting} />
+      <WalletSheet
+        wallet={wallet}
+        total={total}
+        onPay={onWalletPay}
+        onClose={onWalletClose}
+        submitting={submitting}
+        giftTo={isGift ? { shipTo: recipientOf(v), errors: addressErrors(v, '') } : null}
+      />
     </form>
   );
 }

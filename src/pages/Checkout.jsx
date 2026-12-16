@@ -8,7 +8,7 @@ import { morphToReceipt } from '../utils/payMorph.js';
 import { arrivalRange } from '../components/OrderTracker.jsx';
 import { plural } from '../utils/plural.js';
 import { cardBrand } from '../utils/cards.js';
-import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, TEST_CARD, useGuestForm, WALLET_DETAILS, WALLETS } from '../components/GuestCheckout.jsx';
+import GuestDetails, { clearGuestDraft, declinesInDemo, DECLINE_CARD, recipientOf, TEST_CARD, useGuestForm, WALLET_DETAILS, WALLETS } from '../components/GuestCheckout.jsx';
 import GiftOptions, { clearGiftDraft, useGift } from '../components/GiftOptions.jsx';
 import './Checkout.css';
 
@@ -301,7 +301,14 @@ export default function Checkout() {
               setWallet(w);
             }}
             wallet={wallet}
-            onWalletPay={() => placeGuestOrder({ shipTo: WALLET_DETAILS.shipTo, card: WALLETS[wallet].card, email: WALLET_DETAILS.email }, false, walletButton.current)}
+            onWalletPay={() =>
+              placeGuestOrder(
+                // A gift goes to the recipient typed in Delivery; otherwise the wallet's own address
+                { shipTo: gift.gift.on ? recipientOf(form.values) : WALLET_DETAILS.shipTo, card: WALLETS[wallet].card, email: WALLET_DETAILS.email },
+                false,
+                walletButton.current,
+              )
+            }
             onWalletClose={() => {
               if (submitting) return;
               setWallet(null);
