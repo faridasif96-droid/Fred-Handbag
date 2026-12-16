@@ -44,7 +44,27 @@ const SECTIONS = [
         </p>
         <p>{POLICY.duties}</p>
         <p>
-          Once your order ships, its page in My orders shows where it is.
+          To see where it is, open the order from the link in your receipt email, or from <Link to="/account">My orders</Link> if you
+          signed in. Checked out as a guest and lost the email? <Link to="/account">Find a guest order</Link> with your email and order
+          number.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'gifts',
+    title: 'Sending a bag as a gift',
+    body: (
+      <>
+        <p>
+          At checkout, tick <strong>This is a gift</strong> before the delivery address. You can add a message, printed on a card inside
+          the box, and leave prices off the packing slip (they’re left off unless you choose otherwise). Every order is gift-wrapped in our
+          signature box and dust bag.
+        </p>
+        <p>
+          Duties and taxes are included in the price, so nothing is due when it arrives. Your card’s billing address is asked for
+          separately, since the bag goes to someone else. Returns and repairs go through the order, from your receipt email, so the
+          person you gave it to can ask you to start one.
         </p>
       </>
     ),
@@ -54,9 +74,10 @@ const SECTIONS = [
     title: 'Returns and exchanges',
     body: (
       <p>
-        {POLICY.returns} of delivery, as long as the bag is unused and in its dust bag. Open the order in{' '}
-        <Link to="/account">My orders</Link> and choose Start a return; we email a prepaid label within one business day. Refunds go back
-        to the card you paid with once the bag reaches the studio.
+        {POLICY.returns} of delivery, as long as the bag is unused and in its dust bag. Open the order from your receipt email (or{' '}
+        <Link to="/account">My orders</Link>, if you signed in) and choose Start a return; we email a prepaid label within one business
+        day. Refunds go back to the card you paid with once the bag reaches the studio. For another colour, return the bag and order the
+        one you’d like.
       </p>
     ),
   },
@@ -69,8 +90,9 @@ const SECTIONS = [
           Every bag has a {POLICY.warranty.charAt(0).toLowerCase() + POLICY.warranty.slice(1)}, and {POLICY.repairs.charAt(0).toLowerCase() + POLICY.repairs.slice(1)}.
         </p>
         <p>
-          To start a repair, open <Link to="/account?tab=care">Care &amp; repairs</Link> in your account and choose the bag. We email a
-          prepaid label within one business day. <Link to="/promise">Read our promise</Link> for what’s covered.
+          To start a repair, reply to any order email and tell us what needs mending, or, if you signed in, choose the bag in{' '}
+          <Link to="/account?tab=care">Care &amp; repairs</Link>. We email a prepaid label within one business day.{' '}
+          <Link to="/promise">Read our promise</Link> for what’s covered.
         </p>
       </>
     ),
@@ -94,16 +116,16 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          We accept Visa, Mastercard and American Express. At checkout we use the address and card saved on your account; you can
-          choose another saved one, or edit them in <Link to="/account?tab=cards">Payment methods</Link> and{' '}
-          <Link to="/account?tab=addresses">Addresses</Link>.
+          We accept Visa, Mastercard and American Express, plus Apple Pay and Google Pay. You don’t need an account: enter your card at
+          checkout, or sign in to use the cards and addresses saved on your account.
         </p>
         <p>
           <strong>If a card is declined:</strong> nothing is charged and your order stays in checkout. You can:
         </p>
         <ul className="help__steps">
-          <li>Pay with another saved card in one tap, right in the message.</li>
-          <li>Check the card’s expiry date, or add a new card, in Payment methods.</li>
+          <li>Choose Enter another card in the message and type a different one, or pay with a wallet.</li>
+          <li>Check the card number, expiry date and security code; everything else you typed is kept.</li>
+          <li>If you signed in, pay with another saved card in one tap, right in the message.</li>
           <li>Ask your bank: they sometimes hold a large first purchase, and their app or a quick call usually clears it.</li>
         </ul>
       </>
@@ -115,6 +137,7 @@ const SECTIONS = [
 const KEYWORDS = {
   sizing: 'size sizing dimensions measurements fit phone strap drop handle cm inches width height depth',
   shipping: 'shipping delivery courier express track tracking country countries duties customs tax gift wrap box',
+  gifts: 'gift gifts present message card note recipient packing slip prices hide wrap wrapping birthday',
   returns: 'return returns refund exchange money back 30 days label',
   repairs: 'warranty repair repairs stitch broken clasp zip strap hardware fix guarantee edge edges paint peeling cracking',
   care: 'care clean cleaning leather condition patina water sun storage dust bag',

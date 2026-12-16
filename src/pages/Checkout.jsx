@@ -75,6 +75,8 @@ export default function Checkout() {
     setDeclined(null);
     setGuestDeclined(null);
     setTried(false);
+    // The form below changes completely, so keep keyboard focus on the switch the shopper just pressed
+    setTimeout(() => document.querySelector('.checkout__switch')?.focus({ preventScroll: true }), 0);
   };
   // Phone: the sticky Pay bar steps aside while the main Pay button is on screen, so there's only one Pay in view
   const [mainPayVisible, setMainPayVisible] = useState(false);
@@ -307,7 +309,20 @@ export default function Checkout() {
             }}
             total={total}
             submitting={submitting}
-            giftOptions={<GiftOptions gift={gift.gift} set={gift.set} />}
+            isGift={gift.gift.on}
+            giftOptions={
+              <GiftOptions
+                gift={gift.gift}
+                set={(patch) => {
+                  gift.set(patch);
+                  // A gift goes to someone else's address, so the card's billing address is asked for separately
+                  if (patch.on === true) form.set({ billingSame: false });
+                  // Unticked before any billing details were typed: back to the usual "same as delivery"
+                  const billingTyped = ['name', 'address', 'city', 'postcode'].some((k) => form.values.billing[k]);
+                  if (patch.on === false && !billingTyped) form.set({ billingSame: true });
+                }}
+              />
+            }
           />
         ) : (
         <div className="pay-card pay-card--details">
@@ -527,7 +542,7 @@ export default function Checkout() {
               )}
               {tried && guestProblems > 0 && (
                 <p className="pay-card__problems" role="alert">
-                  {plural(guestProblems, { one: 'One detail needs', other: `${guestProblems} details need` })} checking before you pay. They’re marked in the form.
+                  {plural(guestProblems, { one: 'One detail needs', other: `${guestProblems} details need` })} checking before you pay. {guestProblems === 1 ? 'It’s' : 'They’re'} marked in the form.
                 </p>
               )}
               {!guestDeclined && (

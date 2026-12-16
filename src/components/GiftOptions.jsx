@@ -73,7 +73,7 @@ export function GiftSummary({ gift }) {
   if (!gift) return null;
   return (
     <p className="gift-summary">
-      <strong>Gift.</strong> {gift.message ? <>The card reads “{gift.message}”.</> : 'No card message.'}{' '}
+      <strong>Gift.</strong> {gift.message ? <>The card reads “{gift.message}”{/[.!?…]$/.test(gift.message) ? '' : '.'}</> : 'No card message.'}{' '}
       {gift.hidePrices ? 'Prices are left off the packing slip.' : 'The packing slip shows prices.'}
     </p>
   );

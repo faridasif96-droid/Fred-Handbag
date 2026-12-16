@@ -131,7 +131,7 @@ function Field({ id, label, hint, error, wide, children, ...input }) {
 }
 
 /** Delivery or billing address. `prefix` keeps ids unique ('' for delivery, 'billing-' for billing). */
-function AddressFields({ prefix, section, value, onChange, form }) {
+function AddressFields({ prefix, section, value, onChange, form, nameLabel = 'Full name' }) {
   const id = (k) => prefix + k;
   const text = (k, label, ac, extra = {}) => (
     <Field
@@ -150,7 +150,7 @@ function AddressFields({ prefix, section, value, onChange, form }) {
   const regionWord = NEEDS_REGION[value.country];
   return (
     <div className="profile-grid">
-      {text('name', 'Full name', 'name', { wide: true })}
+      {text('name', nameLabel, 'name', { wide: true })}
       <Field id={id('country')} label="Country" wide>
         <select id={id('country')} autoComplete={`${section} country-name`} value={value.country} onChange={(e) => onChange({ country: e.target.value, region: '' })}>
           {COUNTRIES.map((c) => (
@@ -288,7 +288,7 @@ function WalletSheet({ wallet, total, onPay, onClose, submitting }) {
 }
 
 /** The form itself. `onSubmit` is Pay: the summary's Pay buttons submit it (form="guest-form"), so Enter in any field pays too. */
-export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalletPay, onWalletClose, total, submitting, giftOptions }) {
+export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalletPay, onWalletClose, total, submitting, giftOptions, isGift }) {
   const v = form.values;
   const digits = v.cardNumber.replace(/\D/g, '');
   const brand = cardBrand(digits);
@@ -357,9 +357,10 @@ export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalle
         </span>
         <div className="saved__body">
           <h2 id="ship-title">Delivery</h2>
-          <AddressFields prefix="" section="shipping" value={v} onChange={form.set} form={form} />
-          <p className="saved__note">Arrives {arrivalRange()} by complimentary express courier. Gift-wrapped in our signature box and dust bag.</p>
+          {/* Asked first, so a gift buyer knows the address they're about to type is the recipient's */}
           {giftOptions}
+          <AddressFields prefix="" section="shipping" value={v} onChange={form.set} form={form} nameLabel={isGift ? 'Recipient’s full name' : 'Full name'} />
+          <p className="saved__note">Arrives {arrivalRange()} by complimentary express courier. Gift-wrapped in our signature box and dust bag.</p>
         </div>
       </section>
 
@@ -416,11 +417,11 @@ export default function GuestDetails({ form, onSubmit, onWallet, wallet, onWalle
           </div>
           <label className="guest__check">
             <input type="checkbox" checked={v.billingSame} onChange={(e) => form.set({ billingSame: e.target.checked })} />
-            Billing address is the same as delivery
+            {isGift ? 'Billing address is the same as delivery (the recipient’s)' : 'Billing address is the same as delivery'}
           </label>
           {!v.billingSame && (
             <fieldset className="guest__billing">
-              <legend>Billing address</legend>
+              <legend>{isGift ? 'Your billing address (the card’s)' : 'Billing address'}</legend>
               <AddressFields prefix="billing-" section="billing" value={v.billing} onChange={form.setBilling} form={form} />
             </fieldset>
           )}

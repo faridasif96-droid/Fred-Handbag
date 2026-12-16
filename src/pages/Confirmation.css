@@ -590,3 +590,7 @@
 .gift-summary strong {
   color: var(--ink);
 }
+/* Inside the order's body it lines up with the details above it, which take their inset from the body */
+.confirm__body .gift-summary {
+  padding-inline: 0;
+}

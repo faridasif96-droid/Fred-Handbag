@@ -25,11 +25,13 @@ export default function Order() {
   const [cancelled, cancelOrder] = useCancellations();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [returnNote, setReturnNote] = useState(''); // e.g. "Return cancelled" after undoing a return
-  const [signedIn] = useSignedIn();
+  const [signedIn, setSignedIn] = useSignedIn();
 
   useEffect(() => {
     document.title = found ? `Order ${number} — FRED HANDBAG` : 'Order not found — FRED HANDBAG';
   }, [number, found]);
+  // A member's order shows their name, address and card, so it opens only when signed in (a guest order opens from its receipt link)
+  const locked = found && !order.guest && !signedIn;
 
   if (!order) {
     return (
@@ -48,6 +50,35 @@ export default function Order() {
         <div className="confirm__actions">
           <Link to="/account" className="confirm__btn confirm__btn--primary">
             {signedIn ? 'See my orders' : 'Find an order'}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (locked) {
+    return (
+      <div className="confirm order-page">
+        <div className="order-page__back">
+          <BackPill fallback="/account" phone />
+        </div>
+        <div className="confirm__message">
+          <h1>Sign in to see this order</h1>
+          <p>Order {number} belongs to an account, so its address and payment details stay private until you sign in.</p>
+        </div>
+        <div className="confirm__actions">
+          <button
+            type="button"
+            className="confirm__btn confirm__btn--primary"
+            onClick={() => {
+              setSignedIn(true);
+              focusSoon('.order-page h1');
+            }}
+          >
+            Sign in with the demo account
+          </button>
+          <Link to="/account" className="confirm__btn">
+            Find a guest order
           </Link>
         </div>
       </div>
@@ -77,7 +108,7 @@ export default function Order() {
       </div>
       <div className="confirm__message order-page__head" data-reveal>
         <span className="confirm__number">Placed {orderDate(order)}</span>
-        <h1>Order <span className="nowrap">{order.number}</span></h1>
+        <h1 tabIndex={-1}>Order <span className="nowrap">{order.number}</span></h1>
         {returnStarted && <span className="status status--return-started order-page__status">Return started</span>}
         {isCancelled && <span className="status status--cancelled order-page__status">Cancelled</span>}
         <p id="order-state" tabIndex={-1} aria-live="polite">

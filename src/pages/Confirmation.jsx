@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { formatPrice } from '../data/products.js';
 import OrderTracker, { Check } from '../components/OrderTracker.jsx';
-import { cardLabel, loadLastOrder } from '../utils/orders.js';
+import { addressLines, cardLabel, loadLastOrder } from '../utils/orders.js';
 import { GiftSummary } from '../components/GiftOptions.jsx';
 import './Confirmation.css';
 
@@ -9,8 +10,30 @@ export default function Confirmation() {
   const { state } = useLocation();
   const order = state?.order || loadLastOrder();
   const ship = order?.shipTo;
-  const shipLine = ship?.address ? [ship.address, ship.city].filter(Boolean).join(', ') : '';
   const bags = order?.lines?.reduce((n, l) => n + l.qty, 0) || 1;
+  useEffect(() => {
+    if (!order) document.title = 'No recent order — FRED HANDBAG';
+  }, [order]);
+
+  // Opened with no order behind it (a new tab, a shared link, a later visit): say so rather than claim a confirmation
+  if (!order) {
+    return (
+      <div className="confirm">
+        <div className="confirm__message" data-reveal>
+          <h1>No recent order in this browser</h1>
+          <p>An order’s confirmation shows here straight after you pay. To check on an order you’ve placed, open it from your receipt email or your account.</p>
+        </div>
+        <div className="confirm__actions" data-reveal style={{ '--reveal-delay': '120ms' }}>
+          <Link to="/account" className="confirm__btn confirm__btn--primary">
+            Find an order
+          </Link>
+          <Link to="/collection" className="confirm__btn">
+            Browse the collection
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="confirm">
@@ -58,10 +81,18 @@ export default function Confirmation() {
             </ul>
 
             <div className="confirm__meta">
-              {shipLine && (
+              {ship?.address && (
                 <div>
                   <small>Shipping to</small>
-                  <span>{shipLine}</span>
+                  {/* The full address, recipient's name first: the check that matters most for a gift */}
+                  <span>
+                    {ship.fullName}
+                    {addressLines(ship).map((ln) => (
+                      <span key={ln} className="order-page__line">
+                        {ln}
+                      </span>
+                    ))}
+                  </span>
                 </div>
               )}
               {order.card && (
