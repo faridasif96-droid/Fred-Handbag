@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system and review notes · Fred Handbag</title>
+<meta name="description" content="The detail behind the FRED HANDBAG case study: the brief, the review process, checkout rules, the design system, speed fixes and every review score.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/case-study/case-study.css">
+</head>
+<body>
+
+<header class="band dark"><div class="wrap">
+  <p class="back"><a href="/case-study/">← Back to the case study</a></p>
+  <h1>Design system and review notes</h1>
+  <p class="lede" style="margin-top:16px">The detail behind the FRED HANDBAG case study, for anyone who wants to check the working.</p>
+</div></header>
+
+<nav class="band" style="padding-block:4px 0" aria-label="Sections"><div class="wrap toc">
+  <a href="#brief">Brief</a><a href="#process">Process</a><a href="#checkout">Checkout</a><a href="#screens">Screens</a><a href="#system">Design system</a><a href="#speed">Speed</a><a href="#scores">Review scores</a>
+</div></nav>
+
+<main>
+<section class="band" id="brief"><div class="wrap lead2">
+  <div><h2>The brief</h2></div>
+  <div>
+    <p>FRED HANDBAG is a fictional label, imagined as six bags in full-grain Tuscan leather, hand-stitched in a Florence studio, priced from $750 to $1,450. The starting point was a Paper design file with desktop and phone pages for home, collection, product, cart, checkout, confirmation and account.</p>
+    <p>The goal was not a pretty mock-up but a shop that would survive a strict review. The whole journey also had to work by keyboard, on a phone and in dark mode.</p>
+    <p><b>Who it's for:</b> someone buying one considered bag, often as a gift, and usually browsing on a phone. This is an assumption from the brief, not research.</p>
+    <p><b>What success would mean:</b> more phone visitors finishing checkout, and few returns because a bag wasn't as pictured. A demo has no sales; the evidence here is review scores, speed and counts.</p>
+  </div>
+</div></section>
+
+<section class="band" id="process" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Process: build, critique, fix, repeat</h2>
+  <p>Each round followed the same loop, and each commit message records what that round changed.</p>
+  <div class="steps" style="margin-top:28px">
+    <div><h3>Critique</h3><p>Two passes: a source review with every bag photo opened, and a live sweep at 1440, 1024, 768 and 375px in light and dark.</p></div>
+    <div><h3>Adjudicate</h3><p>I checked each finding against the code or the photo before it counted, and some I overruled. The detector flagged the cream ground and the italic serif on every desktop page as generic choices; both stayed, because they are the brand.</p></div>
+    <div><h3>Fix in a round</h3><p>Fixes shipped together as a numbered round, from “Round 3” on 1 December to “Round 76” on 10 December.</p></div>
+    <div><h3>Verify live</h3><p>The next critique ran on the deployed site, so a fix only counted once it worked in production.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="checkout"><div class="wrap">
+  <h2>How guest checkout behaves</h2>
+  <div class="two">
+    <div>
+      <ul class="fixlist">
+        <li><b>Wallet first.</b> Apple Pay or Google Pay fills in the address and card, so a phone buyer can pay without typing.</li>
+        <li><b>Problems show when a field is left, not while typing.</b> Pay says how many details still need checking and moves to the first; fixing one clears its message at once.</li>
+        <li><b>The rules are built into the fields.</b> The US state comes from a list, the ZIP code needs 5 digits, the card brand is recognised as you type, and an Amex asks for the 4-digit code on the front.</li>
+        <li><b>Nothing typed is lost.</b> A declined card keeps every detail, and “Enter another card” clears only the card. The details survive a trip back to the cart; the card number is never stored.</li>
+        <li><b>Guest orders stay separate.</b> They don't appear in any account, but the tracking link in the receipt still opens them.</li>
+      </ul>
+      <p class="cap">Counted on the built site. The 12 card-path fields include phone and apartment, which are optional, and a country that starts as United States. Taps exclude typing and the wallet's own Face ID or fingerprint step.</p>
+      <p class="cap">Still a demo: the wallet sheet is a stand-in, and no card details leave the browser.</p>
+    </div>
+    <div class="guest-shots">
+      <img class="shot" src="/case-study/shots/guest-desktop.webp" alt="Guest checkout on desktop: Apple Pay and Google Pay above contact, delivery and card fields, with a mistyped card number marked in red, and the order total and Pay button on the right" width="1440" height="1500" loading="lazy">
+      <img class="shot" src="/case-study/shots/guest-phone.webp" alt="Guest checkout on a phone: city and state side by side, a card number marked This card number isn't valid, expiry and security code side by side, and Pay fixed at the bottom" width="585" height="1266" loading="lazy">
+    </div>
+  </div>
+  <div class="two" style="margin-top:40px">
+    <div>
+      <h3>Never lose the order</h3>
+      <p>A declined card says nothing was charged and the order is still there, keeps Pay within reach with another saved card, and offers one clear help link. Expired cards can't be chosen. Removing a cart line or a saved bag offers a named Undo.</p>
+      <h3 style="margin-top:24px">The phone is its own composition</h3>
+      <p>A bottom tab bar (Home, Shop, Cart, Account) replaced the menu button. The top bar hides on scroll down and returns on scroll up, a sticky Add to cart bar follows the chosen colour, fields are 16px so iOS doesn't zoom, and every target is at least 44px.</p>
+    </div>
+    <div class="phones">
+      <img src="/case-study/shots/home-phone.webp" alt="Home page on a phone with the tab bar at the bottom" width="390" height="844" loading="lazy">
+      <img src="/case-study/shots/product-phone.webp" alt="Riviera Clutch product page on a phone" width="390" height="844" loading="lazy">
+      <img src="/case-study/shots/product-dark-phone.webp" alt="Milano Satchel product page on a phone in dark mode" width="390" height="844" loading="lazy">
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="screens" style="padding-top:0"><div class="wrap">
+  <h2>More of the shop</h2>
+  <div class="shots3">
+    <figure style="margin:0"><img class="shot" src="/case-study/shots/promise-desktop.webp" alt="Our Promise page: the headline Leather handbags made to last, and backed if they don't, beside a street photo" width="1440" height="900" loading="lazy"><figcaption class="cap">Our Promise: returns and repairs in plain words, in one place.</figcaption></figure>
+    <figure style="margin:0"><img class="shot" src="/case-study/shots/collection-desktop.webp" alt="The Collection page: six bags on stone plinths in white cards, each with View bag and Add to cart" width="1440" height="900" loading="lazy"><figcaption class="cap">Collection: every card can add to the cart without leaving the grid.</figcaption></figure>
+    <figure style="margin:0"><img class="shot" src="/case-study/shots/product-desktop.webp" alt="The Soho Tote product page: black bag photo, price $1,450, colour swatches, Add to cart and Buy now" width="1440" height="900" loading="lazy"><figcaption class="cap">Soho Tote: cool stone ground and brushed-gold copy, matched to the bag.</figcaption></figure>
+  </div>
+  <p class="cap" style="margin-top:12px">Clips recorded on the live site at 1280 × 800. Under reduced motion the movement becomes a plain fade, and the clips wait for a tap to play.</p>
+</div></section>
+
+<section class="band" id="system" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="lead2">
+    <div><h2>Design system</h2></div>
+    <div><p>Two type families, five leather colours and one easing curve. They carry the answers above: a craft feel that supports trust, colours that hold contrast, and motion that confirms each step. Each choice is here for a reason a shopper would feel, even if they'd never name it. Values are copied from the site's stylesheet; contrast ratios are worked out on this page.</p></div>
+  </div>
+
+  <div class="sub">
+    <h3 class="subh">Wordmark and type</h3>
+    <div class="mark">
+        <div style="background:#2d1409"><span class="logo" style="color:#f7f3ee" role="img" aria-label="FRED HANDBAG"><svg aria-hidden="true" viewBox="0 0 156.86 44.33" fill="currentColor"><path transform="matrix(1 0 0 1 109.129 0)" d="M0.000 0.000C0.000 0.000 27.121 0.000 27.121 0.000C33.221 0.000 38.196 2.043 42.045 6.130C45.895 10.157 47.790 15.428 47.731 21.942C47.731 28.457 45.835 33.728 42.045 37.755C38.255 41.782 33.280 43.796 27.121 43.796C27.121 43.796 0.666 43.796 0.666 43.796C0.666 43.796 0.666 42.463 0.666 42.463C0.666 42.463 11.219 42.463 11.219 42.463C11.219 42.463 11.219 1.157 11.219 1.157C11.219 1.157 0.000 1.157 0.000 1.157C0.000 1.157 0.000 0.000 0.000 0.000ZM27.121 1.421C27.121 1.421 17.260 1.421 17.260 1.421C17.260 1.421 17.260 42.463 17.260 42.463C17.260 42.463 27.121 42.463 27.121 42.463C31.207 42.463 34.494 41.042 36.982 38.199C39.528 35.356 40.801 31.329 40.801 26.118C40.801 26.118 40.801 17.678 40.801 17.678C40.801 12.467 39.528 8.469 36.982 5.685C34.494 2.843 31.207 1.421 27.121 1.421Z"/><path transform="matrix(1 0 0 1 76.261 0)" d="M21.409 13.148C21.409 13.148 22.742 13.148 22.742 13.148C22.742 13.148 22.742 30.471 22.742 30.471C22.742 30.471 21.409 30.471 21.409 30.471C21.409 30.471 18.122 22.386 18.122 22.386C18.122 22.386 11.016 22.386 11.016 22.386C11.016 22.386 11.016 42.463 11.016 42.463C11.016 42.463 28.161 42.463 28.161 42.463C28.161 42.463 32.691 30.471 32.691 30.471C32.691 30.471 34.113 30.471 34.113 30.471C34.113 30.471 34.113 43.796 34.113 43.796C34.113 43.796 0.000 43.796 0.000 43.796C0.000 43.796 0.000 42.641 0.000 42.641C0.000 42.641 4.975 41.841 4.975 41.841C4.975 41.841 4.975 1.954 4.975 1.954C4.975 1.954 0.000 1.155 0.000 1.155C0.000 1.155 0.000 0.000 0.000 0.000C0.000 0.000 32.869 0.000 32.869 0.000C32.869 0.000 32.869 12.526 32.869 12.526C32.869 12.526 31.639 12.526 31.639 12.526C31.639 12.526 27.184 1.421 27.184 1.421C27.184 1.421 11.016 1.421 11.016 1.421C11.016 1.421 11.016 21.054 11.016 21.054C11.016 21.054 18.122 21.054 18.122 21.054C18.122 21.054 21.409 13.148 21.409 13.148Z"/><path transform="matrix(1 0 0 1 31.18 0)" d="M43.205 39.976C43.205 39.976 44.093 40.953 44.093 40.953C42.139 43.204 39.977 44.329 37.608 44.329C35.239 44.329 33.522 43.855 32.456 42.907C31.449 41.901 30.797 40.213 30.501 37.844C30.501 37.844 29.435 30.471 29.435 30.471C28.665 25.200 25.734 22.564 20.641 22.564C20.641 22.564 16.377 22.564 16.377 22.564C16.377 22.564 16.377 41.841 16.377 41.841C16.377 41.841 21.440 42.641 21.440 42.641C21.440 42.641 21.440 43.796 21.440 43.796C21.440 43.796 5.361 43.796 5.361 43.796C5.361 43.796 5.361 42.641 5.361 42.641C5.361 42.641 10.336 41.841 10.336 41.841C10.336 41.841 10.336 1.954 10.336 1.954C10.336 1.954 0.000 1.421 0.000 1.421C0.000 1.421 1.332 0.000 1.332 0.000C1.332 0.000 20.641 0.000 20.641 0.000C26.563 0.000 30.857 0.948 33.522 2.843C36.187 4.679 37.519 7.492 37.519 11.282C37.519 17.560 33.729 21.202 26.148 22.209C26.148 22.209 26.148 22.564 26.148 22.564C31.893 23.334 35.239 26.443 36.187 31.892C36.187 31.892 36.809 36.600 36.809 36.600C37.105 38.436 37.430 39.798 37.786 40.687C38.200 41.516 38.881 41.930 39.829 41.930C40.836 41.930 41.961 41.279 43.205 39.976ZM20.641 1.421C20.641 1.421 16.377 1.421 16.377 1.421C16.377 1.421 16.377 21.232 16.377 21.232C16.377 21.232 22.506 21.232 22.506 21.232C25.171 21.232 27.244 20.432 28.725 18.833C30.205 17.175 30.945 14.747 30.945 11.549C30.945 11.549 30.945 10.483 30.945 10.483C30.945 4.442 27.511 1.421 20.641 1.421Z"/><path d="M16.079 42.641C16.079 42.641 16.079 43.796 16.079 43.796C16.079 43.796 0.000 43.796 0.000 43.796C0.000 43.796 0.000 42.641 0.000 42.641C0.000 42.641 4.975 41.841 4.975 41.841C4.975 41.841 4.975 1.954 4.975 1.954C4.975 1.954 0.000 1.155 0.000 1.155C0.000 1.155 0.000 0.000 0.000 0.000C0.000 0.000 32.869 0.000 32.869 0.000C32.869 0.000 32.869 13.325 32.869 13.325C32.869 13.325 31.448 13.325 31.448 13.325C31.448 13.325 27.184 1.421 27.184 1.421C27.184 1.421 11.016 1.421 11.016 1.421C11.016 1.421 11.016 21.942 11.016 21.942C11.016 21.942 20.254 21.942 20.254 21.942C20.254 21.942 23.453 13.947 23.453 13.947C23.453 13.947 24.963 13.947 24.963 13.947C24.963 13.947 24.963 31.270 24.963 31.270C24.963 31.270 23.453 31.270 23.453 31.270C23.453 31.270 20.254 23.275 20.254 23.275C20.254 23.275 11.016 23.275 11.016 23.275C11.016 23.275 11.016 41.841 11.016 41.841C11.016 41.841 16.079 42.641 16.079 42.641Z"/></svg><span aria-hidden="true">HANDBAG</span></span></div>
+        <div style="background:#f7f3ee"><span class="logo" style="color:#2d1409" role="img" aria-label="FRED HANDBAG"><svg aria-hidden="true" viewBox="0 0 156.86 44.33" fill="currentColor"><path transform="matrix(1 0 0 1 109.129 0)" d="M0.000 0.000C0.000 0.000 27.121 0.000 27.121 0.000C33.221 0.000 38.196 2.043 42.045 6.130C45.895 10.157 47.790 15.428 47.731 21.942C47.731 28.457 45.835 33.728 42.045 37.755C38.255 41.782 33.280 43.796 27.121 43.796C27.121 43.796 0.666 43.796 0.666 43.796C0.666 43.796 0.666 42.463 0.666 42.463C0.666 42.463 11.219 42.463 11.219 42.463C11.219 42.463 11.219 1.157 11.219 1.157C11.219 1.157 0.000 1.157 0.000 1.157C0.000 1.157 0.000 0.000 0.000 0.000ZM27.121 1.421C27.121 1.421 17.260 1.421 17.260 1.421C17.260 1.421 17.260 42.463 17.260 42.463C17.260 42.463 27.121 42.463 27.121 42.463C31.207 42.463 34.494 41.042 36.982 38.199C39.528 35.356 40.801 31.329 40.801 26.118C40.801 26.118 40.801 17.678 40.801 17.678C40.801 12.467 39.528 8.469 36.982 5.685C34.494 2.843 31.207 1.421 27.121 1.421Z"/><path transform="matrix(1 0 0 1 76.261 0)" d="M21.409 13.148C21.409 13.148 22.742 13.148 22.742 13.148C22.742 13.148 22.742 30.471 22.742 30.471C22.742 30.471 21.409 30.471 21.409 30.471C21.409 30.471 18.122 22.386 18.122 22.386C18.122 22.386 11.016 22.386 11.016 22.386C11.016 22.386 11.016 42.463 11.016 42.463C11.016 42.463 28.161 42.463 28.161 42.463C28.161 42.463 32.691 30.471 32.691 30.471C32.691 30.471 34.113 30.471 34.113 30.471C34.113 30.471 34.113 43.796 34.113 43.796C34.113 43.796 0.000 43.796 0.000 43.796C0.000 43.796 0.000 42.641 0.000 42.641C0.000 42.641 4.975 41.841 4.975 41.841C4.975 41.841 4.975 1.954 4.975 1.954C4.975 1.954 0.000 1.155 0.000 1.155C0.000 1.155 0.000 0.000 0.000 0.000C0.000 0.000 32.869 0.000 32.869 0.000C32.869 0.000 32.869 12.526 32.869 12.526C32.869 12.526 31.639 12.526 31.639 12.526C31.639 12.526 27.184 1.421 27.184 1.421C27.184 1.421 11.016 1.421 11.016 1.421C11.016 1.421 11.016 21.054 11.016 21.054C11.016 21.054 18.122 21.054 18.122 21.054C18.122 21.054 21.409 13.148 21.409 13.148Z"/><path transform="matrix(1 0 0 1 31.18 0)" d="M43.205 39.976C43.205 39.976 44.093 40.953 44.093 40.953C42.139 43.204 39.977 44.329 37.608 44.329C35.239 44.329 33.522 43.855 32.456 42.907C31.449 41.901 30.797 40.213 30.501 37.844C30.501 37.844 29.435 30.471 29.435 30.471C28.665 25.200 25.734 22.564 20.641 22.564C20.641 22.564 16.377 22.564 16.377 22.564C16.377 22.564 16.377 41.841 16.377 41.841C16.377 41.841 21.440 42.641 21.440 42.641C21.440 42.641 21.440 43.796 21.440 43.796C21.440 43.796 5.361 43.796 5.361 43.796C5.361 43.796 5.361 42.641 5.361 42.641C5.361 42.641 10.336 41.841 10.336 41.841C10.336 41.841 10.336 1.954 10.336 1.954C10.336 1.954 0.000 1.421 0.000 1.421C0.000 1.421 1.332 0.000 1.332 0.000C1.332 0.000 20.641 0.000 20.641 0.000C26.563 0.000 30.857 0.948 33.522 2.843C36.187 4.679 37.519 7.492 37.519 11.282C37.519 17.560 33.729 21.202 26.148 22.209C26.148 22.209 26.148 22.564 26.148 22.564C31.893 23.334 35.239 26.443 36.187 31.892C36.187 31.892 36.809 36.600 36.809 36.600C37.105 38.436 37.430 39.798 37.786 40.687C38.200 41.516 38.881 41.930 39.829 41.930C40.836 41.930 41.961 41.279 43.205 39.976ZM20.641 1.421C20.641 1.421 16.377 1.421 16.377 1.421C16.377 1.421 16.377 21.232 16.377 21.232C16.377 21.232 22.506 21.232 22.506 21.232C25.171 21.232 27.244 20.432 28.725 18.833C30.205 17.175 30.945 14.747 30.945 11.549C30.945 11.549 30.945 10.483 30.945 10.483C30.945 4.442 27.511 1.421 20.641 1.421Z"/><path d="M16.079 42.641C16.079 42.641 16.079 43.796 16.079 43.796C16.079 43.796 0.000 43.796 0.000 43.796C0.000 43.796 0.000 42.641 0.000 42.641C0.000 42.641 4.975 41.841 4.975 41.841C4.975 41.841 4.975 1.954 4.975 1.954C4.975 1.954 0.000 1.155 0.000 1.155C0.000 1.155 0.000 0.000 0.000 0.000C0.000 0.000 32.869 0.000 32.869 0.000C32.869 0.000 32.869 13.325 32.869 13.325C32.869 13.325 31.448 13.325 31.448 13.325C31.448 13.325 27.184 1.421 27.184 1.421C27.184 1.421 11.016 1.421 11.016 1.421C11.016 1.421 11.016 21.942 11.016 21.942C11.016 21.942 20.254 21.942 20.254 21.942C20.254 21.942 23.453 13.947 23.453 13.947C23.453 13.947 24.963 13.947 24.963 13.947C24.963 13.947 24.963 31.270 24.963 31.270C24.963 31.270 23.453 31.270 23.453 31.270C23.453 31.270 20.254 23.275 20.254 23.275C20.254 23.275 11.016 23.275 11.016 23.275C11.016 23.275 11.016 41.841 11.016 41.841C11.016 41.841 16.079 42.641 16.079 42.641Z"/></svg><span aria-hidden="true">HANDBAG</span></span></div>
+      </div>
+    <p class="cap" style="margin:10px 0 20px">FRED is drawn letterforms, taken unchanged from the design file. HANDBAG sits beneath in Source Sans 3 Light, spaced 0.35em.</p>
+    <div class="sys-grid" style="margin-top:0">
+      <div class="panel">
+        <div class="face serif"><span class="aa">Aa</span><span class="nm">Source Serif 4</span></div>
+        <p class="glyphs serif">Leather, <i>made by hand</i> in Florence.</p>
+        <p class="why"><b>Why:</b> a book face reads as craft, and its optical sizes keep 44px titles crisp. It's kept to titles and the italic accent line, so it stays special.</p>
+      </div>
+      <div class="panel">
+        <div class="face"><span class="aa">Aa</span><span class="nm">Source Sans 3</span></div>
+        <p class="glyphs">Add to cart · Free returns for 30 days</p>
+        <p class="why"><b>Why:</b> the serif's sister face, so the two sit together without clashing, and it stays clear at 14px on a phone. Buttons are in sentence case: the first build's capitals read as shouting. Sizes are in rem, so text follows the reader's own default size.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 class="subh">Colour</h3>
+    <div class="swatches" data-sw='[["Orange","#b34700","Buttons and links"],["Rust","#c4622d","Icons and their tinted circles"],["Espresso","#2d1409","Dark grounds, the wordmark"],["Chestnut","#512100","Deep accents, gradients"],["Cocoa","#3d1f0d","Story bands"]]'></div>
+    <div class="sys-grid">
+      <div class="w8 panel">
+        <h3>The one colour change from the design file</h3>
+        <p>White text on the file's orange fell short of the 4.5:1 minimum for normal text. Darkening it a step kept the leather warmth and made every button and link readable.</p>
+        <div class="fix" id="fix"></div>
+      </div>
+      <div class="w4 panel">
+        <h3>How colour is used</h3>
+        <ul class="rules">
+          <li><b>1</b><span>filled orange button per view, for the next step; the rest are outlined</span></li>
+          <li><b>4.5:1</b><span>at least, for all text, in both themes</span></li>
+          <li><b>3:1</b><span>at least, for every field edge, so inputs never disappear</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 class="subh">Details</h3>
+    <div class="sys-grid" style="margin-top:0">
+      <div class="panel">
+        <h3>Buttons and touch</h3>
+        <div class="btns"><button type="button" class="dbtn">Add to cart</button><button type="button" class="dbtn out">Buy now</button></div>
+        <p class="why"><b>Why:</b> one filled button makes the next step obvious; the outlined one is there without competing. The outline is drawn inside the button, so nothing shifts when it changes. Hover lifts only for a mouse, so a tap never leaves a button stuck mid-hover.</p>
+        <ul class="rules" style="margin-top:16px">
+          <li><b>44px</b><span>minimum for anything you can tap on a phone</span></li>
+          <li><b>16px</b><span>text in form fields, so iOS doesn't zoom in on focus</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Easing</h3>
+        <div class="ease">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Easing curve: fast start, long gentle settle"><rect x="0" y="0" width="120" height="120" fill="none" stroke="var(--line)"/><line x1="0" y1="120" x2="120" y2="0" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M0 120 C27.6 0 38.4 0 120 0" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><text x="0" y="136">time</text></svg>
+          <div>
+            <p style="margin:0"><code style="font-size:14px">cubic-bezier(0.23, 1, 0.32, 1)</code></p>
+            <span class="tl">Site easing</span><div class="track" aria-hidden="true"><i></i></div>
+            <span class="tl">Linear</span><div class="track lin" aria-hidden="true"><i></i></div>
+            <button type="button" class="replay" id="replay">Compare with linear</button>
+          </div>
+        </div>
+        <p class="why" style="margin-top:14px"><b>Why:</b> one strong ease-out everywhere. Things respond at once and then settle, so the site feels quick without feeling jumpy. <b>Rule:</b> an animation has to answer something the shopper is wondering, such as “did that work?” or “where did it go?”. Four earned their place; they're shown in <a href="/case-study/#choose">the case study</a>, under questions 2 and 3.</p>
+      </div>
+      <div class="w12 panel dark-panel">
+        <img class="shot" src="/case-study/shots/home-dark-desktop.webp" alt="The home page in dark mode" width="1440" height="900" loading="lazy">
+        <div><h3>Dark mode, the same idea at night</h3><p class="why" style="margin:0">The site follows the device by default, with a choice in Account settings. Espresso replaces cream, the italic line warms to copper, and every pair is checked at 4.5:1 again. <b>Why:</b> for anyone whose phone is set to dark, a bright white shop is glare, not luxury.</p></div>
+      </div>
+      <div class="w12 panel cursor-panel">
+        <div class="cursors"><div style="background:#f7f3ee"><img src="/case-study/cursor.svg" alt="The default cursor: a tan arrow with a stitched edge" width="64" height="64"></div><div style="background:#2d1409"><img src="/case-study/cursor-link.svg" alt="The link cursor: the same arrow in deeper brown" width="64" height="64"></div></div>
+        <div><h3>A cursor cut from the same hide</h3><p class="why" style="margin:0">A tan arrow with a saddle stitch, and a deeper brown over links. <b>Why:</b> it's the one brand detail present on every screen, and the white halo keeps it findable on cream, on photos and in dark mode. Mouse only; text fields keep the I-beam.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="speed"><div class="wrap">
+  <h2>Speed and quality on the live site</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Page</th><th class="n">Performance</th><th class="n">Accessibility</th><th class="n opt">Best practices</th><th class="n">Largest paint</th><th class="n opt">Layout shift</th></tr></thead>
+    <tbody>
+      <tr><td>Home, desktop</td><td class="n">100</td><td class="n">100</td><td class="n opt">100</td><td class="n">0.4 s</td><td class="n opt">0</td></tr>
+      <tr><td>Home, phone (slow 4G)</td><td class="n">100</td><td class="n">100</td><td class="n opt">100</td><td class="n">0.9 s</td><td class="n opt">0.001</td></tr>
+      <tr><td>Product page, desktop</td><td class="n">100</td><td class="n">100</td><td class="n opt">100</td><td class="n">0.5 s</td><td class="n opt">0</td></tr>
+      <tr><td>Product page, phone (slow 4G)</td><td class="n">98</td><td class="n">100</td><td class="n opt">100</td><td class="n">2.3 s</td><td class="n opt">0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Lighthouse 13 on the live site, 9 Dec 2026, after the speed fix: median of three runs, default throttling.</p>
+  <div class="two" style="margin-top:20px">
+    <div class="panel"><h3>Phones waited too long for the main image, so I fixed it</h3>
+      <p>On a throttled phone the live home page took 3.8 s to show its main content, and the product page 3.7 s to show the bag. Google counts 2.5 s or less as good. Four changes:</p>
+      <ul class="fixlist">
+        <li>Fonts come from the site itself, so no second server and no stylesheet hold up the first paint.</li>
+        <li>A line in the page head asks for each page's main photo at once, instead of waiting for the app to load.</li>
+        <li>The 360° view's eight photos wait until you scroll near it, instead of competing with the main photo.</li>
+        <li>The first page you land on appears at once; the fade is kept for moving between pages.</li>
+      </ul>
+      <div class="scroll"><table class="mini">
+        <thead><tr><th>Live site, phone</th><th class="n">Before</th><th class="n">After</th></tr></thead>
+        <tbody>
+          <tr><td>Home: main content shows</td><td class="n">3.8 s</td><td class="n">0.9 s</td></tr>
+          <tr><td>Home: performance score</td><td class="n">88</td><td class="n">100</td></tr>
+          <tr><td>Product: bag photo shows</td><td class="n">3.7 s</td><td class="n">2.3 s</td></tr>
+          <tr><td>Product: performance score</td><td class="n">89</td><td class="n">98</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap" style="margin:8px 0 0">Lighthouse 13 phone settings on the live site, 9 Dec 2026, before and after deploying the change.</p></div>
+    <div class="panel"><h3>100 for accessibility is a floor, not proof</h3><p style="margin:0">It means every automated check passed, and automated tools catch only part of what blocks real people. Focus order and keyboard paths were part of each review, and contrast was measured, but the shop hasn't yet been used with a screen reader or by anyone who relies on one.</p></div>
+  </div>
+  <p style="margin-top:18px">The last full sweep on 2 December found no overflow, clipped text, broken images, AA contrast failures or console errors at any width, in either theme.</p>
+</div></section>
+
+<section class="band" id="scores" style="padding-top:0"><div class="wrap">
+  <h2>Review scores</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Measure</th><th class="n">First review</th><th class="n">2 Dec</th><th class="n">Latest review, 16 Dec</th></tr></thead>
+    <tbody>
+      <tr><td>Usability score (10 heuristics, 0–4 each)</td><td class="n">18 / 40</td><td class="n">39 / 40</td><td class="n">30 / 40</td></tr>
+      <tr><td>Blocking (P0) and serious (P1) issues</td><td class="n">3</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>Error prevention heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
+      <tr><td>Error recovery heuristic</td><td class="n">0 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
+      <tr><td>Consistency heuristic</td><td class="n">1 / 4</td><td class="n">4 / 4</td><td class="n">3 / 4</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel" style="margin-top:18px"><h3>Why the score went from 39 to around 30</h3><p style="margin:0">On 16 December I ran the review again with fresh reviewers and a stricter brief that asked what a $1,100 gift buyer checks: tax, arrival date, gift options, and how guests and members fit together. It scored 30 and caught two serious problems my own testing had missed: Enter didn't pay on the guest form, and a guest's tracking link opened the sample member's account. I fixed both that day, plus four smaller ones, and a second fresh review scored 29. The fixes held; what it marked serious instead was what the earlier reviews never asked about: no gift options, duties left to the recipient at the door, and an Account page that shows the sample member to a guest. Reviewers land a point or two apart, so 39 and 29 answer different questions rather than showing the shop got worse. Later that day I built all three. The next review scored 28: those gaps were closed, but the new gift flow had opened two of its own (a gift billed to the recipient&#8217;s address, and member orders still visible after signing out). I fixed those, and the next review scored 31. It found two more serious problems (&#8220;Add and check out&#8221; adding a second bag, and wallets ignoring a gift&#8217;s recipient); with those fixed, the latest review scored 30 and found nothing serious. Thirty is where this stricter brief settles: every heuristic at 3 of 4.</p></div>
+  <p class="more"><a href="/case-study/">← Back to the case study</a></p>
+</div></section>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Enlarged view"><button type="button" class="x" id="lbx">Close</button><div id="lbc"></div></dialog>
+<script src="/case-study/case-study.js"></script>
+</body>
+</html>
