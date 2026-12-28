@@ -1,6 +1,7 @@
 // Shared by the case study and its notes page; each piece runs only where its markup is present
 {
 const still=matchMedia('(prefers-reduced-motion: reduce)');
+const touch=matchMedia('(hover: none) and (pointer: coarse)').matches; // no pointer or arrow keys to mention
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const fmt=r=>(Math.floor(r*10)/10).toFixed(1)+':1';
@@ -79,6 +80,7 @@ const setSel=i=>{sel=i;box.setAttribute('aria-valuenow',i+1);
 const idxAt=e=>{const r=box.getBoundingClientRect(),W=r.width,l=34,rr=W<520?14:56;return Math.max(0,Math.min(scores.length-1,Math.round((e.clientX-r.left-l)/(W-l-rr)*(scores.length-1))))};
 box.addEventListener('pointermove',e=>setSel(idxAt(e)));
 box.addEventListener('pointerdown',e=>setSel(idxAt(e)));
+if(touch)readout.textContent='Drag along the line to read any run.';
 const hint0=readout.textContent;
 const clearSel=()=>{sel=null;box.setAttribute('aria-valuenow',scores.length);box.removeAttribute('aria-valuetext');readout.textContent=hint0;draw()};
 box.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!box.matches(':focus-visible'))clearSel()});
@@ -107,11 +109,26 @@ document.querySelectorAll('.ba').forEach((ba,n)=>{
   r.addEventListener('input',()=>set(+r.value));
   let drag=null;const at=e=>{const b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
   c.addEventListener('pointerdown',e=>{if(drag!==null||e.button)return;drag=e.pointerId;c.setPointerCapture(e.pointerId);at(e);r.focus({preventScroll:true})});
+  c.addEventListener('mousedown',e=>e.preventDefault()); // keep focus on the range, so arrow keys work after a drag
   c.addEventListener('pointermove',e=>{if(e.pointerId===drag)at(e)});
   const end=e=>{if(e.pointerId===drag)drag=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
-  set(50);
+  // Rest where the old version's problems show. The first time it's in view, sweep across once to show it moves
+  const rest=+ba.dataset.rest||50;set(rest);
+  let raf=0,swept=still.matches;
+  const stop=()=>{swept=true;cancelAnimationFrame(raf)};
+  const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+  const sweep=()=>{const t0=performance.now(),far=8,out=800,hold=250,back=800;
+    const step=now=>{const t=now-t0;
+      if(t<out)set(rest+(far-rest)*ease(Math.max(0,t)/out));
+      else if(t<out+hold)set(far);
+      else if(t<out+hold+back)set(far+(rest-far)*ease((t-out-hold)/back));
+      else{set(rest);return}
+      raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step)};
+  c.addEventListener('pointerdown',stop,true);r.addEventListener('focus',stop);r.addEventListener('input',stop);
+  if(!swept)new IntersectionObserver(([e],o)=>{if(swept)return o.disconnect();if(e.isIntersecting){swept=true;o.disconnect();sweep()}},{threshold:.6}).observe(c);
   const bar=document.createElement('div');bar.className='cmp-bar';
-  const hint=document.createElement('span');hint.textContent='Drag across the picture, or use the arrow keys.';
+  const hint=document.createElement('span');hint.textContent=touch?'Drag across the picture.':'Drag across the picture, or use the arrow keys.';
   const tog=document.createElement('button');tog.type='button';tog.className='replay';tog.textContent='Side by side';
   tog.onclick=()=>{const side=ba.hidden;tog.textContent=side?'Use the slider':'Side by side';ba.hidden=!side;c.hidden=side;hint.hidden=side};
   bar.append(tog,hint);
