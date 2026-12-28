@@ -87,6 +87,7 @@ svg text{font:14px 'Source Sans 3',system-ui,sans-serif;fill:var(--soft);paint-o
 .shots img,.shot{border-radius:8px;border:1px solid var(--line)}
 .bas{display:grid;gap:14px;margin-top:24px}
 .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ba[hidden]{display:none}
 .ba figure{margin:0;display:grid;gap:8px}
 .ba--phone{max-width:640px}
 .ba--phone img{border-radius:16px}
@@ -223,12 +224,12 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 .cmp__line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0000002e;pointer-events:none}
 .cmp__knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#1d1714;display:grid;place-items:center;box-shadow:0 4px 14px #0000004d;font:700 15px/1 'Source Sans 3',system-ui,sans-serif;letter-spacing:1px}
 .cmp:has(input:focus-visible) .cmp__knob{outline:3px solid var(--accent);outline-offset:3px}
-.cmp__tag{position:absolute;top:10px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#1d1714d9;color:#fff;pointer-events:none;transition:opacity .2s}
+.cmp__tag{position:absolute;bottom:10px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#1d1714d9;color:#fff;pointer-events:none;transition:opacity .2s}
 .cmp__tag--b{left:10px}.cmp__tag--a{right:10px;background:#b34700}
 .cmp[data-near=before] .cmp__tag--b,.cmp[data-near=after] .cmp__tag--a{opacity:0}
 .cmp input{position:absolute;inset:auto 0 0 0;width:100%;opacity:0;pointer-events:none}
 .cmp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px;color:var(--soft)}
-.cmp-bar .replay{min-height:40px;font-size:14px}
+.cmp-bar .replay{font-size:14px}
 /* Interactive: score chart */
 #chart{cursor:crosshair;border-radius:6px;touch-action:pan-y}
 #chart:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -243,13 +244,20 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 .tasks button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
 .tasks button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.tasks button:hover{border-color:var(--accent)}}
-.device{position:relative;border-radius:36px;border:10px solid #0e0a08;background:#0e0a08;box-shadow:0 30px 60px -30px #000;overflow:hidden;aspect-ratio:390/780;max-height:82vh;width:100%;margin-inline:auto}
+.device{position:relative;border-radius:36px;border:10px solid #0e0a08;background:#0e0a08;box-shadow:0 30px 60px -30px #000;overflow:hidden;aspect-ratio:390/780;width:min(100%,41vh);min-width:min(100%,320px);margin-inline:auto;scroll-margin-block:76px 16px}
+.device iframe:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .device iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 .device .load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;color:var(--cream);background:radial-gradient(120% 90% at 70% 0%,#5a2a0e 0%,var(--esp) 60%)}
 .device .load p{color:#e3d3c3;margin:0;font-size:15px}
 .cards{font-size:15px;color:var(--soft);margin-top:16px}
 .cards code{font:14px ui-monospace,Consolas,monospace;color:var(--ink);white-space:nowrap}
 @media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.device{max-width:390px}}
+/* Press feedback */
+.replay,.clip button{transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.tasks button{transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .2s ease,background-color .2s ease}
+.replay:active,.clip button:active,#loadshop:active,dialog.lb .x:active{transform:scale(.97)}
+.tasks button:active{transform:scale(.99)}
+@media (prefers-reduced-motion:reduce){.replay:active,.clip button:active,#loadshop:active,dialog.lb .x:active,.tasks button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -719,6 +727,10 @@ const setSel=i=>{sel=i;box.setAttribute('aria-valuenow',i+1);
 const idxAt=e=>{const r=box.getBoundingClientRect(),W=r.width,l=34,rr=W<520?14:56;return Math.max(0,Math.min(scores.length-1,Math.round((e.clientX-r.left-l)/(W-l-rr)*(scores.length-1))))};
 box.addEventListener('pointermove',e=>setSel(idxAt(e)));
 box.addEventListener('pointerdown',e=>setSel(idxAt(e)));
+const hint0=readout.textContent;
+const clearSel=()=>{sel=null;box.setAttribute('aria-valuenow',scores.length);box.removeAttribute('aria-valuetext');readout.textContent=hint0;draw()};
+box.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!box.matches(':focus-visible'))clearSel()});
+box.addEventListener('blur',clearSel);
 box.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];let i=sel??scores.length-1;
   if(k)i=Math.max(0,Math.min(scores.length-1,i+k));else if(e.key==='Home')i=0;else if(e.key==='End')i=scores.length-1;else if(e.key==='PageUp')i=Math.min(scores.length-1,i+10);else if(e.key==='PageDown')i=Math.max(0,i-10);else return;
   e.preventDefault();setSel(i)});
@@ -740,15 +752,15 @@ document.querySelectorAll('.ba').forEach((ba,n)=>{
   c.append(after,bw,line,tb,ta,r);
   const set=v=>{v=Math.max(0,Math.min(100,v));c.style.setProperty('--pos',v+'%');r.value=v;r.setAttribute('aria-valuetext',`${Math.round(v)}% showing before`);c.dataset.near=v<12?'before':v>88?'after':''};
   r.addEventListener('input',()=>set(+r.value));
-  let drag=false;const at=e=>{const b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
-  c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);at(e);r.focus({preventScroll:true})});
-  c.addEventListener('pointermove',e=>{if(drag)at(e)});
-  c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false);
+  let drag=null;const at=e=>{const b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
+  c.addEventListener('pointerdown',e=>{if(drag!==null||e.button)return;drag=e.pointerId;c.setPointerCapture(e.pointerId);at(e);r.focus({preventScroll:true})});
+  c.addEventListener('pointermove',e=>{if(e.pointerId===drag)at(e)});
+  const end=e=>{if(e.pointerId===drag)drag=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
   set(50);
   const bar=document.createElement('div');bar.className='cmp-bar';
   const hint=document.createElement('span');hint.textContent='Drag across the picture, or use the arrow keys.';
-  const tog=document.createElement('button');tog.type='button';tog.className='replay';tog.textContent='Side by side';tog.setAttribute('aria-pressed','false');
-  tog.onclick=()=>{const side=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',side);ba.hidden=!side;c.hidden=side;hint.hidden=side};
+  const tog=document.createElement('button');tog.type='button';tog.className='replay';tog.textContent='Side by side';
+  tog.onclick=()=>{const side=ba.hidden;tog.textContent=side?'Use the slider':'Side by side';ba.hidden=!side;c.hidden=side;hint.hidden=side};
   bar.append(tog,hint);
   ba.hidden=true;ba.after(c,bar);
 });
@@ -760,8 +772,10 @@ const go=(path,bag)=>{
   if(bag){try{const cart=JSON.parse(localStorage.getItem('fred-cart')||'[]');if(!cart.length)localStorage.setItem('fred-cart',JSON.stringify([{id:'riviera-clutch__Cream',slug:'riviera-clutch',color:'Cream',qty:1}]))}catch(e){}}
   if(!frame){frame=document.createElement('iframe');frame.title='The live FRED HANDBAG shop';dev.replaceChildren(frame)}
   frame.src=path;
+  const b=dev.getBoundingClientRect();
+  if(b.top<60||b.bottom>innerHeight)dev.scrollIntoView({block:b.height>innerHeight-76?'start':'nearest',behavior:still.matches?'auto':'smooth'});
 };
-document.getElementById('loadshop').onclick=()=>{go('/');};
+document.getElementById('loadshop').onclick=()=>{go('/');frame.focus({preventScroll:true})};
 tasks.forEach(b=>b.onclick=()=>{tasks.forEach(x=>x.setAttribute('aria-pressed',x===b));go(b.dataset.go,b.hasAttribute('data-bag'))});
 }
 </script>
