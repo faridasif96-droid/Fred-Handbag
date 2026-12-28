@@ -42,7 +42,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .dark{background:var(--esp);color:var(--cream)}
 .dark p{color:#e3d3c3}
-.dark a{color:#f0a067}
+.dark a,.hero a{color:#f0a067}
 .hero{background:radial-gradient(120% 90% at 70% 0%,#5a2a0e 0%,var(--esp) 55%);color:var(--cream);padding-bottom:0}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
 .hero h1 em{font-style:italic;font-weight:500;color:#f0a067}
@@ -204,12 +204,17 @@ footer{font-size:14px;color:#c7ad95;border-top:1px solid #4a2d1c;padding-top:20p
 .zoom{cursor:zoom-in}
 .zoom:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .enl{position:absolute;left:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(29,23,20,.78);color:#fff;font:600 14px 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
+.clip .enl{right:auto}
 .enl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:94vh;overflow:visible}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:94dvh;overflow:visible}
+html:has(dialog.lb[open]){overflow:hidden;scrollbar-gutter:stable;background:#16100c}
 dialog.lb::backdrop{background:rgba(14,10,8,.9)}
-dialog.lb img,dialog.lb video{display:block;max-width:min(96vw,1600px);max-height:86vh;width:auto;height:auto;border-radius:8px}
+dialog.lb img,dialog.lb video{display:block;max-width:min(96vw,1600px);max-height:calc(94dvh - 150px);width:auto;height:auto;border-radius:8px}
 dialog.lb p{color:#e9dccf;font-size:15px;margin:10px 0 0;max-width:90ch}
-dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;border:0;border-radius:22px;background:#f7f3ee;color:#1d1714;font:600 15px 'Source Sans 3',system-ui,sans-serif;padding:0 16px;cursor:pointer}
+dialog.lb .pan{overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}
+dialog.lb .pan img{max-width:none;height:min(560px,calc(94dvh - 190px))}
+dialog.lb .pan:focus-visible{outline:2px solid #f0a067;outline-offset:2px}
+dialog.lb .x{display:block;margin:0 0 8px auto;min-width:44px;min-height:44px;border:0;border-radius:22px;background:#f7f3ee;color:#1d1714;font:600 15px 'Source Sans 3',system-ui,sans-serif;padding:0 16px;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){dialog.lb[open]{animation:lbin .25s cubic-bezier(.23,1,.32,1)}@keyframes lbin{from{opacity:0;transform:scale(.97)}}}
 @media (prefers-reduced-motion:no-preference){.phone{animation:lean 1s cubic-bezier(.23,1,.32,1) .2s both}@keyframes lean{from{transform:translateY(40px);opacity:0}}}
 @media(max-width:900px){.sum{grid-template-columns:minmax(0,1fr)}.clips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.clip,.clip:nth-child(-n+2){grid-column:auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr)}}
@@ -570,7 +575,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band" id="try"><div class="wrap try">
   <div>
     <h2>Try it yourself</h2>
-    <p>This is the live shop, in a phone. Pick a task and the phone goes there; then do it with your own fingers. Nothing is charged and nothing ships: it's a demo, and any order you place stays in this browser.</p>
+    <p>This is the live shop, in a phone. Pick a task and the phone goes there, then try it yourself. Nothing is charged and nothing ships: it's a demo, and any order you place stays in this browser.</p>
     <ul class="tasks" id="tasks">
       <li><button type="button" data-go="/product/riviera-clutch" aria-pressed="false"><b>Choose a bag</b><span>Spin the Riviera Clutch, change its colour, then add it.</span></button></li>
       <li><button type="button" data-go="/checkout" data-bag aria-pressed="false"><b>Press Pay on an empty form</b><span>A clutch goes in the bag for you; press Pay with nothing filled in. The first build took this order.</span></button></li>
@@ -644,7 +649,7 @@ dialog.lb .x{position:absolute;right:0;top:-52px;min-width:44px;min-height:44px;
 <section class="band dark" id="next"><div class="wrap">
   <h2>What it would take to sell for real</h2>
   <div class="next" style="margin-top:24px">
-    <div><h3>From 3 to 4</h3><p>The latest review found nothing serious and scored every heuristic 3 of 4. What stands between 3 and 4 is mostly gifting and trust: a gift receipt the recipient can exchange with, members sending a gift to a new address, a way to ask the studio before buying, and material claims that fit the silk-satin clutch.</p></div>
+    <div><h3>From 3 to 4</h3><p>The latest review found nothing serious and scored every heuristic 3 of 4. What stands between 3 and 4 is mostly gifting and trust: a gift receipt the recipient can exchange with, a way to ask the studio before buying, and material claims that fit the silk-satin clutch.</p></div>
     <div><h3>Real payments</h3><p>Hand the card fields to a payment provider's hosted fields and connect real Apple Pay and Google Pay, so card details never touch the shop's own code.</p></div>
     <div><h3>Five phone sessions, one per question</h3><p>Five people who'd consider a bag at this price, each buying one on their own phone while thinking aloud. Watch for three things: what they check before trusting the label, whether they can say which size suits them, and how long checkout takes them, by which path. If most hesitate at the price, trust signals beat further checkout work.</p></div>
   </div>
@@ -693,11 +698,14 @@ const lb=document.getElementById('lb'),lbc=document.getElementById('lbc');
 const open=(node,cap)=>{lbc.replaceChildren(node);if(cap){const p=document.createElement('p');p.textContent=cap;lbc.append(p)}lb.showModal()};
 document.getElementById('lbx').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-lb.addEventListener('close',()=>lbc.replaceChildren());
+lb.addEventListener('close',()=>{if(!lb.open)lbc.replaceChildren()}); // already reopened: keep the new picture
 const capOf=el=>el.closest('figure')?.querySelector('figcaption,.lab')?.textContent.trim()||'';
 document.querySelectorAll('img.shot,.phones img,.browser img,img.phone').forEach(img=>{
   img.classList.add('zoom');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge: '+img.alt);
-  const go=()=>{const big=new Image();big.src=img.currentSrc||img.src;big.alt=img.alt;open(big,capOf(img)||img.alt)};
+  const go=()=>{const big=new Image();big.src=img.currentSrc||img.src;big.alt=img.alt;const cap=capOf(img)||img.alt;
+    // On a phone a desktop screenshot opens tall enough to read, and pans sideways
+    if(innerWidth<=760&&img.naturalWidth>img.naturalHeight){const pan=document.createElement('div');pan.className='pan';pan.tabIndex=0;pan.setAttribute('role','group');pan.setAttribute('aria-label','Enlarged picture, scrolls sideways');pan.append(big);open(pan,'Swipe sideways to see it all. '+cap)}
+    else open(big,cap)};
   img.addEventListener('click',go);img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 });
 document.querySelectorAll('.clip').forEach(c=>{
